@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>닷컴버블 위에 AI를 겹친 차트, 직접 만들어서 공유합니다 | 김부새 · 검수지표</title>
+<meta name="description" content="요즘 SNS에는 닷컴버블 차트 위에 지금 나스닥을 겹친 &#x27;프렉탈&#x27; 차트가 많이 돈다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-11-09">
+<link rel="canonical" href="https://b3astji-rgb.github.io/blog/post-20261109-01/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="닷컴버블 위에 AI를 겹친 차트, 직접 만들어서 공유합니다">
+<meta property="og:description" content="요즘 SNS에는 닷컴버블 차트 위에 지금 나스닥을 겹친 &#x27;프렉탈&#x27; 차트가 많이 돈다.">
+<meta property="og:url" content="https://b3astji-rgb.github.io/blog/post-20261109-01/">
+<meta property="og:image" content="https://b3astji-rgb.github.io/blog/post-20261109-01/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "닷컴버블 위에 AI를 겹친 차트, 직접 만들어서 공유합니다",
+  "datePublished": "2026-11-09",
+  "inLanguage": "ko",
+  "url": "https://b3astji-rgb.github.io/blog/post-20261109-01/",
+  "description": "요즘 SNS에는 닷컴버블 차트 위에 지금 나스닥을 겹친 '프렉탈' 차트가 많이 돈다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://b3astji-rgb.github.io/"
+  },
+  "image": "https://b3astji-rgb.github.io/blog/post-20261109-01/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#faf9f6; --fg:#1d1d1b; --muted:#6b6a66; --line:#e4e2dc; --accent:#c8372d; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151514; --fg:#ecebe7; --muted:#9a9993; --line:#2c2c2a; --accent:#ff6b5e; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>닷컴버블 위에 AI를 겹친 차트, 직접 만들어서 공유합니다</h1>
+  <p class="date">2026-11-09 · 김부새</p>
+<blockquote>3줄 요약<br>1. 요즘 SNS에는 닷컴버블 차트 위에 지금 나스닥을 겹친 '프렉탈' 차트가 많이 돈다.<br>2. 남이 그린 그림을 보는 대신, AI에게 시켜서 원본 데이터로 직접 그려봤다.<br>3. 직접 만져보니 하나가 보였다. 같은 데이터인데 기준일만 바꾸면 그림이 바뀐다.</blockquote>
+<blockquote>4편 중 1편입니다. 이 편만 읽어도 돼요. 한 번에 다 보고 싶으면 <b>합본에서 보시면 편합니다: [합본 링크 넣기]</b>.</blockquote>
+<p>※ 나스닥 숫자는 FRED 나스닥 종합지수(NASDAQCOM) 일별 종가, 2026.11.6 종가 기준입니다.</p>
+<img src="01.jpg" alt="보는법" loading="lazy">
+<p>요즘 이런 차트 한 번쯤 보셨을 거예요. 1990년대 후반 닷컴버블 때 나스닥 그래프를 깔아두고, 그 위에 지금 나스닥을 겹쳐놓은 그림이요. "모양이 똑같다, 곧 터진다"는 말이 같이 붙어서 돌아다닙니다.</p>
+<h2>1. 프렉탈 차트가 뭐냐면</h2>
+<p>프렉탈은 원래 큰 모양과 작은 모양이 서로 닮은 구조를 말합니다. 주식판에서는 뜻이 조금 바뀌어서, <b>옛날 차트를 지금 차트 위에 겹쳐보니 닮았다</b>는 주장을 그렇게 불러요.</p>
+<p>제일 많이 도는 버전은 출발점을 이렇게 맞춥니다. 사람들이 인터넷을 처음 '산' 날인 넷스케이프 상장(1995.8.9)과, 사람들이 AI를 처음 '쓴' 날인 챗GPT 출시(2022.11.30). 두 날을 같은 자리에 놓고 그 뒤를 비교하는 거죠.</p>
+<h2>2. 그래서 직접 만들어봤습니다</h2>
+<p>보기만 하다가, 이번엔 직접 만들어봤습니다. 정확히는 AI에게 시켰어요. 조건은 세 개였습니다.</p>
+<ul><li>숫자는 원본에서 가져올 것. 미국 세인트루이스 연준이 운영하는 FRED의 나스닥 종합지수 일별 종가를 썼습니다.</li><li>두 기준일을 똑같이 100으로 맞출 것.</li><li>기준일을 내가 바꿀 수 있게 할 것.</li></ul>
+<p>그렇게 나온 게 이 차트예요. 누구나 열어볼 수 있게 올려뒀습니다: <b><a href="https://b3astji-rgb.github.io/dotcom-ai-fractal/" rel="nofollow">https://b3astji-rgb.github.io/dotcom-ai-fractal/</a></b></p>
+<img src="02.jpg" alt="닷컴vsAI 프랙탈" loading="lazy">
+<p>보는 법은 세 가지입니다. 파란 선이 닷컴, 주황 선이 지금이에요. 차트에 마우스를 올리면(폰은 손가락으로 끌면) 그날 지수와 등락, 그 무렵 있었던 일이 아래에 나옵니다. 그리고 위에서 기준일을 바꾸면 그림이 통째로 다시 그려져요.</p>
+<h2>3. 똑같이 만들고 싶으면</h2>
+<p>제가 쓴 문장을 그대로 붙여둘게요. Claude나 ChatGPT에 넣으면 됩니다.</p>
+<blockquote>미국 세인트루이스 연준(FRED)의 NASDAQCOM(나스닥 종합지수 일별 종가)으로 차트를 그려줘. 1995년 8월 9일(넷스케이프 상장)과 2022년 11월 30일(챗GPT 출시)을 각각 100으로 맞춰 겹치고, 가로축은 기준일부터 지난 개월 수로. 마우스를 올리면 그날 날짜, 지수, 등락률이 보이게. 기준일은 바꿀 수 있게. 데이터를 못 가져오면 숫자 지어내지 말고 못 가져왔다고 말해줘.</blockquote>
+<p>마지막 문장이 제일 중요합니다. AI는 데이터를 못 구하면 그럴듯한 숫자를 지어낼 때가 있거든요. 그래도 못 가져오면 fred.stlouisfed.org에서 NASDAQCOM을 검색해 CSV를 받은 뒤 첨부해주면 됩니다.</p>
+<h2>마무리</h2>
+<p>직접 만져보니 하나가 바로 보였습니다. <b>같은 데이터인데, 기준일만 바꾸면 그림이 바뀝니다.</b> 남이 올린 겹치기 차트가 왜 그렇게 확신에 차 있었는지, 거기서 조금 이해가 됐어요. 그 얘기는 다음 편에서 하겠습니다.</p>
+<hr>
+<p><b>다음 편:</b> 기준일만 바꿨는데 결론이 뒤집혔습니다</p>
+<p><b>한 번에 보기:</b> 합본에서 보시면 편합니다: [합본 링크 넣기]</p>
+<hr>
+<p><b>출처</b></p>
+<ul><li>FRED, NASDAQ Composite Index (NASDAQCOM) 일별 종가 <a href="https://fred.stlouisfed.org/series/NASDAQCOM" rel="nofollow">https://fred.stlouisfed.org/series/NASDAQCOM</a> (계산은 직접)</li><li>넷스케이프 상장 1995.8.9, 챗GPT 출시 2022.11.30 (공개 일자)</li></ul>
+<p><i>개인 기록·정보 공유이며, 특정 종목·상품 추천이나 투자 권유가 아닙니다. 과거 차트가 앞으로를 알려주지 않고, 모든 투자 판단과 책임은 본인에게 있습니다.</i></p>
+<p>태그: #닷컴버블 #AI버블 #프렉탈 #나스닥 #미국주식 #AI활용 #직장인투자</p>
+<p><i>이 글은 앤트로픽의 AI Claude로 자료를 정리했습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

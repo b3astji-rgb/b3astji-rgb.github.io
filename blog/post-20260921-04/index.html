@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 매매를 &#x27;퀀트 알고리즘&#x27;으로 바꾸는 법 — 직접 만들고 싶은 분만 [퀀트 4편·심화] | 김부새 · 검수지표</title>
+<meta name="description" content="퀀트 모델링의 본질은 &#x27;직관으로 성공했던 매매&#x27;를 누가 봐도 똑같이 실행할 수 있는 &#x27;수학 규칙&#x27;으로 정의하는 것이다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-09-21">
+<link rel="canonical" href="https://b3astji-rgb.github.io/blog/post-20260921-04/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="내 매매를 &#x27;퀀트 알고리즘&#x27;으로 바꾸는 법 — 직접 만들고 싶은 분만 [퀀트 4편·심화]">
+<meta property="og:description" content="퀀트 모델링의 본질은 &#x27;직관으로 성공했던 매매&#x27;를 누가 봐도 똑같이 실행할 수 있는 &#x27;수학 규칙&#x27;으로 정의하는 것이다.">
+<meta property="og:url" content="https://b3astji-rgb.github.io/blog/post-20260921-04/">
+
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "내 매매를 '퀀트 알고리즘'으로 바꾸는 법 — 직접 만들고 싶은 분만 [퀀트 4편·심화]",
+  "datePublished": "2026-09-21",
+  "inLanguage": "ko",
+  "url": "https://b3astji-rgb.github.io/blog/post-20260921-04/",
+  "description": "퀀트 모델링의 본질은 '직관으로 성공했던 매매'를 누가 봐도 똑같이 실행할 수 있는 '수학 규칙'으로 정의하는 것이다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://b3astji-rgb.github.io/"
+  }
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#faf9f6; --fg:#1d1d1b; --muted:#6b6a66; --line:#e4e2dc; --accent:#c8372d; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151514; --fg:#ecebe7; --muted:#9a9993; --line:#2c2c2a; --accent:#ff6b5e; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>내 매매를 &#x27;퀀트 알고리즘&#x27;으로 바꾸는 법 — 직접 만들고 싶은 분만 [퀀트 4편·심화]</h1>
+  <p class="date">2026-09-21 · 김부새</p>
+<blockquote>3줄 요약<br>1. 퀀트 모델링의 본질은 '직관으로 성공했던 매매'를 누가 봐도 똑같이 실행할 수 있는 '수학 규칙'으로 정의하는 것이다.<br>2. 종목 선정 → 진입/추가매수 → 포지션 사이징 → 청산, 이 4가지를 '느낌'이 아니라 '수치'로 답하면 그게 알고리즘이다.<br>3. 단, 개별주에 무턱대고 적용하면 '마틴게일 함정'에 빠진다. 안전장치(하드 캡)를 반드시 코드로 박아야 한다.</blockquote>
+<p>앞 편들에서 "퀀트가 뭔지, 왜 하는지"를 풀었죠. 이번 편은 조금 달라요. <b>직접 자기 규칙을 만들어보고 싶은 분</b>을 위한 심화편이에요. (그냥 개념만 알고 싶으셨다면 여기까진 안 오셔도 돼요.)</p>
+<p>미리 말하면, 저는 여기서 "이 시스템 복붙하세요"를 안 해요. 대신 <b>'네 매매를 규칙으로 바꾸는 틀'</b>을 드릴게요. 정답은 각자 만드는 거니까요.</p>
+<h2>퀀트 모델링의 본질</h2>
+<p>퀀트라고 대단한 게 아니에요. <b>내가 감으로 성공했던 매매를, 누가 봐도 오차 없이 똑같이 실행할 수 있는 규칙으로 바꾸는 것</b> — 이게 전부예요.</p>
+<p>예를 들어 "떨어질 때 나눠 사서 평단 낮추고, 반등하면 파는" 매매. 이걸 감이 아니라 규칙으로 정의하면, 퀀트에선 이걸 <b>동적 분할매수(Dynamic DCA)</b> 또는 <b>그리드/평균회귀(Mean Reversion)</b> 전략이라고 불러요. (그리드 = 일정 간격으로 매수·매도 주문을 격자처럼 깔아두고 출렁임을 수확하는 것. 방향 예측이 아니라 '흔들림'을 먹는 거예요.)</p>
+<h2>내 매매를 시스템으로 바꾸는 4단계</h2>
+<p>'느낌'을 '수치'로 바꾸는 4개의 질문이에요. <b>아래 숫자는 전부 '예시'예요. 이 숫자를 따라 하라는 게 아니라, 규칙이 '이렇게 생겼다'는 걸 보여드리는 거예요.</b></p>
+<p><b>① 종목 선정 (Universe) — 뭘 살지 객관 필터로</b></p>
+<ul><li>감: "이건 AI 수혜주라 결국 반등할 것 같아서."</li><li>규칙화: 시스템은 '느낌'을 몰라요. 객관적 필터로 바꿉니다.</li></ul>
+<p>  - (예시) 시가총액 일정 규모 이상 → 잡주 배제</p>
+<p>  - (예시) 일평균 거래대금 일정 이상 → 유동성 확보</p>
+<p>  - (예시) 최근 3년 매출 성장 → 파산 리스크 방지</p>
+<p>  - (예시) 200일 이동평균선 위 → 장기 상승 추세만</p>
+<p><b>② 진입·추가매수 (Entry &amp; Scale-in) — 언제, 얼마나 더</b></p>
+<ul><li>감: "조금 더 떨어졌길래 평단 낮추려고 샀다."</li><li>규칙화: 정확히 언제·몇 %에 추매할지 지정.</li></ul>
+<p>  - (예시) 가격 기준: 1차 진입가 대비 -5%, -10%, -15%마다</p>
+<p>  - (예시) 변동성 기준: 일일 변동폭(ATR)의 2배 하락마다 (출렁임에 맞춰 간격 조절 — 이게 더 정교)</p>
+<p>  - (예시) 반등 기준: RSI(14)가 30 아래로 갔다가 다시 30 위로 올라올 때</p>
+<p><b>③ 포지션 사이징 (Money Management) — 종목보다 중요</b></p>
+<ul><li>감: "예수금 보고 적당히 몇 주 더."</li><li>규칙화: 투입 비율·횟수를 고정. (무한 물타기 금지)</li></ul>
+<p>  - (예시) 동일 분할: 4회로 나눠 같은 금액씩</p>
+<p>  - (예시) 피라미딩: 뒤로 갈수록 비중↑ (평단 빨리 낮아지지만 위험도↑)</p>
+<p><b>④ 청산·강제 종료 (Exit &amp; Risk) — 가장 중요</b></p>
+<ul><li>감: "빨간불 뜨니까 팔았다."</li><li>규칙화:</li></ul>
+<p>  - (예시) 익절: 평단 +3%에서 절반 매도, 나머진 추세 홀딩(트레일링 스탑)</p>
+<p>  - (예시) 손절(제일 중요): 4차까지 담았는데 더 밀리거나, 진입 후 60영업일 안에 양전 못 하면 <b>'추세 실패'로 기계적 손절(타임 스탑)</b></p>
+<h2>⚠️ 개별주에 적용할 때 — 마틴게일 함정</h2>
+<p>이게 진짜 중요해요. 분할매수 로직을 개별주에 무턱대고 넣으면 <b>마틴게일 함정</b>(잃을수록 더 크게 베팅)에 빠져요.</p>
+<ul><li><b>개별주는 0으로 수렴할 수 있어요.</b> 지수 ETF(SPY, QQQ)는 장기 우상향이라 분할매수 승률이 높지만, 개별주는 펀더멘털이 깨지면 -70%, -80%로 내려앉아 계좌를 수년간 묶어버려요.</li><li>그리드도 같은 약점이에요. 한 방향으로 계속 빠지면 격자 아래로 무한정 물려요.</li><li><b>그래서 필수 안전장치(하드 캡):</b> '최대 분할 횟수 제한(예: 4회)'과 '단일 종목 최대 비중(예: 계좌의 15% 이내)'을 <b>규칙에 못 박아두세요.</b> 이게 없으면 시스템이 아니라 도박이에요.</li></ul>
+<h2>그래서, 네 첫 '알고리즘 명세서' 만드는 법</h2>
+<p>거창하게 시작할 거 없어요. <b>과거에 성공했던 네 매매 하나</b>를 골라서(저는 예전에 잘 끝난 매매 하나로 했어요 — 종목명은 따라 살까 봐 안 밝힐게요), 그때 차트랑 체결 내역을 켜두고 이렇게 수치로 환산해보세요.</p>
+<ul><li>내가 몇 % 떨어졌을 때, 얼마를 더 샀나?</li><li>왜 그 시점에 팔았나? (몇 %에서?)</li><li>최대 몇 번까지 담았나?</li></ul>
+<p>이걸 숫자로 정리하면 — <b>그게 바로 여러분만의 첫 번째 퀀트 알고리즘 명세서예요.</b> 여기서부터 AI한테 "이 규칙 백테스트해줘"라고 시키면서 다듬어 가면 돼요. 정답은 제가 아니라, 여러분의 과거 매매 안에 이미 있어요.</p>
+<h2>마무리</h2>
+<p>퀀트, 직접 만드는 것도 생각보다 시작점은 담백해요. <b>내 감을 규칙으로 번역하는 것</b> — 그게 다예요. 대신 안전장치(하드 캡·손절·현금)는 목숨줄이니 꼭 박으시고요.</p>
+<p>저도 이렇게 제 로직을 만들어가는 중이고, 1년 검증하면서 계속 나눌게요. 저도 그냥, 자산 늘리고픈 직장인이니까요.</p>
+<hr>
+<p><i>본 글은 정보 공유·개인 경험 기록이며, 특정 종목·상품·전략에 대한 추천이나 투자 권유가 아닙니다. 예시로 든 수치(-5%, RSI 30, +3%, 60영업일 등)는 이해를 돕기 위한 가정일 뿐, 실제 성과나 권장 설정이 아닙니다. 개별주 분할매수(물타기)는 원금의 큰 손실로 이어질 수 있습니다. 모든 투자 판단과 책임은 본인에게 있습니다.</i></p>
+<p>태그: #퀀트 #퀀트매매 #동적분할매수 #그리드매매 #평균회귀 #백테스팅 #리스크관리 #직장인투자 #투자공부 #돈공부</p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>퀀트 시스템, 실제로 어떻게 굴러가나 — 5단계로 뜯어봤습니다 [퀀트 2편] | 김부새 · 검수지표</title>
+<meta name="description" content="퀀트는 &#x27;아이디어 → 실제 주문&#x27;까지 전 과정을 수학 파이프라인으로 연결한 것이다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-09-21">
+<link rel="canonical" href="https://b3astji-rgb.github.io/blog/post-20260921-02/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="퀀트 시스템, 실제로 어떻게 굴러가나 — 5단계로 뜯어봤습니다 [퀀트 2편]">
+<meta property="og:description" content="퀀트는 &#x27;아이디어 → 실제 주문&#x27;까지 전 과정을 수학 파이프라인으로 연결한 것이다.">
+<meta property="og:url" content="https://b3astji-rgb.github.io/blog/post-20260921-02/">
+
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "퀀트 시스템, 실제로 어떻게 굴러가나 — 5단계로 뜯어봤습니다 [퀀트 2편]",
+  "datePublished": "2026-09-21",
+  "inLanguage": "ko",
+  "url": "https://b3astji-rgb.github.io/blog/post-20260921-02/",
+  "description": "퀀트는 '아이디어 → 실제 주문'까지 전 과정을 수학 파이프라인으로 연결한 것이다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://b3astji-rgb.github.io/"
+  }
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root { --bg:#faf9f6; --fg:#1d1d1b; --muted:#6b6a66; --line:#e4e2dc; --accent:#c8372d; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151514; --fg:#ecebe7; --muted:#9a9993; --line:#2c2c2a; --accent:#ff6b5e; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>퀀트 시스템, 실제로 어떻게 굴러가나 — 5단계로 뜯어봤습니다 [퀀트 2편]</h1>
+  <p class="date">2026-09-21 · 김부새</p>
+<blockquote>3줄 요약<br>1. 퀀트는 '아이디어 → 실제 주문'까지 전 과정을 수학 파이프라인으로 연결한 것이다.<br>2. 데이터 → 팩터 → 백테스팅 → 리스크 관리 → 주문 집행, 이 5단계로 돌아간다.<br>3. 초단타(HFT)만 퀀트가 아니고, 100% 수익 보장도 아니다. 본질은 '확률 관리'다.</blockquote>
+<p>지난 1편에서 "퀀트가 뭔지, 내가 왜 시작했는지"를 풀었죠. 이번엔 한 단계 더 들어가서 — <b>퀀트 시스템이 실제로 어떻게 작동하는지</b>를 뜯어볼게요. 용어는 어렵지만 개념은 담백해요. 최대한 쉽게 풀어드릴게요.</p>
+<h2>퀀트 시스템의 5단계 파이프라인</h2>
+<p>퀀트는 감이 아니라 '공정'이에요. 공장 라인처럼 단계가 딱 나뉘어 있어요.</p>
+<p><b>① 데이터 수집·정제 (Data Feed)</b></p>
+<p>숫자로 바꿀 수 있는 건 다 모아요. 가격(시가·고가·저가·종가·거래량), 호가, 재무제표(PER·PBR·ROE·영업이익률), 매크로(금리·환율)까지. 그리고 <b>이상한 값(이상치)을 걸러내요.</b> 재료가 상하면 요리도 상하니까, 데이터 청소가 첫 단추예요.</p>
+<p><b>② 팩터 정의 (Factor / 알파 가설)</b></p>
+<p>"뭘 사면 초과 수익이 나더라"는 통계적 요인을 정의해요. 이걸 팩터(Factor), 그 우위를 알파(Alpha)라고 해요.</p>
+<ul><li>예) "최근 12개월 많이 오른 상위 10% 종목을 산다" → 모멘텀 팩터</li><li>예) "같은 업종에서 PBR 하위 20% 저평가 종목을 산다" → 밸류 팩터</li></ul>
+<p>즉 "감이 좋아서"가 아니라 "이런 조건이면 통계적으로 유리하더라"는 가설을 세우는 단계예요.</p>
+<p><b>③ 백테스팅 (Backtesting)</b></p>
+<p>세운 규칙을 <b>과거 10~20년 데이터에 돌려봐요.</b> "이 규칙, 진짜 통했나?"를 숫자로 검증하는 거예요. 이때 보는 지표들:</p>
+<ul><li><b>CAGR</b> = 연평균 수익률 (얼마나 벌었나)</li><li><b>MDD</b> = 최대 낙폭 (최악의 순간 얼마나 깨졌나 ← 이게 진짜 중요)</li><li><b>승률</b> = 이긴 매매 비율</li><li><b>샤프 지수</b> = 위험 대비 보상 (같은 수익이면 덜 출렁인 게 좋은 전략)</li><li><b>거래 비용</b>(슬리피지·수수료)까지 반영 ← 이거 빼먹으면 백테스트는 거짓말이 돼요</li></ul>
+<p><b>④ 리스크 관리·포지션 사이징 (Money Management)</b></p>
+<p><b>사실 종목 고르는 것보다 이게 더 중요해요.</b> "한 종목에 계좌의 몇 %를 넣을까", "변동성이 커지면 현금을 얼마나 늘릴까"를 감이 아니라 <b>공식으로</b> 정해요. (켈리 공식, 변동성 타겟팅 같은 방법이 여기 쓰여요.) 계좌 전체가 한 방에 훅 가지 않게 통제하는 단계예요. — 제가 늘 현금비중 얘기하는 게 이 맥락이에요.</p>
+<p><b>⑤ 주문 집행 (Execution)</b></p>
+<p>사람이 손대지 않고, 증권사 API로 <b>정해진 시간·조건에 기계적으로</b> 주문을 넣어요. 또는 주기적으로(월·분기) 포트폴리오를 갈아끼워요(리밸런싱). 감정이 끼어들 틈을 아예 없애는 거죠.</p>
+<h2>재량 매매 vs 퀀트 매매</h2>
+<table><tr><th>구분</th><th>재량 매매 (사람)</th><th>퀀트 매매 (시스템)</th></tr><tr><td>의사결정</td><td>인간의 판단·직관·해석</td><td>데이터·통계 모델·알고리즘</td></tr><tr><td>진입 근거</td><td>"성장성 좋아 보이고 지지선 탄탄"</td><td>"조건 A·B·C 동시 충족, 과거 승률 62%"</td></tr><tr><td>취약점</td><td>뇌동매매·손절 지연·공포와 탐욕</td><td>과최적화(과거에 끼워맞춤)·알파 소멸</td></tr><tr><td>검증</td><td>복기해도 감정 개입, 객관화 어려움</td><td>같은 데이터면 100% 같은 결과 복제</td></tr></table>
+<p>정리하면, 재량 매매의 적은 <b>내 감정</b>이고, 퀀트의 적은 <b>과최적화</b>(과거 데이터에 너무 꼭 맞춰서 미래엔 안 통하는 것)예요. 둘 다 약점이 있어요. 완벽한 건 없어요.</p>
+<h2>흔한 오해 2가지</h2>
+<p><b>오해 1. "퀀트 = 초단타 자동 프로그램"</b></p>
+<p>아니에요. 밀리초 단위로 쪼개는 고빈도매매(HFT)만 퀀트가 아니에요. <b>한 달에 한 번 재무제표·모멘텀 보고 기계적으로 20종목 갈아끼우는 '팩터 투자', 정적/동적 자산배분도 전형적인 퀀트</b>예요. 오히려 개인이 현실적으로 할 수 있는 건 이런 저빈도 쪽이에요.</p>
+<p><b>오해 2. "퀀트 = 무조건 버는 치트키"</b></p>
+<p>절대 아니에요. 과거에 완벽했던 전략이 미래에도 통한다는 보장은 없어요. 시장 국면이 바뀌면(체제 변화, Regime Change) 잘 되던 규칙도 무너져요. 그래서 —</p>
+<p><b>퀀트의 본질은 '무조건 돈 버는 마법'을 찾는 게 아니라, 감정에 흔들리지 않고 통계적으로 유리한 시행을 수없이 반복해 계좌를 우상향시키는 '확률 관리'에 가깝습니다.</b></p>
+<h2>마무리</h2>
+<p>퀀트가 대단한 마법처럼 보였다면, 사실은 이렇게 <b>데이터 → 팩터 → 검증 → 리스크 관리 → 집행</b>으로 돌아가는 담백한 공정이에요. 어렵게 느껴지던 이유는 용어 때문이지, 개념 자체는 이제 감 잡히실 거예요.</p>
+<p>이 정도 뼈대를 들고 스레드·SNS의 퀀트 고수들 글을 다시 보세요. 예전엔 안 읽히던 "샤프 지수", "MDD", "리밸런싱" 같은 말이 이제 읽힐 거예요. 거기서부터는 여러분의 선택이고요.</p>
+<p>저는 계속 검증하면서 이 과정을 나눌게요. (다음 편이랑 결과는 인스타 공지채널에서 먼저 풀어요.)</p>
+<hr>
+<p><i>본 글은 정보 공유·개인 경험 기록이며, 특정 종목·상품·서비스 추천이나 투자 권유가 아닙니다. 예시로 든 수치(승률 62% 등)는 이해를 돕기 위한 가정이며 실제 성과가 아닙니다. 과거 성과가 미래를 보장하지 않고, 모든 투자 판단과 책임은 본인에게 있습니다.</i></p>
+<p>태그: #퀀트 #퀀트매매 #팩터투자 #백테스팅 #자산배분 #시스템매매 #직장인투자 #투자공부 #샤프지수 #돈공부</p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>
