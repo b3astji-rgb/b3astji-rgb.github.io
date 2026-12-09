@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>김부새 | 검수지표 · 현직 PD</title>
 <meta name="description" content="김부새. 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍습니다. 이유 없는 수익이 불편해서 시작한 물린 개미의 기록.">
-<link rel="canonical" href="https://b3astji-rgb.github.io/">
+<link rel="canonical" href="https://kimbusae.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="김부새 | 검수지표 · 현직 PD">
 <meta property="og:description" content="이유 없는 수익이 불편해서 시작한 현직 PD의 기록.">
-<meta property="og:url" content="https://b3astji-rgb.github.io/">
+<meta property="og:url" content="https://kimbusae.com/">
 <meta property="og:locale" content="ko_KR">
 <script type="application/ld+json">
 {
@@ -19,7 +19,7 @@
   "alternateName": ["검수지표", "pd_inspection"],
   "jobTitle": "방송 PD",
   "description": "현직 방송 PD. 퇴근 후 '검수지표'라는 이름으로 릴스를 만든다.",
-  "url": "https://b3astji-rgb.github.io/",
+  "url": "https://kimbusae.com/",
   "sameAs": [
     "https://www.instagram.com/pd_inspection",
     "https://www.tiktok.com/@pd_inspection",
@@ -29,10 +29,45 @@
 }
 </script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&display=swap">
 <style>
-  :root { --bg:#faf9f6; --fg:#1d1d1b; --muted:#6b6a66; --line:#e4e2dc; --accent:#c8372d; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#151514; --fg:#ecebe7; --muted:#9a9993; --line:#2c2c2a; --accent:#ff6b5e; }
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-cta { position:absolute; z-index:3; right:24px; bottom:64px; color:var(--fg); text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-cta { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
   }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--fg);
@@ -58,19 +93,33 @@
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <p class="name">김부새</p>
-    <p class="tag">현직 PD · 검수지표 · 물린 개미</p>
-    <ul class="links">
-      <li><a href="https://www.instagram.com/pd_inspection" rel="me">인스타그램 @pd_inspection</a></li>
-      <li><a href="https://www.tiktok.com/@pd_inspection" rel="me">틱톡</a></li>
-      <li><a href="https://www.youtube.com/@pd_inspection" rel="me">유튜브</a></li>
-      <li><a href="https://blog.naver.com/pd_inspection" rel="me">네이버 블로그</a></li>
+<section class="hero" aria-label="김부새 소개">
+  <nav class="hero-nav">
+    <span class="brand">김부새 · 검수지표</span>
+    <ul>
+      <li><a href="https://www.instagram.com/pd_inspection" rel="me">Instagram</a></li>
+      <li class="opt"><a href="https://www.tiktok.com/@pd_inspection" rel="me">TikTok</a></li>
+      <li class="opt"><a href="https://www.youtube.com/@pd_inspection" rel="me">YouTube</a></li>
+      <li><a href="https://blog.naver.com/pd_inspection" rel="me">Blog</a></li>
     </ul>
-  </header>
+  </nav>
+  <p class="wordmark" aria-hidden="true">KIMBUSAE</p>
+  <!-- 얼굴 사진이 생기면 data-photo에 경로만 넣으면 됨. 예: data-photo="/img/hero.jpg" (배경이 어두운 사진일수록 잘 나옴) -->
+  <canvas id="dots" data-photo="" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <h1>AI시대가 <em>두려워</em><br>브랜딩 시작한 현직 PD</h1>
+    <p>낮에는 방송 PD, 퇴근하면 검수지표</p>
+  </div>
+  <a class="hero-cta" href="#story">기록 읽기 ↓</a>
+  <div class="hero-ticker">
+    <span>Seoul · 2026</span>
+    <span class="opt">현직 PD · 검수지표 · 물린 개미</span>
+    <span>@pd_inspection</span>
+  </div>
+</section>
 
-  <article>
+<main>
+  <article id="story">
     <h1>기획안 100개를 받고, 하나도 못 골랐습니다</h1>
     <p class="sub">퇴근하고 AI 앞에 앉는 PD의 기록</p>
 
@@ -180,7 +229,7 @@
 
   <section class="more">
     <h2>만든 것</h2>
-    <p><a href="https://b3astji-rgb.github.io/dotcom-ai-fractal/">닷컴 위의 AI</a> — 닷컴버블(1995–2002) 위에 AI 사이클을 겹쳐보는 나스닥 차트</p>
+    <p><a href="https://kimbusae.com/dotcom-ai-fractal/">닷컴 위의 AI</a> — 닷컴버블(1995–2002) 위에 AI 사이클을 겹쳐보는 나스닥 차트</p>
   </section>
 
   <footer>
@@ -188,5 +237,86 @@
     개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
   </footer>
 </main>
+<script>
+/* 점으로 모이는 인물. 사진이 없으면 실루엣 자리만 잡아둠. 마우스·손가락을 대면 점이 흩어졌다 돌아옴 */
+(function () {
+  const cv = document.getElementById('dots');
+  if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext('2d');
+  const hero = cv.parentElement;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W, H, dpr, pts = [], mouse = { x: -9999, y: -9999 }, photo = null, raf;
+
+  function shape(off, w, h) {
+    const g = off.getContext('2d');
+    g.fillStyle = '#000'; g.fillRect(0, 0, w, h);
+    const ph = Math.min(h * 0.95, w * 1.6), cx = w * 0.5, base = h;
+    if (photo) {
+      const s = ph / photo.height, pw = photo.width * s;
+      g.drawImage(photo, cx - pw / 2, base - ph, pw, ph);
+      return;
+    }
+    // 자리만 잡는 실루엣: 머리는 KIMBUSAE 글자 앞으로 겹치고, 어깨는 화면 아래로 잘림
+    const hy = base - ph * 0.62, rx = ph * 0.145, ry = ph * 0.19, sTop = base - ph * 0.3;
+    const lg = g.createRadialGradient(cx - rx * 0.8, hy - ry * 0.5, ph * 0.02, cx + rx * 0.3, hy + ph * 0.15, ph * 0.7);
+    lg.addColorStop(0, '#fff'); lg.addColorStop(0.45, '#9a9a9a'); lg.addColorStop(1, '#202020');
+    g.fillStyle = lg;
+    g.beginPath(); g.ellipse(cx, hy, rx, ry, 0, 0, Math.PI * 2); g.fill();
+    g.fillRect(cx - rx * 0.45, hy + ry * 0.6, rx * 0.9, sTop - (hy + ry * 0.6) + ph * 0.04);
+    g.beginPath(); g.ellipse(cx, sTop + ph * 0.32, ph * 0.46, ph * 0.32, 0, 0, Math.PI * 2); g.fill();
+    // 글씨가 얹히는 아래쪽은 살짝 어둡게
+    const fade = g.createLinearGradient(0, base - ph * 0.25, 0, base);
+    fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,0.55)');
+    g.fillStyle = fade; g.fillRect(0, base - ph * 0.25, w, ph * 0.25);
+  }
+
+  function build() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.clientWidth; H = hero.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const off = document.createElement('canvas'); off.width = W; off.height = H;
+    shape(off, W, H);
+    const data = off.getContext('2d').getImageData(0, 0, W, H).data;
+    const step = Math.max(3, Math.round(W / 260));
+    const old = pts; pts = [];
+    for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) {
+      const i = (y * W + x) * 4;
+      const lum = (data[i] * 0.3 + data[i + 1] * 0.59 + data[i + 2] * 0.11) / 255;
+      if (lum < 0.08 || Math.random() > lum * 1.15) continue;
+      const hx = x + (Math.random() - 0.5) * step, hy = y + (Math.random() - 0.5) * step;
+      const p = old[pts.length];
+      pts.push({ hx, hy, lum,
+        x: p ? p.x : (still ? hx : Math.random() * W), y: p ? p.y : (still ? hy : Math.random() * H),
+        vx: 0, vy: 0, r: 0.5 + lum * 1.3, blue: Math.random() < 0.04 });
+    }
+  }
+
+  function frame(t) {
+    ctx.clearRect(0, 0, W, H);
+    for (const p of pts) {
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 9000) { const f = (9000 - d2) / 9000 * 3.2, d = Math.sqrt(d2) || 1; p.vx += dx / d * f; p.vy += dy / d * f; }
+      const wob = Math.sin(t / 900 + p.hx * 0.05) * 0.6;
+      p.vx += (p.hx + wob - p.x) * 0.06; p.vy += (p.hy - p.y) * 0.06;
+      p.vx *= 0.82; p.vy *= 0.82; p.x += p.vx; p.y += p.vy;
+      ctx.fillStyle = p.blue ? 'rgba(40,100,158,0.95)' : 'rgba(240,239,236,' + (0.35 + p.lum * 0.65) + ')';
+      ctx.fillRect(p.x, p.y, p.r, p.r);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function point(e) { const r = cv.getBoundingClientRect(), s = e.touches ? e.touches[0] : e; mouse.x = s.clientX - r.left; mouse.y = s.clientY - r.top; }
+  hero.addEventListener('pointermove', point);
+  hero.addEventListener('touchmove', point, { passive: true });
+  hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
+
+  function start() { build(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+  const src = cv.dataset.photo;
+  if (src) { photo = new Image(); photo.onload = start; photo.onerror = () => { photo = null; start(); }; photo.src = src; }
+  else start();
+})();
+</script>
 </body>
 </html>
