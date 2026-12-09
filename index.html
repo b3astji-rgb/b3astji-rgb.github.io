@@ -61,6 +61,23 @@
   .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
                  padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
                  color:var(--muted); text-transform:uppercase; }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:820px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
   @media (max-width:640px) {
     .hero-nav ul { gap:12px; }
     .hero-nav li.opt { display:none; }
@@ -110,13 +127,38 @@
     <h1>AI시대가 <em>두려워</em><br>브랜딩 시작한 현직 PD</h1>
     <p>낮에는 방송 PD, 퇴근하면 검수지표</p>
   </div>
-  <a class="hero-cta" href="#story">기록 읽기 ↓</a>
+  <a class="hero-cta" href="#cats">기록 보기 ↓</a>
   <div class="hero-ticker">
     <span>Seoul · 2026</span>
     <span class="opt">현직 PD · 검수지표 · 물린 개미</span>
     <span>@pd_inspection</span>
   </div>
 </section>
+
+<!-- CATEGORIES -->
+<section class="cats" id="cats" aria-label="카테고리">
+  <div class="cats-grid">
+    <a class="cat" href="/stock/">
+      <span class="cat-name">주식</span>
+      <span class="cat-count">65편</span>
+      <ul><li>2026 중간선거 <b>25</b></li><li>닷컴버블 검수 <b>12</b></li><li>시장 흐름 — 금리·물가·환율·섹터 <b>7</b></li><li>퀀트 <b>7</b></li><li>코스피·개미 <b>6</b></li><li>존버 멘탈 <b>4</b></li><li>트럼프 타임라인 <b>2</b></li><li>AI 대장주 뉴스 <b>2</b></li></ul>
+      <span class="cat-new">최근 · 전설은 카지노라고 경고하고 떠났고, 다음 주엔 금리가 오른다</span>
+    </a>
+    <a class="cat" href="/ai/">
+      <span class="cat-name">AI</span>
+      <span class="cat-count">9편</span>
+      <ul><li>클로드 써보기 <b>2</b></li><li>AI와 세상 <b>2</b></li><li>문서 70개를 창고로 <b>5</b></li></ul>
+      <span class="cat-new">최근 · 창 새로 파지 마세요 — 클로드 코드 &#x27;포크&#x27;, 알려달라셔서 처음부터 다 깝니다</span>
+    </a>
+    <a class="cat" href="/essay/">
+      <span class="cat-name">에세이·PD</span>
+      <span class="cat-count">8편</span>
+      <ul><li>PD 편집실 노트 <b>8</b></li></ul>
+      <span class="cat-new">최근 · AI 영상편집 돌려보고 알았다, 진짜 아끼는 건 시간이 아니라는 걸</span>
+    </a>
+  </div>
+</section>
+<!-- /CATEGORIES -->
 
 <main>
   <article id="story">
