@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>챗GPT가 제 컴퓨터를 지배했습니다 — 스카이다이브로 AI 셋을 한 줄에 굴려본 기록 | 김부새 · 검수지표</title>
+<meta name="description" content="스카이다이브는 챗GPT 데스크톱 앱 안에 들어 있는 기능으로, 챗GPT가 내 마우스와 키보드를 직접 움직인다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-21">
+<link rel="canonical" href="https://kimbusae.com/blog/chatgpt-skydive-20261221/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="챗GPT가 제 컴퓨터를 지배했습니다 — 스카이다이브로 AI 셋을 한 줄에 굴려본 기록">
+<meta property="og:description" content="스카이다이브는 챗GPT 데스크톱 앱 안에 들어 있는 기능으로, 챗GPT가 내 마우스와 키보드를 직접 움직인다.">
+<meta property="og:url" content="https://kimbusae.com/blog/chatgpt-skydive-20261221/">
+<meta property="og:image" content="https://kimbusae.com/blog/chatgpt-skydive-20261221/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "챗GPT가 제 컴퓨터를 지배했습니다 — 스카이다이브로 AI 셋을 한 줄에 굴려본 기록",
+  "datePublished": "2026-12-21",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/chatgpt-skydive-20261221/",
+  "description": "스카이다이브는 챗GPT 데스크톱 앱 안에 들어 있는 기능으로, 챗GPT가 내 마우스와 키보드를 직접 움직인다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/chatgpt-skydive-20261221/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-cta { position:absolute; z-index:3; right:24px; bottom:64px; color:var(--fg); text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-cta { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>챗GPT가 제 컴퓨터를 지배했습니다 — 스카이다이브로 AI 셋을 한 줄에 굴려본 기록</h1>
+  <p class="date">2026-12-21 · 김부새</p>
+<blockquote>3줄 요약<br>1. 스카이다이브는 챗GPT 데스크톱 앱 안에 들어 있는 기능으로, 챗GPT가 내 마우스와 키보드를 직접 움직인다.<br>2. 클로드한테 영상 위치를 받아서 뮤즈한테 붙여넣고 인스타 업로드까지, 사람이 하던 릴레이를 지가 알아서 돌렸다.<br>3. 다만 Pro 요금제부터 제대로 쓸 수 있고, 마지막 승인 버튼은 사람이 지켜보는 게 맞다.</blockquote>
+<p>AI를 세 개나 돈 내고 쓰면서 제일 아쉬웠던 게 있습니다. 하나하나는 똑똑한데, 걔네끼리 일을 넘겨주는 건 결국 제 손이었어요. 클로드한테 물어보고, 답을 복사해서 뮤즈한테 붙여넣고, 승인 누르고. 제가 AI들 사이에서 택배기사를 하고 있었던 거죠. 그런데 이번에 챗GPT 맥 앱을 업데이트했더니 스카이다이브라는 게 들어 있었고, 그 택배기사 자리를 챗GPT가 가져갔습니다. 릴스에서는 40초 안에 보여드리느라 못 한 얘기를, 이번 글에서 제가 누른 순서대로 정리할게요.</p>
+<img src="01.jpg" alt="대표 승인카드까지" loading="lazy">
+<h2>1. 스카이다이브가 뭐냐면</h2>
+<p>스카이다이브는 따로 받는 앱이 아니에요. 챗GPT 데스크톱 앱 안에 들어 있는 '컴퓨터 조작' 기능입니다. 켜두면 챗GPT가 제 화면을 보면서 마우스를 움직이고, 클릭하고, 글자를 칩니다. 지금까지 AI는 "이렇게 하세요"라고 알려주는 쪽이었다면, 얘는 그냥 자기가 합니다.</p>
+<p>처음엔 저도 어디 있는지 못 찾았어요. 앱 목록에서 아무리 찾아도 없길래 파고 들어가 봤더니, 챗GPT 앱 안쪽에 스카이다이브가 숨어 있더라고요. 그래서 권한 줄 때 한 번 헤맵니다. 그 얘기는 아래 3번에서 할게요.</p>
+<h2>2. 준비물: 요금제, 앱, 운영체제</h2>
+<p>요금제부터 말씀드리면, OpenAI 공식 도움말 기준으로 Pro 요금제(100·200·500)에는 다 들어 있습니다. Plus는 지금 홀리데이 프로모션으로 일주일에 1시간씩 무료로 써볼 수 있어요. 다만 한국 시간 2027년 1월 3일 새벽 3시(미국 서부 1월 2일 오전 10시)에 끝나고, 그 뒤로는 Pro로 올려야 합니다. Plus 쓰시는 분은 연말에 한 번 꼭 써보세요. 1시간은 첫 사용부터 7일마다 다시 채워져요. 무료 요금제는 안 돼요. 유럽·영국·스위스는 아직 Pro에서도 빠져 있는데, 한국은 해당 없습니다.</p>
+<p>참고로 저는 지금 챗GPT 200달러, 클로드 200달러, 제미나이 30달러짜리를 쓰고 있어요. 한 달에 400달러 넘게 AI한테 바르고 있는 셈이라, 이걸 한 줄로 굴릴 수 있다는 게 저한테는 남 일이 아니었습니다.</p>
+<p>쓸 수 있는 시간도 정해져 있어요. 기본 속도로 일주일에 Pro 100은 약 5시간, Pro 200은 약 10시간입니다. 생각보다 빨리 닳으니까 이것저것 막 시키기보다는 하고 싶은 일 하나를 정해서 시키는 게 좋아요.</p>
+<p>앱은 챗GPT 데스크톱 앱 최신 버전이면 됩니다. 맥은 macOS 26 이상이어야 하고, 윈도우도 됩니다. 처음 발표 때는 맥만 된다고 했는데, 지금은 공식 도움말 제목부터 "Mac and Windows"로 바뀌어 있어요.</p>
+<h2>3. 따라 하기 ① 권한 주기 (여기서 다들 막힙니다)</h2>
+<p>스카이다이브가 화면을 보고 마우스를 움직이려면 맥에서 두 가지 권한이 필요해요. 시스템 설정 → 개인정보 보호 및 보안에서 <b>화면 및 시스템 오디오 기록</b>, 그리고 <b>손쉬운 사용</b>입니다.</p>
+<p>문제는 목록에 스카이다이브가 안 뜬다는 거예요. 저도 여기서 한참 못 넘어갔습니다. 방법은 이렇습니다. 목록 아래 + 버튼을 누르면 앱 고르는 창이 뜨는데, 여기서 ⌘ + Shift + G를 누르고 아래 경로를 그대로 붙여넣으세요.</p>
+<p>/Applications/ChatGPT.app/Contents/Resources/Skydive.app</p>
+<p>그러면 스카이다이브가 잡히고 스위치를 켤 수 있어요. 두 권한 다 이렇게 넣어주시면 됩니다.</p>
+<h2>4. 따라 하기 ② 일 하나 시켜보기: 영상 찾아서 인스타에 올려라</h2>
+<p>제가 시킨 일은 이거였어요. 산책하다 멧돼지를 만난 영상을 AI들한테 각자 편집시켜 놓은 게 있었는데, 그중 뮤즈가 만든 걸 인스타에 올리는 일입니다. 원래 제 방식이면 이렇게 돌아가요.</p>
+<p>1. 클로드한테 "올릴 영상 어디 있어? 캡션은?" 물어보기</p>
+<p>2. 클로드가 준 파일 위치와 캡션을 복사하기</p>
+<p>3. 뮤즈한테 붙여넣고 "이거 올려줘"</p>
+<p>4. 뮤즈가 "올릴까요?" 하면 확인하고 승인 누르기</p>
+<p>이번엔 이 네 단계를 전부 챗GPT한테 넘겼습니다. 제가 한 건 챗GPT 창에 일을 한 번 설명한 것뿐이에요.</p>
+<p>실제로 친 말은 이거예요. 그대로 복사해서 바꿔 쓰셔도 됩니다.</p>
+<p>```</p>
+<p>클로드 창에 가서 "pd_busae에 올릴 멧돼지 영상 위치 줘"라고 물어봐.</p>
+<p>받은 파일 위치랑 캡션을 뮤즈한테 붙여넣고, 인스타 pd_busae 계정에 릴스로 올려달라고 해.</p>
+<p>뮤즈가 업로드 승인을 물으면, 계정이 pd_busae이고 파일이 멧돼지_뮤즈.mp4인지 확인한 다음에 승인해.</p>
+<p>```</p>
+<p>포인트는 마지막 줄이에요. 승인 버튼을 누르기 전에 뭘 확인해야 하는지 같이 적어줬습니다. pd_busae는 제 부계정이에요. 본계정(검수지표)에 올라가면 안 되는 영상이라 계정 확인을 꼭 넣었어요.</p>
+<p>그다음부터는 손을 무릎에 올려놓고 구경만 했어요. 챗GPT가 클로드 창으로 가서 "pd_busae에 올릴 멧돼지 영상 위치랑 캡션 줘"를 치고, 엔터를 누르고, 답이 나오니까 그걸 복사해서 뮤즈 창에 붙여넣더라고요. 뮤즈가 승인을 물어보는 데까지 오는 동안 저는 "누르나? 누르나?" 소리만 내고 있었습니다.</p>
+<img src="02.jpg" alt="클로드창에 지피티가 친질문" loading="lazy">
+<img src="03.jpg" alt="뮤즈 승인카드" loading="lazy">
+<h2>5. 중간에 오류가 났는데, 지들끼리 고쳤습니다</h2>
+<p>이 부분이 제일 소름이었어요. 중간에 일이 한 번 꼬였습니다.</p>
+<p>뮤즈가 띄운 승인 카드를 보면 Account는 pd_busae인데, 바로 위에 Mentions pd_inspection이 같이 떠 있었어요. pd_inspection은 제 본계정입니다. 게시물에 본계정을 태그하는 거였는데, 챗GPT는 이걸 보고 "본계정에 올라가는 거 아니야?" 하고 멈칫한 거예요. 그래서 승인 대신 거절을 눌러버렸습니다.</p>
+<p>보통이면 제가 끼어들어서 고쳐줘야 하는 상황인데, 챗GPT가 뮤즈한테 직접 따지기 시작했어요. "승인 화면에 pd_inspection 멘션이 있었어. 다른 계정 건드리지 말고 아직 게시하지 마. 파일 크기부터 확인해서 알려줘." 뮤즈가 "그건 태그일 뿐이고 계정은 pd_busae가 맞다"고 답하니까, 그제야 다시 올리라고 하고 승인을 눌렀습니다. 저는 옆에서 욕 한 번 하고 기다렸을 뿐입니다. 그리고 폰으로 인스타를 열어보니까 릴스가 진짜 올라가 있었어요.</p>
+<img src="04.jpg" alt="멈추고 다시확인" loading="lazy">
+<img src="05.jpg" alt="폰으로확인" loading="lazy">
+<h2>6. 써보고 느낀 점, 그리고 조심할 것</h2>
+<p>AI를 여러 개 쓰는 분들은 아실 거예요. 각자 잘하는 게 달라서 결국 여러 개를 쓰게 되는데, 그러면 걔들 사이를 오가는 게 일이 됩니다. 스카이다이브는 그 '사이'를 맡아요. 이제 저는 AI한테 일을 시키는 사람이 아니라, AI가 AI한테 일 시키는 걸 지켜보는 사람이 됐습니다.</p>
+<p>다만 두 가지는 꼭 말씀드리고 싶어요. 첫째, 얘는 진짜로 제 컴퓨터를 만집니다. 화면에 띄워둔 건 다 볼 수 있다는 뜻이니까, 시키기 전에 보면 안 되는 창은 닫아두세요. 둘째, 업로드나 결제처럼 되돌리기 어려운 버튼은 사람이 지켜보는 게 맞습니다.</p>
+<p>오늘 하나만 해보세요. 평소에 AI 두 개 사이에서 복사·붙여넣기 하던 일 하나를 골라서, 그 택배기사 자리를 챗GPT한테 넘겨보는 겁니다. 처음 마우스가 혼자 움직이는 순간, 제가 왜 "특이점이 오고 있다"고 했는지 아실 거예요.</p>
+<hr>
+<p><i>본 글은 개인 사용 경험 기록이며, 특정 서비스·요금제에 대한 추천이나 광고가 아닙니다(협찬 없음). 메뉴 이름과 위치는 2026년 12월 제 화면 기준이고, 앱 업데이트에 따라 바뀔 수 있습니다. 이 글은 Claude로 자료를 정리했습니다.</i></p>
+<p>출처: OpenAI 도움말 「Using Skydive on Mac and Windows」(help.openai.com/en/articles/20001745: Pro 100·200·500 포함, Plus는 체험, 유럽경제지역·영국·스위스 제외, macOS 26 이상, 주당 사용 시간 Pro 100 약 5시간·Pro 200 약 10시간) · OpenAI 도움말 「Skydive holiday promo」(help.openai.com/en/articles/20001753: Plus 주 1시간 무료, 2027-01-02 10:00 PT까지, 첫 사용부터 7일마다 리셋) · OpenAI 커뮤니티 발표 「Meet Skydive」(2026-12-14) · 앱 위치·권한 경로는 본인 맥(챗GPT 앱 26.1215, 12/21)으로 확인 · 릴레이 과정은 12/21 화면 녹화로 확인</p>
+<p>태그: #챗GPT #스카이다이브 #ChatGPTSkydive #AI에이전트 #컴퓨터조작 #업무자동화 #인스타자동화 #직장인AI #클로드 #검수지표</p>
+<p><i>Claude로 자료를 정리했습니다. 특정 서비스 가입 권유가 아니라 직접 써본 기록입니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>
