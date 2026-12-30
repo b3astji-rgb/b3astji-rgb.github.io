@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>코스피에 보조지표 켜보기 | 김부새 · 검수지표</title>
+<meta name="description" content="2026년 코스피에 보조지표를 하나씩 켜보는 페이지. 어디를 봐야 하는지, 언제 맞았고 언제 속았는지 같이 표시했어요.">
+<meta name="author" content="김부새">
+<link rel="canonical" href="https://kimbusae.com/indicators/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="코스피에 보조지표 켜보기">
+<meta property="og:description" content="맞은 자리는 동그라미, 속은 자리는 엑스. 2026년 코스피에 하나씩 켜보세요.">
+<meta property="og:url" content="https://kimbusae.com/indicators/">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#1A1B1F;--fg:#F0EFEC;--muted:#A3A19B;--line:#2c2d33;--card:#222328;--accent:#28649E;--ok:#5cc98b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.6;word-break:keep-all;-webkit-text-size-adjust:100%}
+a{color:inherit}
+main{max-width:920px;margin:0 auto;padding:20px 16px 72px}
+.top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.top a{text-decoration:none}
+h1{font-size:clamp(25px,5.4vw,38px);line-height:1.25;letter-spacing:-.03em;margin:22px 0 8px}
+.sub{margin:0 0 18px;color:var(--muted);font-size:15px}
+.key{display:inline-flex;align-items:center;gap:5px;color:var(--fg);white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:1px solid var(--line);border-radius:10px}
+button:focus-visible,a:focus-visible{outline:2px solid #6fa8dc;outline-offset:2px}
+.chart{background:#16171a;border:1px solid var(--line);border-radius:14px;padding:10px 8px 6px}
+.bar{display:flex;gap:6px;align-items:center;padding:0 4px 6px;flex-wrap:wrap;min-height:36px}
+.bar button{font-size:13px;padding:4px 10px;min-height:32px}
+.bar button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.read{font-size:13px;color:var(--muted);padding:0 4px;min-height:42px;font-variant-numeric:tabular-nums}
+.read b{color:var(--fg);font-weight:600}
+.sw{display:inline-block;width:12px;height:3px;border-radius:2px;margin:0 4px 0 0;vertical-align:middle}
+.read span.it{margin-right:12px;white-space:nowrap}
+svg{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+svg text{font-family:inherit;fill:var(--muted);font-size:11px}
+.ev{cursor:pointer}
+.tabs,.chips{display:flex;gap:7px;margin-top:12px}
+.tabs{overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:2px 16px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{border:0;border-bottom:2px solid transparent;border-radius:0;padding:6px 6px;white-space:nowrap;color:var(--muted);font-size:15px;min-height:40px}
+.tabs button[aria-selected=true]{color:var(--fg);border-color:var(--fg);font-weight:700}
+.chips{flex-wrap:wrap}
+.chips button{padding:8px 14px;min-height:42px;border-radius:21px;font-size:15px;background:var(--card)}
+.chips button[aria-pressed=true]{background:var(--accent);border-color:#4b86bf;font-weight:700}
+.chips button:disabled{opacity:.45;cursor:default}
+.info{margin-top:18px}
+.info h2{font-size:23px;margin:0;letter-spacing:-.02em}
+.plain{margin:2px 0 14px;color:var(--muted)}
+.look{background:var(--card);border-radius:12px;padding:14px 16px;margin:0 0 10px}
+.look small,.case small{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.case{display:grid;grid-template-columns:30px 1fr;gap:10px;width:100%;text-align:left;padding:14px 16px 14px 12px;margin:0 0 8px;background:none;border-radius:12px}
+.case:hover,.case.on{background:var(--card)}
+.case .go{color:#8fbde8;font-size:13px;white-space:nowrap}
+.foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.foot a{color:#8fbde8}
+.foot button{padding:9px 16px;min-height:42px}
+.note{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.note p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="/">← 김부새</a><a href="/blog/indicator-guide-20261230/">보조지표 글 35편</a></div>
+<h1>코스피에 보조지표를<br>하나씩 켜봤습니다</h1>
+<p class="sub">저도 다 써본 건 아니라 2026년 코스피에 켜봤어요.<br>지표 말이 맞은 자리는 <span class="key"><svg width="16" height="16" style="width:16px;display:inline-block"><circle cx="8" cy="8" r="6" fill="none" stroke="#5cc98b" stroke-width="2.4"/></svg>동그라미</span>, 속은 자리는 <span class="key"><svg width="16" height="16" style="width:16px;display:inline-block"><path d="M3 3L13 13M13 3L3 13" stroke="#F0EFEC" stroke-width="2.4" stroke-linecap="round"/></svg>엑스</span>.</p>
+<section class="chart" aria-label="2026년 코스피 차트">
+  <div class="bar" id="bar"></div>
+  <div class="read" id="read" aria-live="off"></div>
+  <div id="cv"></div>
+</section>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="chips" id="chips"></div>
+<section class="info" id="info" aria-live="polite"></section>
+<div class="note">
+<p>표시한 자리는 다 지나고 나서 고른 거예요. 그날은 동그라미인지 엑스인지 아무도 몰랐어요. 사라, 팔라는 얘기가 아니에요.</p>
+<p>2026년 1월 2일~12월 30일 코스피 하루치 가격으로 계산했어요. '한 달 뒤'는 20거래일 뒤 종가예요. 앱마다 계산이 조금씩 달라서 숫자가 다를 수 있어요.</p>
+</div>
+</main>
+<script src="data.js"></script>
+<script>
+const L=window.LAB,N=L.dates.length,by={};L.ind.forEach(x=>by[x.no]=x);
+const GR={"처음이라면":[1,3,4,5,7,8],"추세":[],"과열":[],"봉투":[],"거래량":[],"흔들림":[],"가격 줄":[],"봉 모양":[],"시장 분위기":[]};
+L.ind.forEach(x=>{if(!GR[x.grp])GR[x.grp]=[];GR[x.grp].push(x.no)});GR["전체"]=L.ind.map(x=>x.no);
+const W="#F0EFEC",RED="#e0564a",BLU="#3987e5",$=i=>document.getElementById(i);
+let on=[],tab="처음이라면",v=[0,N-1],cur=null,hov=null,geo=null;
+const foc=()=>by[on[on.length-1]],f0=(x,n=0)=>x==null?"–":x.toLocaleString("ko-KR",{minimumFractionDigits:n,maximumFractionDigits:n}).replace("-","−");
+const md=i=>{const[,m,d]=L.dates[i].split("-");return +m+"월 "+ +d+"일"};
+const dgt=s=>{const m=Math.max(...s.d.map(z=>Math.abs(z||0)));return m>1000?0:m>=2?1:2};
+function setOn(no){on=on.filter(x=>x!==no);on.push(no);if(on.length>3)on.shift();cur=null;v=[0,N-1];const z=by[no].zoomfirst;if(z){const i=L.dates.indexOf("2026-"+z);v=[Math.max(0,i-22),N-1]}draw()}
+function toggle(no){if(on.includes(no)){on=on.filter(x=>x!==no);cur=null;v=[0,N-1];draw()}else setOn(no)}
+function goEv(k){const e=foc().ev[k];cur=k;const a=Math.max(0,e.r[0]-(e.r[0]<e.i?6:18));v=[a,Math.min(N-1,Math.max(a+46,e.r[1]+8))];if(v[1]-v[0]<46)v[0]=Math.max(0,v[1]-46);draw()}
+function line(d,X,Y,step){let s="",pen=0,py=0;for(let i=v[0];i<=v[1];i++){const q=d[i];if(q==null){pen=0;continue}const x=X(i),yy=Y(q);s+=pen?(step?`H${(x-geo.bw/2).toFixed(1)}V${yy.toFixed(1)}H${(x+geo.bw/2).toFixed(1)}`:`L${x.toFixed(1)} ${yy.toFixed(1)}`):`M${x.toFixed(1)} ${yy.toFixed(1)}`;pen=1}return s}
+function ticks(a,b,n){const r=(b-a)/n,p=10**Math.floor(Math.log10(r)),s=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=r),o=[];for(let t=Math.ceil(a/s)*s;t<=b;t+=s)o.push(+t.toFixed(6));return o}
+function chart(){
+ const w=Math.max(300,$("cv").clientWidth),wide=w>600,H=wide?360:270,PH=wide?130:108,GAP=26,pr=46,pl=6,F=foc();
+ const n=v[1]-v[0]+1,bw=(w-pl-pr)/n,X=i=>pl+(i-v[0]+.5)*bw;geo={w,bw,pl,X};
+ const src=F&&F.ha?L.ha:L,cand=n<=80||(F&&F.ha);
+ let lo=1e9,hi=-1e9;const up=x=>{if(x!=null){lo=Math.min(lo,x);hi=Math.max(hi,x)}};
+ for(let i=v[0];i<=v[1];i++){up(src.l[i]);up(src.h[i])}
+ on.forEach(k=>(by[k].over||[]).forEach(s=>{for(let i=v[0];i<=v[1];i++)if(s.d[i]!=null&&s.d[i]>lo*.8&&s.d[i]<hi*1.2)up(s.d[i])}));
+ const pad=(hi-lo)*.09;lo-=pad;hi+=pad;const T=14,Yp=q=>T+(hi-q)/(hi-lo)*(H-T);
+ const pans=on.filter(k=>by[k].panel),HT=H+pans.length*(PH+GAP)+24;let s="";
+ s+=`<defs><clipPath id="cp"><rect x="${pl}" y="0" width="${w-pl-pr}" height="${H}"/></clipPath></defs>`;
+ on.forEach(k=>{const t=by[k].tint;if(!t)return;for(let i=v[0];i<=v[1];i++)s+=`<rect x="${(X(i)-bw/2).toFixed(1)}" y="${T}" width="${(bw+.4).toFixed(1)}" height="${H-T}" fill="${t[i]==1?RED:BLU}" opacity=".16"/>`});
+ ticks(lo,hi,5).forEach(t=>{s+=`<line x1="${pl}" x2="${w-pr}" y1="${Yp(t)}" y2="${Yp(t)}" stroke="#2a2b30"/><text x="${w-pr+5}" y="${Yp(t)+4}">${f0(t)}</text>`});
+ let lm="",lx=-99;for(let i=v[0];i<=v[1];i++){const m=L.dates[i].slice(5,7),x=X(i);if(n>80?m!==lm:(i-v[0])%Math.ceil(n/5)===0){if(x-lx>(wide?40:34)&&x<w-pr-14){s+=`<text x="${x}" y="${HT-6}" text-anchor="${i===v[0]?"start":"middle"}">${n>80?+m+"월":+m+"/"+ +L.dates[i].slice(8)}</text>`;lx=x}}lm=m}
+ s+=`<g clip-path="url(#cp)">`;
+ on.forEach(k=>{const I=by[k],op=I===F?1:.4;
+  if(I.band){const[a,b]=I.band.map(j=>I.over[j].d);let p="",q="";for(let i=v[0];i<=v[1];i++)if(a[i]!=null&&b[i]!=null){p+=(p?"L":"M")+X(i).toFixed(1)+" "+Yp(a[i]).toFixed(1);q="L"+X(i).toFixed(1)+" "+Yp(b[i]).toFixed(1)+q}s+=`<path d="${p+q}Z" fill="${BLU}" opacity="${.14*op}"/>`}
+  if(I.levels)I.levels.forEach(([l,q])=>{const m=l[0]=="5"||l.startsWith("61");if(q>lo&&q<hi)s+=`<line x1="${pl}" x2="${w-pr}" y1="${Yp(q)}" y2="${Yp(q)}" stroke="${m?"#c98500":"#6a645d"}" stroke-dasharray="5 4" stroke-width="1.5" opacity="${op}"/><text x="${pl+4}" y="${Yp(q)-4}" style="fill:${W}">${l} · ${f0(q)}</text>`});
+  (I.over||[]).forEach(o=>{if(o.t==="dots"){for(let i=v[0];i<=v[1];i++)s+=`<circle cx="${X(i).toFixed(1)}" cy="${Yp(o.d[i]).toFixed(1)}" r="${n>80?1.6:2.6}" fill="${o.dir[i]==1?RED:BLU}" opacity="${op}"/>`}
+   else if(o.t==="dir"){[1,-1].forEach(z=>{s+=`<path d="${line(o.d.map((q,i)=>o.dir[i]==z?q:null),X,Yp)}" fill="none" stroke="${z==1?RED:BLU}" stroke-width="2.6" opacity="${op}"/>`})}
+   else s+=`<path d="${line(o.d,X,Yp,o.step)}" fill="none" stroke="${o.c}" stroke-width="${o.w||2}" stroke-linejoin="round" opacity="${op}"/>`})});
+ if(cand){for(let i=v[0];i<=v[1];i++){const a=src.o[i],b=src.c[i],c=b>=a?RED:BLU,x=X(i),t=Yp(Math.max(a,b)),u=Math.max(1,Math.abs(Yp(a)-Yp(b))),cw=Math.max(1,bw*.66);s+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${Yp(src.h[i]).toFixed(1)}" y2="${Yp(src.l[i]).toFixed(1)}" stroke="${c}" stroke-width="1"/><rect x="${(x-cw/2).toFixed(1)}" y="${t.toFixed(1)}" width="${cw.toFixed(1)}" height="${u.toFixed(1)}" fill="${c}"/>`}}
+ else s+=`<path d="${line(L.c,X,Yp)}" fill="none" stroke="${W}" stroke-width="2" stroke-linejoin="round"/>`;
+ s+=`</g>`;geo.p=[];
+ pans.forEach((k,j)=>{const I=by[k],P=I.panel,y0=H+GAP+j*(PH+GAP),op=I===F?1:.55;let a=P.lo??1e9,b=P.hi??-1e9;const tr=q=>P.log?Math.log(q):q;
+  if(P.lo==null||P.hi==null){P.ser.forEach(o=>{for(let i=v[0];i<=v[1];i++)if(o.d[i]!=null){if(P.lo==null)a=Math.min(a,o.d[i]);if(P.hi==null)b=Math.max(b,o.d[i])}});P.lines.forEach(q=>{if(P.lo==null)a=Math.min(a,q);if(P.hi==null)b=Math.max(b,q)});const z=P.log?0:(b-a)*.07;if(P.lo==null)a-=z;if(P.hi==null)b+=z}
+  const Y=q=>y0+(tr(b)-tr(q))/(tr(b)-tr(a))*PH;
+  s+=`<g opacity="${op}"><text x="${pl+2}" y="${y0-7}" style="fill:${W}">${P.title}</text>`;
+  (P.lines.length?P.lines:ticks(a,b,3)).forEach(q=>{s+=`<line x1="${pl}" x2="${w-pr}" y1="${Y(q)}" y2="${Y(q)}" stroke="${P.lines.length?"#77736c":"#2a2b30"}" ${P.lines.length?'stroke-dasharray="4 4"':""}/><text x="${w-pr+5}" y="${Y(q)+4}">${f0(q,Number.isInteger(q)?0:1)}</text>`});
+  P.ser.forEach(o=>{if(o.t==="bar"||o.t==="updn"||o.t==="area"){const z=Y(Math.max(a,0));for(let i=v[0];i<=v[1];i++){const q=o.d[i];if(q==null)continue;const c=o.t==="updn"?(L.up[i]?RED:BLU):q>=0?RED:BLU,t=Y(q);s+=`<rect x="${(X(i)-bw*.38).toFixed(1)}" y="${Math.min(t,z).toFixed(1)}" width="${(bw*.76).toFixed(1)}" height="${Math.max(.5,Math.abs(t-z)).toFixed(1)}" fill="${c}" opacity=".7"/>`}}
+   else s+=`<path d="${line(o.d,X,Y,o.step)}" fill="none" stroke="${o.c}" stroke-width="${o.w||2}" stroke-linejoin="round"/>`});s+=`</g>`});
+ const BH=H+pans.length*(PH+GAP);
+ if(F)F.ev.forEach((e,k)=>{if(e.i<v[0]||e.i>v[1])return;const x=X(e.i),q=src.c[e.i],yy=Yp(q),c=e.ok?"#5cc98b":W,hot=cur===k,r=hot?15:12;
+  s+=`<line x1="${x}" x2="${x}" y1="${yy+r}" y2="${BH}" stroke="${c}" stroke-dasharray="2 4" opacity="${hot?.8:.35}"/>`;
+  s+=`<g class="ev" data-k="${k}" role="button" aria-label="${md(e.i)} ${e.l} ${e.ok?"맞은 자리":"속은 자리"}"><circle cx="${x}" cy="${yy}" r="22" fill="transparent"/>`+(e.ok?`<circle cx="${x}" cy="${yy}" r="${r}" fill="none" stroke="#16171a" stroke-width="6"/><circle cx="${x}" cy="${yy}" r="${r}" fill="none" stroke="${c}" stroke-width="3"/>`:[["#16171a",7],[c,3]].map(([cc,ww])=>`<path d="M${x-r*.75} ${yy-r*.75}l${r*1.5} ${r*1.5}m0 ${-r*1.5}l${-r*1.5} ${r*1.5}" stroke="${cc}" stroke-width="${ww}" stroke-linecap="round" fill="none"/>`).join(""))+`</g>`;
+  if(hot){const top=yy-r-10<T+10,tx=Math.min(Math.max(x,60),w-pr-60);s+=`<text x="${tx}" y="${top?yy+r+18:yy-r-8}" text-anchor="middle" style="fill:${W};font-size:13px;font-weight:700;paint-order:stroke;stroke:#16171a;stroke-width:5px">${md(e.i)} ${e.l}</text>`}});
+ s+=`<line id="hl" y1="${T}" y2="${BH}" stroke="${W}" opacity="0" stroke-width="1"/>`;
+ $("cv").innerHTML=`<svg viewBox="0 0 ${w} ${HT}" height="${HT}" role="img" aria-label="2026년 코스피${F?"와 "+F.name:""}">${s}</svg>`;
+ const sv=$("cv").firstChild;sv.onpointermove=sv.onpointerdown=e=>{const b=sv.getBoundingClientRect(),i=Math.round((e.clientX-b.left)*w/b.width/bw-pl/bw-.5)+v[0];hov=Math.min(v[1],Math.max(v[0],i));const h=$("hl");h.setAttribute("x1",X(hov));h.setAttribute("x2",X(hov));h.setAttribute("opacity",".35");read()};
+ sv.onpointerleave=()=>{hov=null;$("hl").setAttribute("opacity",0);read()};
+ sv.querySelectorAll(".ev").forEach(g=>g.onclick=()=>goEv(+g.dataset.k));
+}
+function read(){const i=hov??(cur!=null&&foc()?foc().ev[cur].i:v[1]),p=i?(L.c[i]/L.c[i-1]-1)*100:null;let s=`<b>${md(i)} 코스피 ${f0(L.c[i])}</b>${p==null?"":` (${p>=0?"+":"−"}${Math.abs(p).toFixed(2)}%)`}<br>`;
+ on.slice().reverse().forEach(k=>{const I=by[k];[...(I.over||[]),...(I.panel?I.panel.ser:[])].forEach(o=>{if(!o.l&&o.t!=="area")return;const c=o.dir?(o.dir[i]==1?RED:BLU):o.t==="bar"||o.t==="updn"||o.t==="area"?"#8b857d":o.c;s+=`<span class="it"><i class="sw" style="background:${c}"></i>${o.l||I.name} ${f0(o.d[i],dgt(o))}</span>`})});$("read").innerHTML=s}
+function draw(){
+ const F=foc();document.title=(F?F.name+" · ":"")+"코스피에 보조지표 켜보기 | 김부새 · 검수지표";
+ const z=v[0]===0&&v[1]===N-1;$("bar").innerHTML=`<button data-a="all" aria-pressed="${z}">올해 전체</button>`+(z?"":`<button data-a="l" aria-label="앞으로 이동">◀</button><button data-a="r" aria-label="뒤로 이동">▶</button>`)+on.map(k=>`<button data-x="${k}" aria-label="${by[k].name} 끄기">${by[k].name} ✕</button>`).join("");
+ $("bar").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.x)return toggle(+b.dataset.x);const n=v[1]-v[0],m=Math.round(n/2);if(b.dataset.a==="all"){v=[0,N-1];cur=null}else if(b.dataset.a==="l"){const a=Math.max(0,v[0]-m);v=[a,a+n]}else{const q=Math.min(N-1,v[1]+m);v=[q-n,q]}draw()};
+ $("tabs").innerHTML=Object.keys(GR).map(g=>`<button role="tab" aria-selected="${g===tab}" data-g="${g}">${g}</button>`).join("");
+ $("chips").innerHTML=GR[tab].map(k=>`<button data-k="${k}" ${by[k].soon?"disabled":""} aria-pressed="${on.includes(k)}">${by[k].name}${by[k].soon?" · 준비 중":""}</button>`).join("");
+ chart();read();
+ if(!F){$("info").innerHTML=`<p class="plain">위에서 지표를 하나 눌러보세요. 세 개까지 겹쳐볼 수 있어요.</p>`;return}
+ const ic=ok=>`<svg width="26" height="26" viewBox="0 0 26 26" style="width:26px" aria-hidden="true">${ok?'<circle cx="13" cy="13" r="9" fill="none" stroke="#5cc98b" stroke-width="3"/>':'<path d="M6 6L20 20M20 6L6 20" stroke="#F0EFEC" stroke-width="3" stroke-linecap="round"/>'}</svg>`;
+ $("info").innerHTML=`<h2>${F.name}</h2><p class="plain">${F.plain}</p><div class="look"><small>여기를 보세요</small>${F.look}</div>`+F.ev.map((e,k)=>`<button class="case ${cur===k?"on":""}" data-k="${k}">${ic(e.ok)}<span><small>${e.ok?"이때 맞았어요":"이때 속았어요"}</small>${e.t} <span class="go">${cur===k?"보는 중":"그 자리 보기 →"}</span></span></button>`).join("")+`<div class="foot"><a href="/blog/${F.slug}/">${F.name} 글로 더 읽기</a><button id="nx">다음 지표 →</button></div>`;
+ $("info").querySelectorAll(".case").forEach(b=>b.onclick=()=>{goEv(+b.dataset.k);const r=document.querySelector(".chart").getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)document.querySelector(".chart").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
+ $("nx").onclick=()=>{let a=GR[tab].filter(k=>!by[k].soon),i=a.indexOf(F.no),nx=a[i+1];if(i<0||nx==null){const g=Object.keys(GR),q=g[(g.indexOf(tab)+1)%g.length];tab=q;nx=GR[tab].find(k=>!by[k].soon)}on=[];setOn(nx);document.querySelector(".chart").scrollIntoView({block:"start"})};
+}
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const x=$("tabs").scrollLeft;tab=b.dataset.g;draw();$("tabs").scrollLeft=x};
+$("chips").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled)toggle(+b.dataset.k)};
+let rw=0;addEventListener("resize",()=>{if(innerWidth!==rw){rw=innerWidth;draw()}});rw=innerWidth;
+const hs=+location.hash.slice(1);setOn(by[hs]&&!by[hs].soon?hs:4);
+</script>
+</body>
+</html>
