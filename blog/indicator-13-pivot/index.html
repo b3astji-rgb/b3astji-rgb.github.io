@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>피봇, 어제 숫자 3개로 오늘의 지도를 그린다 [보조지표 13편] | 김부새 · 검수지표</title>
+<meta name="description" content="피봇은 어제의 고가·저가·종가를 평균 낸 가격이다. 거기서 위로 저항 두 줄, 아래로 지지 두 줄을 계산한다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-13-pivot/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="피봇, 어제 숫자 3개로 오늘의 지도를 그린다 [보조지표 13편]">
+<meta property="og:description" content="피봇은 어제의 고가·저가·종가를 평균 낸 가격이다. 거기서 위로 저항 두 줄, 아래로 지지 두 줄을 계산한다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-13-pivot/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-13-pivot/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "피봇, 어제 숫자 3개로 오늘의 지도를 그린다 [보조지표 13편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-13-pivot/",
+  "description": "피봇은 어제의 고가·저가·종가를 평균 낸 가격이다. 거기서 위로 저항 두 줄, 아래로 지지 두 줄을 계산한다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-13-pivot/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-cta { position:absolute; z-index:3; right:24px; bottom:64px; color:var(--fg); text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-cta { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>피봇, 어제 숫자 3개로 오늘의 지도를 그린다 [보조지표 13편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 피봇은 어제의 고가·저가·종가를 평균 낸 가격이다. 거기서 위로 저항 두 줄, 아래로 지지 두 줄을 계산한다.<br>2. 코스피가 하루 중에 1차 저항에 닿은 날은 50.7%, 1차 지지에 닿은 날은 45.6%였다.<br>3. 1차 저항에 닿은 날 중 58%는 그 위에서 끝났다. 저항이라는 이름과 달리 막힌 날이 더 적었다.</blockquote>
+<p>지금까지의 지표는 전부 장이 열리면 움직였습니다. 가격이 바뀌면 선도 바뀌어요. 피봇은 반대입니다. <b>장이 열리기 전에 이미 다 정해져 있고, 하루 종일 안 움직입니다.</b> 그래서 하루 안에 사고파는 사람들이 좋아해요. 단타를 안 하는 사람에게도 한 가지는 쓸모가 있습니다. 그건 뒤에서 얘기할게요.</p>
+<h2>유래: 소리 지르며 거래하던 시절의 암산</h2>
+<p>피봇은 만든 사람의 이름이 없습니다. 영어로는 아예 '플로어 트레이더 피봇'이라고 불러요. 거래소 바닥에서 손짓과 고함으로 거래하던 사람들이 쓰던 계산이라는 뜻입니다. 시카고의 밀 거래장에서 한 트레이더가 1980년대 이전에 만들었다는 이야기가 있지만 이름은 전해지지 않아요.</p>
+<p>왜 이런 계산이 필요했을지는 상상이 됩니다. 눈앞에 차트가 없었어요. 그래서 아침에 어제 숫자 세 개로 오늘 볼 자리를 종이에 적어두고 들어간 겁니다. 계산이 이렇게 단순한 이유가 그거예요.</p>
+<h2>원리: 덧셈 두 번, 나눗셈 한 번</h2>
+<ul><li><b>피봇(PP)</b> = (어제 고가 + 어제 저가 + 어제 종가) ÷ 3</li><li><b>1차 저항(R1)</b> = PP × 2 − 어제 저가</li><li><b>1차 지지(S1)</b> = PP × 2 − 어제 고가</li><li><b>2차 저항(R2)</b> = PP + (어제 고가 − 어제 저가)</li><li><b>2차 지지(S2)</b> = PP − (어제 고가 − 어제 저가)</li></ul>
+<p>12월 28일 코스피로 29일의 지도를 그려볼게요. 28일 고가 5,234.55, 저가 5,125.49, 종가 5,139.09입니다.</p>
+<ul><li>PP = (5,234.55 + 5,125.49 + 5,139.09) ÷ 3 = <b>5,166.38</b></li><li>R1 = 5,166.38 × 2 − 5,125.49 = <b>5,207.26</b></li><li>S1 = 5,166.38 × 2 − 5,234.55 = <b>5,098.20</b></li><li>R2 = 5,166.38 + 109.06 = <b>5,275.44</b></li><li>S2 = 5,166.38 − 109.06 = <b>5,057.32</b></li></ul>
+<p>(소수점 아래 반올림 때문에 직접 계산하면 0.01 정도 다를 수 있어요.)</p>
+<p>공식을 보면 재밌는 게 있습니다. 어제 많이 흔들렸으면 줄 사이가 넓어지고, 조용했으면 좁아져요. 그리고 어제 종가가 고가 근처에서 끝났으면 PP도 위로 올라갑니다. <b>어제의 기분을 오늘의 자로 바꿔놓은 것</b>이에요.</p>
+<h2>켜는 법</h2>
+<p>지표 설정에서 '피봇' 또는 'Pivot'을 켭니다. 국내 앱에는 '피봇 분석'이라는 이름으로 2차 저항부터 2차 지지까지 다섯 줄이 나오는 경우가 많아요.</p>
+<p>일봉 차트에 켜면 줄이 매일 바뀌어서 지저분합니다. <b>분봉 차트</b>에 켜야 하루 종일 가만히 있는 가로줄로 보여요. 주간 피봇을 지원하는 앱이면 일봉에는 주간으로 켜세요. 지난주 고가·저가·종가로 이번 주의 지도를 그리는 겁니다.</p>
+<p>종류도 여러 가지예요. 위 공식이 표준이고, 피보나치 비율을 쓰는 것, 카마릴라라고 줄이 여덟 개인 것도 있습니다. 처음에는 표준 하나면 충분해요.</p>
+<h2>읽는 법</h2>
+<p><b>1. 피봇 위에서 시작했나 아래에서 시작했나.</b> 시가가 PP 위면 어제의 평균보다 비싸게 출발한 겁니다. 오늘의 첫인상이에요.</p>
+<p><b>2. 어디까지 갔나.</b> 보통은 R1과 S1 사이에서 놉니다. R2나 S2까지 가면 평소보다 큰 날이에요.</p>
+<p><b>3. 닿았을 때 어떻게 하나.</b> 닿자마자 돌아서는지, 뚫고 자리를 잡는지를 봅니다. 줄이 답을 주는 게 아니라, <b>어디를 지켜볼지</b>를 정해줘요.</p>
+<h2>예시: 12월 29일</h2>
+<img src="01.jpg" alt="12월 29일 코스피 피봇" loading="lazy">
+<p>위에서 그린 지도 위에 실제 29일을 얹어봤습니다. 시가 5,181.18로 피봇 위에서 출발했어요. 아침에 5,172.13까지 내려갔는데 피봇 5,166.38 바로 위에서 멈췄습니다. 그러고는 1차 저항 5,207.26을 뚫고 고가 5,239.77, 종가 5,238.44로 끝났어요. 2차 저항 5,275.44에는 못 갔고요.</p>
+<p>기가 막히게 맞은 것 같죠. <b>이런 날만 골라서 보여주면 피봇은 마법처럼 보입니다.</b> 저도 지금 하나 골라서 보여드린 거예요. 그래서 전부 세어봤습니다.</p>
+<h2>실제로 재봤습니다</h2>
+<p>2000년부터 6,646거래일을 전부 계산했습니다.</p>
+<ul><li>하루 중에 <b>피봇(PP)을 지나간 날</b>: 54.2%</li><li><b>1차 저항(R1)에 닿은 날</b>: 50.7%</li><li><b>1차 지지(S1)에 닿은 날</b>: 45.6%</li><li><b>2차 저항(R2)에 닿은 날</b>: 25.4%</li><li><b>2차 지지(S2)에 닿은 날</b>: 24.8%</li><li><b>R1과 S1 사이에서 끝난 날</b>: 45.0%</li></ul>
+<p>R1에 닿을 확률은 거의 반반이고, R2까지 갈 확률은 넷 중 하나예요. 이건 쓸모 있는 감각입니다. "오늘 R2까지 가겠지"라고 생각했다면 그건 넷 중 하나를 바라는 거니까요.</p>
+<p><b>저항은 막아주나.</b> R1에 닿은 날 중 종가가 R1 아래로 밀린 날은 41.7%입니다. 나머지 <b>58.3%는 R1 위에서 끝났어요.</b> S1도 비슷합니다. 닿은 날 중 종가가 다시 S1 위로 올라온 건 44.3%뿐이에요. 이름은 저항과 지지인데, 막은 날보다 뚫린 날이 많았습니다.</p>
+<p><b>첫인상은 하루를 가나.</b> 시가가 피봇 위였던 날, 종가도 피봇 위였던 비율은 72.8%입니다. 높아 보이는데 당연한 면이 있어요. 이미 위에서 출발했으니 위에서 끝나기 쉬운 거지, 시가에 사면 72.8% 확률로 번다는 말이 아닙니다. 이 두 문장을 헷갈리면 큰일 나요.</p>
+<p>올해는 어땠을까요. R2에 닿은 날이 31.7%로 평소보다 많았고, R1과 S1 사이에서 끝난 날은 37.9%로 줄었습니다. 어제의 자로 재기엔 오늘이 너무 크게 움직인 해였어요.</p>
+<h2>단타를 안 해도 쓸모 있는 한 가지</h2>
+<p>피봇의 숨은 장점은 <b>장이 열리기 전에 숫자를 적게 만든다</b>는 겁니다.</p>
+<p>장이 열리면 사람은 흥분합니다. 빨간 불이 켜지면 어디까지 갈지 상상하고, 파란 불이 켜지면 끝없이 빠질 것 같아요. 그런데 아침에 "오늘 보통 폭은 5,098에서 5,207"이라고 적어뒀다면 5,190에서 덜 흥분합니다. 평소 범위 안이니까요.</p>
+<p>지표가 맞아서 좋은 게 아니라, 미리 적은 숫자가 있어서 좋은 거예요.</p>
+<h2>손으로 따라 하는 예시</h2>
+<p>어제의 마감 위치에 따라 지도가 어떻게 바뀌는지 볼게요. 가상의 종목, 어제 고가 10,500원, 저가 10,000원은 똑같고 종가만 다릅니다.</p>
+<p><b>종가 10,450원(거의 꼭대기에서 마감)</b></p>
+<p>PP = 30,950 ÷ 3 = 10,317원, R1 = 10,633원, S1 = 10,133원</p>
+<p><b>종가 10,050원(거의 바닥에서 마감)</b></p>
+<p>PP = 30,550 ÷ 3 = 10,183원, R1 = 10,367원, S1 = 9,867원</p>
+<p>첫 번째 지도에서 R1은 어제 고가(10,500원)보다 위에 있어요. 오늘 신고가 쪽 자리를 볼 준비를 하라는 뜻이 됩니다. 두 번째 지도에서는 S1이 어제 저가(10,000원)보다 아래예요. <b>똑같은 폭으로 움직인 날인데 어디서 끝났느냐로 지도가 통째로 옮겨갑니다.</b></p>
+<p>이제 오늘 시가가 10,200원이라고 해보죠. 첫 번째 지도에서는 피봇 아래에서 출발한 거고, 두 번째 지도에서는 피봇 위에서 출발한 겁니다. 같은 10,200원인데 첫인상이 반대예요. 피봇이 하는 일은 결국 이겁니다. 오늘 가격을 <b>어제와 비교하는 자리에 놓아주는 것.</b></p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 3차 저항, 3차 지지도 있던데요?</b></p>
+<p>있습니다. 코스피가 2차까지 간 날도 넷 중 하나니까 3차는 더 드물어요. 거기까지 갔다면 지도보다 뉴스를 먼저 보는 게 맞습니다.</p>
+<p><b>Q. 시가까지 넣는 공식도 있던데 뭐가 맞나요?</b></p>
+<p>오늘 시가를 넣거나 종가에 두 배 비중을 주는 변형이 있습니다. 맞고 틀리고가 아니라 다른 지도예요. 하나를 골라서 계속 같은 걸로 보는 게 중요합니다.</p>
+<p><b>Q. 해외 주식은 어느 시간을 하루로 치나요?</b></p>
+<p>정규장만 쓰느냐, 장 시작 전후 거래까지 넣느냐에 따라 고가와 저가가 달라집니다. 앱마다 달라서 피봇도 다르게 나와요. 24시간 열리는 코인은 하루를 언제 끊느냐에 따라서도 바뀝니다.</p>
+<p><b>Q. 피봇만 보고 단타를 해도 되나요?</b></p>
+<p>이 글의 숫자를 다시 보세요. 1차 저항에 닿은 날의 58.3%가 그 위에서 끝났고 41.7%가 밀렸습니다. 어느 쪽으로도 그것만 믿고 매일 베팅할 만한 차이가 아니에요. 수수료와 세금까지 내면 더 그렇습니다.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>큰 뉴스가 나온 날에 쓰는 것.</b> 밤사이 세상이 바뀌었는데 어제 숫자로 만든 지도가 맞을 리 없습니다.</li><li><b>줄에 닿으면 자동으로 사고파는 것.</b> 반 넘게 뚫렸습니다.</li><li><b>갭으로 시작한 날에 PP를 지지로 믿는 것.</b> 2차 저항보다 위에서 시작해버리면 오늘의 지도 밖에서 하루가 시작된 거예요.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내일 아침, 관심 종목 하나의 어제 고가·저가·종가를 더해서 3으로 나눠보세요. 그 숫자를 종이에 적고 장이 끝난 뒤에 한 번만 확인하세요. 닷새만 해보면 이 종목이 어제의 평균을 얼마나 신경 쓰는지 감이 옵니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Floor Trader Pivots (Dummies) <a href="https://www.dummies.com/personal-finance/investing/floor-trader-pivots-and-trend-trading/" rel="nofollow">https://www.dummies.com/personal-finance/investing/floor-trader-pivots-and-trend-trading/</a></li><li>Pivot Points (Barchart) <a href="https://www.barchart.com/education/tips-on-technicals/tot_pivot_points" rel="nofollow">https://www.barchart.com/education/tips-on-technicals/tot_pivot_points</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 12편 엔벨로프 <a href="https://kimbusae.com/blog/indicator-12-envelope/" rel="nofollow">https://kimbusae.com/blog/indicator-12-envelope/</a></li><li>다음 편: 14편 ADR <a href="https://kimbusae.com/blog/indicator-14-adr/" rel="nofollow">https://kimbusae.com/blog/indicator-14-adr/</a></li><li>15편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

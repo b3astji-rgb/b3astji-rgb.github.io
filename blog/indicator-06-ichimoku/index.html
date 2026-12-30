@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일목균형표, 차트에 낀 구름은 26일 전에 이미 그려졌다 [보조지표 6편] | 김부새 · 검수지표</title>
+<meta name="description" content="일목균형표는 과거·현재·미래를 한 화면에 겹쳐 그린 차트다. 구름은 지금 가격이 아니라 26일 앞에 그려진다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-06-ichimoku/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="일목균형표, 차트에 낀 구름은 26일 전에 이미 그려졌다 [보조지표 6편]">
+<meta property="og:description" content="일목균형표는 과거·현재·미래를 한 화면에 겹쳐 그린 차트다. 구름은 지금 가격이 아니라 26일 앞에 그려진다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-06-ichimoku/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-06-ichimoku/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "일목균형표, 차트에 낀 구름은 26일 전에 이미 그려졌다 [보조지표 6편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-06-ichimoku/",
+  "description": "일목균형표는 과거·현재·미래를 한 화면에 겹쳐 그린 차트다. 구름은 지금 가격이 아니라 26일 앞에 그려진다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-06-ichimoku/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-cta { position:absolute; z-index:3; right:24px; bottom:64px; color:var(--fg); text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-cta { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>일목균형표, 차트에 낀 구름은 26일 전에 이미 그려졌다 [보조지표 6편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 일목균형표는 과거·현재·미래를 한 화면에 겹쳐 그린 차트다. 구름은 지금 가격이 아니라 26일 앞에 그려진다.<br>2. 코스피가 구름 위에 있던 날은 60거래일 뒤 평균 +3.64%, 구름 아래는 +0.93%였다.<br>3. 구름을 뚫고 올라간 151번 중 55.6%는 10거래일 안에 다시 구름 위쪽 선 밑으로 내려왔다.</blockquote>
+<p>일목균형표를 켜면 일단 끄고 싶어집니다. 선이 다섯 개에 구름까지 끼어 있거든요. 그런데 이 지표의 이름을 풀면 '한눈에 균형을 보는 표'입니다. 한눈에 보라고 만든 건데 한눈에 안 들어오는 거죠. 순서대로 하나씩 켜면 생각보다 단순합니다. <b>주가의 일기예보</b>라고 생각하고 따라와 보세요.</p>
+<h2>유래: 신문기자가 만든 차트</h2>
+<p>만든 사람은 일본의 <b>호소다 고이치</b>입니다. 신문기자 출신이고, 필명이 일목산인(이치모쿠 산진)이에요. '일목'균형표의 일목이 여기서 왔습니다.</p>
+<p>1930년대에 만들기 시작했다고 알려져 있어요. 컴퓨터가 없던 때라 사람을 모아 손으로 계산했습니다. 일본 증권사 모넥스의 설명에는 약 2,000명이 7년에 걸쳐 완성했다고 나옵니다. 책으로 세상에 공개한 건 1960년대 후반이에요. 1968년이라는 자료도 있고 1969년이라는 자료도 있어서, 정확한 연도는 자료마다 다릅니다.</p>
+<p>서양 지표들이 대부분 가격만 보는데, 이 사람은 <b>시간</b>을 같이 봤습니다. 그래서 9, 26, 52라는 날짜 숫자가 계속 나와요.</p>
+<h2>원리: 선 다섯 개 계산해보기</h2>
+<p>일목은 평균을 쓰지 않습니다. 기간 안의 <b>최고가와 최저가의 한가운데</b>를 써요. 여기가 이평선과 제일 다른 점입니다. 12월 29일 코스피로 하나씩 계산해볼게요.</p>
+<ul><li><b>전환선</b>: 최근 9일 최고 5,312.8과 최저 4,862.1의 가운데 → 5,087</li><li><b>기준선</b>: 최근 26일 최고 5,682.5와 최저 4,586.8의 가운데 → 5,135</li><li><b>선행스팬1</b>: 전환선과 기준선의 가운데 → 5,111, 이걸 26일 앞에 찍는다</li><li><b>선행스팬2</b>: 최근 52일 최고 6,100.1과 최저 4,586.8의 가운데 → 5,343, 이것도 26일 앞에 찍는다</li><li><b>후행스팬</b>: 오늘 종가 5,238을 26일 뒤로 밀어서 찍는다</li></ul>
+<p>선행스팬1과 2 사이를 색칠한 게 구름이에요.</p>
+<h3>구름은 미래를 아는 게 아니다</h3>
+<p>구름이 오늘 캔들보다 앞쪽에 그려져 있으니 미래를 예측한 것처럼 보입니다. 아니에요. <b>이미 지나간 가격으로 계산한 값을 26일 앞에 옮겨 그린 것</b>입니다. 오늘 캔들 밑에 깔린 구름은 26일 전에 계산이 끝났어요. 새 정보는 하나도 없습니다.</p>
+<p>대신 이런 뜻은 있어요. 두세 달 동안 사람들이 사고판 가격대의 가운데가 어디였나. 그 자리에 물려 있는 사람도, 벌고 있는 사람도 많으니 가격이 거기 오면 머뭇거리기 쉽다는 겁니다.</p>
+<h2>켜는 법: 다섯 개를 한꺼번에 켜지 않기</h2>
+<p>지표 설정에서 일목균형표를 켜고 9, 26, 52 기본값은 그대로 둡니다. 그다음 이렇게 하세요.</p>
+<p>1. 처음엔 <b>구름만</b> 남기고 나머지 선을 끕니다.</p>
+<p>2. 구름이 눈에 익으면 <b>기준선</b>을 켭니다.</p>
+<p>3. 그다음 <b>후행스팬</b>, 마지막에 <b>전환선</b>.</p>
+<p>앱에 따라 26일 이동에 오늘을 포함하기도 하고 안 하기도 해서 하루 정도 어긋날 수 있습니다. 이 글은 오늘을 포함해서 셌습니다.</p>
+<h2>읽는 법: 일기예보 보듯이</h2>
+<p><b>1. 지금 날씨.</b> 가격이 구름 위면 맑음, 구름 아래면 흐림, 구름 속이면 안개입니다. 이거 하나만 봐도 절반은 쓴 거예요.</p>
+<p><b>2. 구름의 두께.</b> 두꺼우면 그 가격대에 얽힌 사람이 많다고 봅니다. 얇으면 지나가기 쉽다고들 해요. 이건 아래에서 진짜인지 재봤습니다.</p>
+<p><b>3. 기준선.</b> 26일의 한가운데예요. 가격이 기준선 위면 최근 한 달 남짓의 위쪽 절반에 있는 겁니다.</p>
+<p><b>4. 후행스팬.</b> 어려워 보이는데 질문은 하나입니다. <b>"26일 전에 산 사람이 지금 벌고 있나?"</b> 후행스팬이 그때 캔들보다 위에 있으면 벌고 있는 거고, 아래면 잃고 있는 거예요.</p>
+<p><b>5. 삼박자.</b> 가격이 구름 위, 기준선 위, 후행스팬도 캔들 위. 셋 다 맞으면 가장 좋은 날씨라고 봅니다. 흔히 '삼역호전'이라고 부르는 건 여기서 기준선 대신 전환선이 기준선 위에 있는지를 봐요.</p>
+<h2>실제로 재봤습니다</h2>
+<p>2000년 이후 코스피입니다.</p>
+<table><tr><th>위치</th><th>비중</th><th>20거래일 뒤 평균</th><th>60거래일 뒤 평균</th><th>60일 뒤 오른 비율</th></tr><tr><td>구름 위</td><td>53.4%</td><td>+1.15%</td><td>+3.64%</td><td>63.1%</td></tr><tr><td>구름 속</td><td>14.2%</td><td>−0.18%</td><td>+0.62%</td><td>54.8%</td></tr><tr><td>구름 아래</td><td>32.3%</td><td>+0.47%</td><td>+0.93%</td><td>54.8%</td></tr></table>
+<p>지금까지 본 지표 중에서는 차이가 꽤 선명한 편이에요. 맑은 날이 안개 낀 날보다 나았습니다. 그리고 2편 그물망과 똑같이, <b>제일 나빴던 건 아래가 아니라 '속'</b>이었어요. 이 지수만의 결과지만, 어중간한 자리에서는 할 일이 없다는 말로 읽힙니다.</p>
+<p><b>구름 돌파는 믿을 만한가.</b> 구름을 아래에서 위로 뚫은 게 151번인데 55.6%가 10거래일 안에 구름 위쪽 선 밑으로 다시 내려왔습니다. 1편 이평선(60%대)보다는 낫지만 여전히 절반이 넘어요.</p>
+<p><b>얇은 구름이 쉽게 뚫리나.</b> 돌파한 자리의 구름 두께를 반으로 갈라 봤습니다. 얇은 쪽을 뚫은 뒤 20거래일 평균은 +0.34%, 두꺼운 쪽을 뚫은 뒤는 +2.28%였어요. 각각 75번 정도라 크게 말할 순 없지만, 두꺼운 벽을 넘은 쪽의 힘이 더 셌습니다. 반면 10거래일 안에 되밀린 비율은 얇은 쪽 51.3%, 두꺼운 쪽 60.0%로 두꺼운 쪽이 더 높았고요. 두꺼운 구름은 뚫고 나서도 한 번 더 흔듭니다.</p>
+<p><b>삼박자는.</b> 셋이 다 맞은 날의 60거래일 뒤 평균은 +3.53%. 그냥 '구름 위'인 +3.64%와 다르지 않았어요. 조건을 세 개로 늘려도 구름 하나와 성적이 같았습니다.</p>
+<h2>올해 코스피로 보는 예시</h2>
+<img src="01.jpg" alt="2026년 코스피 일목균형표" loading="lazy">
+<p>6월 22일 꼭대기 이후 경고는 차례로 떴습니다.</p>
+<ul><li><b>첫 번째, 6월 23일, 8,204</b>: 기준선 이탈. 하루에 9.99% 빠진 날입니다.</li><li><b>두 번째, 7월 2일, 7,648</b>: 후행스팬이 캔들 아래로. 26일 전에 산 사람들이 잃기 시작했다는 뜻이에요.</li><li><b>세 번째, 7월 13일, 6,807</b>: 구름 아래로. 맑음에서 흐림으로 바뀌었습니다.</li></ul>
+<p>세 번째까지 기다렸다면 꼭대기에서 이미 25% 내려온 자리입니다. 첫 번째에 움직였다면 빨랐겠지만, 기준선은 평소에도 자주 깨져요. 실제로 6월 23일 이후 7월 1일에는 8,303까지 다시 올라왔습니다. 이때 "거봐, 가짜였네" 하고 마음을 놓기 딱 좋았어요.</p>
+<p>그래서 이 경고 세 개는 '파는 신호'라기보다 <b>생각할 시간표</b>로 쓰는 게 맞습니다. 첫 번째에서 왜 들고 있는지 다시 적어보고, 두 번째에서 어디까지 견딜지 정하고, 세 번째에서 정한 대로 하는 거예요.</p>
+<p>12월 29일은 어떨까요. 종가 5,238은 구름 아래쪽 선 5,195와 위쪽 선 5,879 사이, <b>구름 속</b>입니다. 안개예요. 후행스팬은 26일 전 가격(4,709)보다 위에 있어서, 11월 말에 산 사람들은 벌고 있습니다. 구름 두께가 684포인트나 돼서, 위로 빠져나가려면 아직 641포인트가 남았습니다.</p>
+<h2>손으로 따라 하는 예시</h2>
+<p>기준선이 왜 계단처럼 생겼는지 알면 일목이 훨씬 쉬워집니다. 가상의 종목에서 최근 26일 최고가가 12,000원, 최저가가 10,000원이라고 할게요. 기준선은 한가운데인 11,000원입니다.</p>
+<p>다음 날 가격이 11,500원에서 11,300원으로 움직였어요. 최고가도 최저가도 그대로니까 <b>기준선은 11,000원에서 꼼짝도 안 합니다.</b> 이평선이라면 조금이라도 움직였을 텐데요. 일목은 기록이 깨질 때만 움직입니다.</p>
+<p>며칠 뒤 12,600원 신고가가 나왔어요. 그제야 기준선이 (12,600 + 10,000) ÷ 2 = 11,300원으로 한 계단 올라갑니다. 그리고 어느 날 갑자기 가격은 가만히 있는데 기준선이 또 올라갈 수 있어요. 최저가 10,000원이 찍힌 날이 26일 창문 밖으로 나가서 최저가가 10,800원으로 바뀐 겁니다. 그러면 11,700원이 돼요.</p>
+<p>그래서 기준선이 평평하다는 건 "26일 동안 새 기록이 없다"는 뜻입니다. 평평한 기준선은 가격이 자주 되돌아오는 자리로 많이들 봐요. 최근 범위의 정확한 한가운데니까요.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 양운, 음운이 뭔가요?</b></p>
+<p>선행스팬1이 위에 있으면 양운, 2가 위에 있으면 음운입니다. 짧은 기간의 가운데가 긴 기간의 가운데보다 높으냐 낮으냐예요. 앱에서 빨강과 파랑으로 칠해주는 게 그겁니다.</p>
+<p><b>Q. 구름이 꼬이는 자리가 있어요.</b></p>
+<p>양운이 음운으로, 또는 반대로 바뀌는 자리입니다. 두 선이 만나니까 구름 두께가 0이 돼요. '변곡이 온다'고들 하는데, 여기도 방향은 안 알려줍니다. 얇은 문이 하나 있다는 정도예요.</p>
+<p><b>Q. 해외 주식이나 코인에도 되나요?</b></p>
+<p>계산은 어디서나 됩니다. 다만 코인은 주말에도 열리니까 26일이 정말 26일이에요. 주식의 26거래일은 달력으로 다섯 주가 넘습니다. 같은 숫자지만 담긴 시간이 달라요.</p>
+<p><b>Q. 전환선이 기준선을 뚫는 것도 신호인가요?</b></p>
+<p>네, 짧은 범위의 가운데가 긴 범위의 가운데를 넘은 거라 이평선 골든크로스와 비슷하게 읽습니다. 그리고 비슷하게 자주 속아요. 구름 위에서 난 것과 구름 아래에서 난 것을 구분해서 보는 게 보통입니다.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>앞에 그려진 구름을 예언으로 읽는 것.</b> 지난 가격을 옮겨 그린 겁니다. 내일 뉴스는 모릅니다.</li><li><b>26이라는 숫자를 신비롭게 여기는 것.</b> 만들 당시 일본 시장은 토요일에도 열렸고, 그래서 26이 한 달치 거래일이었다는 설명이 흔합니다. 지금 한 달은 20일 남짓이에요. 그래도 다들 26으로 보기 때문에 그대로 씁니다.</li><li><b>하루짜리 단타에 일봉 일목을 대는 것.</b> 몇 주 단위로 숨 쉬는 지표라, 오늘 살까 말까에는 답을 안 해줍니다.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내 차트에서 일목균형표를 켜고 구름만 남긴 뒤, 지금 맑음·흐림·안개 중 어디인지 한 단어로 적어보세요. 관심 종목 열 개를 이렇게 하면 5분이면 끝납니다. 안개가 많다면, 지금은 뭘 하기보다 기다리는 장이라는 뜻일 수 있어요.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>一目均衡表 (모넥스증권) <a href="https://info.monex.co.jp/technical-analysis/indicators/004.html" rel="nofollow">https://info.monex.co.jp/technical-analysis/indicators/004.html</a></li><li>Ichimoku Kinkō Hyō (Wikipedia) <a href="https://www.wikipedia.org/wiki/Ichimoku" rel="nofollow">https://www.wikipedia.org/wiki/Ichimoku</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 5편 MACD <a href="https://kimbusae.com/blog/indicator-05-macd/" rel="nofollow">https://kimbusae.com/blog/indicator-05-macd/</a></li><li>다음 편: 7편 거래량 <a href="https://kimbusae.com/blog/indicator-07-volume/" rel="nofollow">https://kimbusae.com/blog/indicator-07-volume/</a></li><li>15편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

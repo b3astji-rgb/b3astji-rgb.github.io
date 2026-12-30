@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공포탐욕지수, 탐욕일 때 도망갔으면 두 배를 놓쳤다 [보조지표 15편] | 김부새 · 검수지표</title>
+<meta name="description" content="공포탐욕지수는 CNN이 만든 미국 시장의 기분 온도계다. 0이면 극단적 공포, 100이면 극단적 탐욕이다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-15-fear-greed/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="공포탐욕지수, 탐욕일 때 도망갔으면 두 배를 놓쳤다 [보조지표 15편]">
+<meta property="og:description" content="공포탐욕지수는 CNN이 만든 미국 시장의 기분 온도계다. 0이면 극단적 공포, 100이면 극단적 탐욕이다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-15-fear-greed/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-15-fear-greed/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "공포탐욕지수, 탐욕일 때 도망갔으면 두 배를 놓쳤다 [보조지표 15편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-15-fear-greed/",
+  "description": "공포탐욕지수는 CNN이 만든 미국 시장의 기분 온도계다. 0이면 극단적 공포, 100이면 극단적 탐욕이다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-15-fear-greed/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-cta { position:absolute; z-index:3; right:24px; bottom:64px; color:var(--fg); text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-cta { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>공포탐욕지수, 탐욕일 때 도망갔으면 두 배를 놓쳤다 [보조지표 15편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 공포탐욕지수는 CNN이 만든 미국 시장의 기분 온도계다. 0이면 극단적 공포, 100이면 극단적 탐욕이다.<br>2. 재료는 7개, 비중은 똑같다. 그리고 한국 시장은 하나도 안 들어 있다.<br>3. 재료 하나를 코스피로 흉내 내봤더니, 탐욕 쪽 뒤가 공포 쪽 뒤보다 오히려 더 올랐다.</blockquote>
+<p>앞의 14개가 차트를 재는 도구였다면 마지막은 <b>사람을 재는 도구</b>입니다. 바늘 하나로 지금 사람들이 겁먹었는지 들떴는지 보여줘요. 한눈에 들어오고, 캡처해서 올리기 좋고, 그래서 폭락 날마다 여기저기 돌아다닙니다.</p>
+<h2>유래: 2012년, CNN의 바늘</h2>
+<p>2012년에 CNN의 경제 뉴스 팀(당시 이름은 CNN머니)이 만들었습니다. 복잡한 시장 심리를 일반인도 바늘 하나로 볼 수 있게 하자는 생각이었어요.</p>
+<p>이 지수를 얘기할 때 꼭 같이 나오는 문장이 있습니다. 남들이 탐욕스러울 때 두려워하고, 남들이 두려워할 때 탐욕스러워지려고 한다는 말. <b>워런 버핏</b>이 1986년도 주주 서한에 쓴 문장이에요. 원문을 찾아 읽어보니 재밌는 대목이 있습니다. 버핏은 이걸 시장의 전염병이 언제 오고 언제 갈지 <b>예측하지 않겠다</b>고 말한 바로 다음에 썼어요. 타이밍을 맞히는 비법이 아니라, 못 맞히니까 이 정도만 하겠다는 말이었습니다.</p>
+<p>그러니까 공포탐욕지수를 보고 "버핏이 공포에 사랬다"고 말하는 건 원문과는 조금 다른 얘기예요.</p>
+<h2>원리: 재료 7개</h2>
+<p>일곱 가지를 각각 0에서 100으로 바꾼 다음, 똑같은 비중으로 평균 냅니다.</p>
+<p>1. <b>시장 모멘텀</b>: S&amp;P500이 125일 평균보다 얼마나 위에 있나. 1편과 10편에서 본 이평선, 이격도 얘기입니다.</p>
+<p>2. <b>주가 강도</b>: 1년 신고가 종목이 신저가 종목보다 얼마나 많나.</p>
+<p>3. <b>주가 폭</b>: 오르는 종목의 거래량과 내리는 종목의 거래량 비교. 14편 ADR의 사촌이에요.</p>
+<p>4. <b>풋옵션과 콜옵션</b>: 떨어지는 데 거는 사람이 오르는 데 거는 사람보다 얼마나 많나.</p>
+<p>5. <b>정크본드 수요</b>: 위험한 회사 채권을 사람들이 얼마나 기꺼이 사나.</p>
+<p>6. <b>시장 변동성</b>: 흔히 공포지수라고 부르는 VIX가 평소보다 높나.</p>
+<p>7. <b>안전자산 수요</b>: 최근에 주식이 채권보다 나았나.</p>
+<p>네 개는 주식 안에서, 나머지는 옵션과 채권에서 온 재료예요. 이 지수의 좋은 점이 여기 있습니다. RSI와 MACD를 같이 보는 건 한 사람한테 두 번 묻는 거지만, 이건 <b>서로 다른 동네 사람 일곱 명에게 묻는 겁니다.</b></p>
+<p>점수는 이렇게 부릅니다. 0~24 극단적 공포, 25~44 공포, 45~55 중립, 56~75 탐욕, 76~100 극단적 탐욕.</p>
+<h2>어디서 보나</h2>
+<p>CNN 홈페이지의 Fear &amp; Greed 페이지에 무료로 나옵니다. 바늘 하나만 보지 말고 스크롤을 내려보세요. <b>재료 7개가 각각 어떤 상태인지</b> 따로 나와요. 진짜 볼 건 거기 있습니다. 바늘이 50으로 중립인데 속을 보면 셋은 극단적 탐욕, 셋은 극단적 공포인 날도 나올 수 있거든요. 그건 중립이 아니라 싸움입니다.</p>
+<p>일주일 전, 한 달 전, 1년 전 숫자도 같이 보세요. 40이라는 숫자는 20에서 올라온 40과 80에서 내려온 40이 완전히 다릅니다.</p>
+<p>비트코인 쪽에도 같은 이름의 지수가 있어요. 만든 곳도 재료도 다릅니다. 캡처가 돌아다닐 때 어느 쪽인지 확인하세요.</p>
+<h2>한국 시장에 써도 되나</h2>
+<p>재료가 전부 미국입니다. S&amp;P500, 미국 옵션, 미국 채권. <b>코스피는 한 글자도 안 들어 있어요.</b> 미국 기분이 한국에 영향을 주는 건 맞지만, 올해처럼 코스피 혼자 두 배로 뛰었다가 40% 넘게 빠진 해에는 미국 바늘로 설명이 안 되는 날이 많습니다.</p>
+<p>그래서 재료 중 하나를 코스피로 흉내 내봤습니다. 1번 모멘텀, 125일 평균에서 얼마나 떨어져 있는지예요. <b>CNN 지수가 아니라 재료 하나만 가지고 만든 간이 실험</b>이라는 점은 꼭 기억해주세요.</p>
+<img src="01.jpg" alt="코스피 125일 평균 이격" loading="lazy">
+<p>6월 22일 코스피는 125일 평균보다 50.7% 위에 있었습니다. 11월 25일에는 30.8% 아래였고요. 12월 29일은 15.4% 아래입니다. 다섯 달 만에 반대쪽 끝으로 간 거예요.</p>
+<h2>실제로 재봤습니다</h2>
+<p>매일의 값을 지난 5년과 비교해서 위 10%면 '극단적 탐욕', 아래 10%면 '극단적 공포'라고 이름 붙이고, 2000년 이후 전부 세었습니다.</p>
+<table><tr><th>상태</th><th>날 수</th><th>20거래일 뒤 평균</th><th>60거래일 뒤 평균</th><th>60일 뒤 오른 비율</th></tr><tr><td>극단적 공포</td><td>577일</td><td>+1.26%</td><td>+1.75%</td><td>61.0%</td></tr><tr><td>극단적 탐욕</td><td>719일</td><td>+2.96%</td><td>+9.06%</td><td>78.7%</td></tr><tr><td>평소</td><td>전체</td><td>+0.74%</td><td>+2.35%</td><td>59.3%</td></tr></table>
+<p>이상하죠. 탐욕 쪽이 훨씬 좋습니다. "남들이 탐욕스러울 때 두려워하라"를 이 숫자로만 실천했다면 제일 좋은 구간을 계속 피해 다닌 셈이에요.</p>
+<p>두 가지를 같이 봐야 공평합니다.</p>
+<p>첫째, 탐욕은 오래갑니다. 오르는 장에서는 몇 달씩 탐욕에 머물러요. 올해도 1월부터 6월까지 125일 평균 위에서 떠다니며 지수가 두 배가 됐습니다. 게다가 이런 날들은 하루하루 겹쳐 있어서, 719일이 719번의 독립된 사건이 아니라 <b>큰 상승 몇 번</b>이에요. 719일 중 228일이 작년과 올해예요. 이 폭등이 평균을 많이 끌어올렸을 겁니다.</p>
+<p>둘째, 평균에는 끝이 안 보입니다. 6월 22일도 극단적 탐욕이었어요. 그날 들어간 사람에게 +9.06%라는 평균은 아무 위로가 안 됩니다.</p>
+<p>공포 쪽도 마찬가지예요. 11월 25일이 하반기 저점이었는데, 이 간이 온도계는 10월 12일부터 이미 극단적 공포였습니다. 그날 "이제 공포니까 사자"고 했다면 한 달 넘게 더 내려가는 걸 견뎌야 했어요. <b>공포는 바닥이 아니라 구간입니다.</b></p>
+<h2>그럼 어디에 쓰나</h2>
+<p>이 지수의 제일 좋은 사용법은 시장이 아니라 <b>나를 재는 것</b>이라고 생각합니다.</p>
+<p>바늘이 85인데 나도 전 재산을 넣고 싶어졌다면, 그 마음이 내 생각인지 분위기인지 물어볼 때입니다. 바늘이 10인데 나도 다 던지고 싶어졌다면, 던지는 이유를 한 줄로 적어보세요. 회사가 망가져서인지, 남들이 던져서인지. 한 줄이 안 써지면 그건 분위기예요.</p>
+<p>사는 이유와 파는 이유를 바늘이 대신 정해주진 않습니다. 대신 지금 내 손이 왜 떨리는지는 알려줘요.</p>
+<h2>손으로 따라 하는 예시</h2>
+<p>바늘이 같아도 속이 다른 경우를 만들어볼게요. 가상의 두 날입니다.</p>
+<table><tr><th>재료</th><th>월요일</th><th>목요일</th></tr><tr><td>모멘텀</td><td>50</td><td>95</td></tr><tr><td>주가 강도</td><td>48</td><td>90</td></tr><tr><td>주가 폭</td><td>52</td><td>15</td></tr><tr><td>풋·콜</td><td>50</td><td>85</td></tr><tr><td>정크본드</td><td>49</td><td>10</td></tr><tr><td>변동성</td><td>51</td><td>45</td></tr><tr><td>안전자산</td><td>50</td><td>10</td></tr><tr><td><b>평균</b></td><td><b>50</b></td><td><b>50</b></td></tr></table>
+<p>둘 다 50, 둘 다 중립입니다. 월요일은 정말로 조용한 날이에요. 다들 별생각이 없습니다.</p>
+<p>목요일은 다릅니다. 지수는 뜨겁고(모멘텀 95) 신고가도 많은데, 정작 오르는 종목의 거래는 빈약하고(폭 15) 채권 쪽 사람들은 겁을 먹고 있어요(정크본드 10, 안전자산 10). <b>주식 시장은 파티 중이고 채권 시장은 짐을 싸는 중</b>인 날입니다. 이런 날이 월요일보다 훨씬 할 얘기가 많은데, 바늘 하나로는 구분이 안 돼요.</p>
+<p>그래서 이 지수를 볼 때는 바늘을 보는 데 1초, 재료 7개를 보는 데 1분을 쓰는 게 맞습니다. 캡처로 돌아다니는 건 늘 앞의 1초짜리뿐이에요.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 공포지수라고 하는 VIX와 같은 건가요?</b></p>
+<p>아니요. VIX는 S&amp;P500 옵션 가격에서 계산한 '앞으로 흔들릴 것 같은 정도'이고, 공포탐욕지수의 재료 7개 중 하나입니다. 방향도 반대예요. VIX는 높을수록 불안, 공포탐욕지수는 낮을수록 공포입니다.</p>
+<p><b>Q. 한국판 공포탐욕지수는 없나요?</b></p>
+<p>언론사나 개인이 만든 비슷한 지수들이 있습니다. 재료와 계산이 다 달라서 숫자를 CNN 것과 나란히 비교할 수는 없어요. 쓰려면 무엇으로 만들었는지부터 확인하세요.</p>
+<p><b>Q. 매일 확인하는 게 좋을까요?</b></p>
+<p>매일 보면 바늘이 내 기분을 정하기 시작합니다. 원래는 내 기분을 점검하려고 보는 건데 순서가 바뀌는 거예요. 크게 흔들린 날에만 여는 편이 이 지표의 쓸모에 더 맞습니다.</p>
+<p><b>Q. 그럼 버핏 말은 틀린 건가요?</b></p>
+<p>틀렸다기보다 다른 얘기입니다. 버핏이 말한 건 회사의 값을 따질 줄 아는 사람이 남들이 던질 때 흔들리지 않는다는 태도예요. 바늘이 20이면 산다는 규칙이 아닙니다. 회사 값을 모르면서 공포에 사는 건, 그냥 떨어지는 걸 사는 거예요.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>극단적 공포 = 매수 버튼으로 쓰는 것.</b> 공포는 더 큰 공포로 갈 자리가 항상 남아 있습니다.</li><li><b>캡처 한 장을 믿는 것.</b> 며칠 전 캡처가 오늘 것처럼 돌아다녀요. 숫자는 매일 바뀝니다.</li><li><b>한국 종목을 살 때 근거로 쓰는 것.</b> 미국 시장의 기분입니다.</li></ul>
+<h2>15편을 끝내며</h2>
+<p>이평선에서 시작해 사람 마음까지 왔습니다. 열다섯 개를 전부 코스피에 대고 재보니 하나가 계속 반복됐어요. <b>신호가 떴다고 해서 평소보다 크게 나아지는 지표는 거의 없었습니다.</b> 70에서 팔라던 RSI도, 골든크로스도, 스토캐스틱도 그랬어요.</p>
+<p>그럼 보조지표는 쓸모가 없나. 저는 반대라고 봅니다. 지표는 답을 주는 기계가 아니라 <b>질문을 바꿔주는 도구</b>예요. "살까 말까"만 묻던 사람이 "지금 추세장인가 박스권인가", "이 자리에 물린 사람이 많은가", "나만 파란 건가 다들 파란 건가"를 묻게 되는 것. 그게 열다섯 개를 배운 값입니다. 우리 돈은 우리가 지켜야 하니까요.</p>
+<h2>직접 해볼 것 하나</h2>
+<p>오늘 CNN 지수를 확인하기 전에, 먼저 내 기분을 0에서 100으로 적어보세요. 그다음 바늘을 보세요. 두 숫자가 늘 붙어 다닌다면 나는 시장과 같이 울고 웃는 사람이고, 그걸 아는 것만으로 다음 폭락 날 손이 조금 느려집니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>CNN Fear &amp; Greed Index <a href="https://money.cnn.com/data/fear-and-greed/" rel="nofollow">https://money.cnn.com/data/fear-and-greed/</a></li><li>버크셔 해서웨이 1986년도 주주 서한 <a href="https://www.berkshirehathaway.com/letters/1986.html" rel="nofollow">https://www.berkshirehathaway.com/letters/1986.html</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 14편 ADR <a href="https://kimbusae.com/blog/indicator-14-adr/" rel="nofollow">https://kimbusae.com/blog/indicator-14-adr/</a></li><li>15편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

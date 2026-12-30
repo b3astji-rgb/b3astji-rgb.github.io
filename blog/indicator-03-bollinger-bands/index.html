@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>볼린저밴드 95%, 진짜인지 6,646일을 세어봤습니다 [보조지표 3편] | 김부새 · 검수지표</title>
+<meta name="description" content="볼린저밴드는 20일선 위아래로 &#x27;요즘 흔들리는 폭&#x27;의 2배만큼 그은 띠다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-03-bollinger-bands/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="볼린저밴드 95%, 진짜인지 6,646일을 세어봤습니다 [보조지표 3편]">
+<meta property="og:description" content="볼린저밴드는 20일선 위아래로 &#x27;요즘 흔들리는 폭&#x27;의 2배만큼 그은 띠다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-03-bollinger-bands/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-03-bollinger-bands/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "볼린저밴드 95%, 진짜인지 6,646일을 세어봤습니다 [보조지표 3편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-03-bollinger-bands/",
+  "description": "볼린저밴드는 20일선 위아래로 '요즘 흔들리는 폭'의 2배만큼 그은 띠다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-03-bollinger-bands/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-cta { position:absolute; z-index:3; right:24px; bottom:64px; color:var(--fg); text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-cta { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>볼린저밴드 95%, 진짜인지 6,646일을 세어봤습니다 [보조지표 3편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 볼린저밴드는 20일선 위아래로 '요즘 흔들리는 폭'의 2배만큼 그은 띠다.<br>2. "95%는 밴드 안에 있다"고들 하는데, 코스피로 세어보니 88.4%였다. 열흘에 하루꼴로는 밖에서 끝났다.<br>3. 밴드가 좁아지면 크게 움직인다는 말은 반만 맞다. 폭은 다시 벌어지지만, 당장의 움직임은 평소보다 작았다.</blockquote>
+<p>볼린저밴드를 처음 설명할 때 저는 "우리 금쪽이의 예상 활동 범위"라고 했습니다. 애가 아무리 날뛰어도 웬만하면 이 안에서 논다는 거죠. 비유는 지금도 마음에 듭니다. 이번에는 늘 따라다니는 숫자, 95%를 직접 세어봤어요.</p>
+<h2>유래: 이름이 없어서 붙인 이름</h2>
+<p>만든 사람은 <b>존 볼린저</b>입니다. 1980년대 초, 옵션을 거래하면서 변동성을 들여다보다가 만들었어요.</p>
+<p>그전에도 이평선 위아래로 띠를 두르는 방법은 있었습니다. 문제는 폭을 사람이 정해야 했다는 거예요. 3%로 할지 5%로 할지. 시장이 조용할 때 맞춘 폭은 시끄러워지면 안 맞았습니다. 볼린저의 생각은 간단했어요. <b>폭을 내가 정하지 말고, 시장이 요즘 흔들리는 만큼 알아서 늘었다 줄었다 하게 하자.</b></p>
+<p>이름에 얽힌 얘기도 재밌습니다. 파이낸셜 뉴스 네트워크라는 방송에서 이 띠를 보여줬는데 아직 이름이 없었대요. 진행자가 이게 뭐냐고 묻자 그 자리에서 볼린저밴드라고 부르자고 했다는 겁니다. 책 『Bollinger on Bollinger Bands』는 2001년에 나왔고, 2011년에는 미국에서 이름을 상표로 등록했습니다.</p>
+<h2>원리: 표준편차라는 말이 무서우면</h2>
+<p>세 줄입니다.</p>
+<ul><li><b>가운데 줄</b>: 20일 이동평균선</li><li><b>위 줄</b>: 가운데 + 표준편차 × 2</li><li><b>아래 줄</b>: 가운데 − 표준편차 × 2</li></ul>
+<p>표준편차는 '평균에서 보통 얼마나 떨어져 노느냐'예요. 매일 9시에 출근하는 사람이 8시 58분, 9시 1분에 오면 표준편차가 작은 거고, 8시에 왔다 10시에 왔다 하면 큰 겁니다.</p>
+<p>12월 29일 코스피로 계산해볼게요. 20일 평균이 5,220.9, 표준편차가 116.9입니다. 두 배면 233.8이죠. 그래서 위 줄은 5,455, 아래 줄은 4,987. 이날 종가 5,238은 거의 한가운데 있었습니다.</p>
+<h3>95%는 어디서 온 숫자인가</h3>
+<p>통계 시간에 배우는 정규분포, 그 종 모양 그래프에서는 평균 ± 표준편차 2배 안에 약 95.4%가 들어옵니다. 여기서 온 말이에요.</p>
+<p>그런데 주가는 종 모양이 아닙니다. 평소엔 얌전하다가 가끔 미친 듯이 움직여서, 양 끝이 종보다 두꺼워요. 게다가 20일은 표본으로 치면 아주 적습니다. 그래서 95%가 그대로 나올 이유가 없어요.</p>
+<h2>실제로 재봤습니다</h2>
+<img src="01.jpg" alt="2026년 코스피 볼린저밴드와 밴드 폭" loading="lazy">
+<p>2000년부터 2026년 12월 29일까지 6,646거래일. 종가가 밴드 안에서 끝난 날은 <b>88.4%</b>였습니다. 위로 나간 날이 5.6%, 아래로 나간 날이 5.9%. 올해만 떼어도 88.1%로 비슷해요.</p>
+<p>95%면 한 달에 한 번 나갈 일이, 88%면 한 달에 두 번 넘게 나갑니다. "밴드를 벗어났다, 이건 비정상이다"라고 놀랄 일이 아니라는 뜻이에요.</p>
+<p><b>위 줄을 뚫으면 팔아야 하나?</b> 위로 처음 나간 날이 179번 있었습니다. 20거래일 뒤 평균 +1.64%, 오른 비율 60.3%. 평소(+0.74%, 56.5%)보다 오히려 나았어요. 위 줄은 천장이 아니라, 힘이 있을 때 스치는 줄에 가까웠습니다.</p>
+<p><b>아래 줄을 깨면 사야 하나?</b> 198번, 20거래일 뒤 평균 +0.87%, 오른 비율 59.1%. 평소와 큰 차이가 없었습니다. 5거래일 뒤만 보면 +0.05%로, 평소 +0.18%보다 낮았고요. 닿자마자 튀어 오르는 고무공은 아니었어요.</p>
+<h2>"좁아지면 크게 움직인다"의 진실</h2>
+<p>밴드가 확 좁아지는 걸 스퀴즈라고 합니다. 에너지가 응축됐으니 곧 터진다고들 해요. 저도 폭을 보라고 했습니다. 그래서 폭이 제일 좁았던 10%의 날(밴드 폭이 가운데 줄의 3.63% 이하)만 모아봤습니다.</p>
+<ul><li>20거래일 뒤 밴드 폭은 중앙값으로 <b>1.67배</b>가 됐습니다. 평소엔 거의 그대로(0.97배)예요. 그러니까 <b>폭이 다시 벌어지는 건 맞습니다.</b></li><li>그런데 20거래일 동안 실제로 움직인 크기는 평균 2.94%. 전체 평균 4.89%보다 <b>작았어요.</b></li><li>오른 비율은 45.3%. 이 표본에서는 내린 쪽이 조금 더 많았습니다.</li></ul>
+<p>아주 조용하던 사람이 목소리를 1.67배로 키워도, 원래 시끄러운 사람보다는 조용한 것과 같습니다. 그래서 스퀴즈는 이렇게 읽는 게 정확해요. <b>"지금의 고요함은 오래 안 간다. 하지만 언제, 어느 쪽인지는 모른다."</b></p>
+<h2>읽는 법: 밴드워킹</h2>
+<p>추세가 강하면 가격이 위 줄에 붙어서 계속 걸어갑니다. 이걸 상단 밴드워킹이라고 해요. 반대로 아래 줄에 붙어 흘러내리면 하단 밴드워킹입니다.</p>
+<p>올해 코스피가 교과서예요. 위로 나간 날이 17일인데 1월 2일부터 6월 2일 사이에 다 몰려 있습니다. 1월 2일에 처음 나갔을 때 팔았다면 4,300대에서 내린 거고, 지수는 6월에 9,114까지 갔어요.</p>
+<p>아래로 나간 날은 12일입니다. 그중 10월 12일부터 16일까지는 닷새 연속이었어요. 첫날 6,384에서 "아래 줄 닿았다" 하고 샀다면 닷새 뒤 5,668을 봤을 겁니다.</p>
+<p>같은 '닿음'인데 어떤 날은 반전이고 어떤 날은 시작이에요. <b>그 구분은 지나고 나서야 보입니다.</b> 지나간 차트로 보면 쉬워 보이는 이유가 이거예요.</p>
+<h2>켜는 법과 설정</h2>
+<p>차트 설정에서 볼린저밴드를 켜면 기본값이 20, 2로 돼 있습니다. 20은 가운데 줄 기간, 2는 표준편차 배수예요. 배수를 3으로 올리면 밖으로 나가는 날이 확 줄고, 1로 내리면 하루가 멀다고 나갑니다. 처음엔 기본값 그대로 두는 걸 권해요. 남들이 보는 그림과 같은 그림을 봐야 대화가 됩니다.</p>
+<p>밴드 폭만 따로 보고 싶으면 '밴드폭' 또는 'Bandwidth'를 추가하세요. 위 이미지 아래쪽 주황색 선이 그거예요.</p>
+<h2>손으로 따라 하는 예시</h2>
+<p>20일은 길어서 5일로 줄여볼게요. 두 종목의 5일 종가입니다.</p>
+<ul><li><b>조용이</b>: 100, 101, 100, 99, 100. 평균 100</li><li><b>시끌이</b>: 100, 110, 95, 90, 105. 평균 100</li></ul>
+<p>평균은 똑같이 100입니다. 이평선만 보면 두 종목이 같아 보여요. 이제 평균에서 떨어진 거리를 제곱해서 평균 낸 뒤 루트를 씌웁니다. 조용이는 (0 + 1 + 0 + 1 + 0) ÷ 5 = 0.4, 루트를 씌우면 약 0.63. 시끌이는 (0 + 100 + 25 + 100 + 25) ÷ 5 = 50, 루트를 씌우면 약 7.07이에요.</p>
+<p>밴드를 그리면 조용이는 98.7~101.3, 시끌이는 85.9~114.1입니다. 다음 날 둘 다 103이 됐다고 해볼게요. <b>조용이한테는 밴드를 뚫은 사건이고, 시끌이한테는 아무 일도 아닙니다.</b> 같은 3%인데요. 볼린저밴드가 하는 일이 정확히 이겁니다. 숫자의 크기가 아니라, 그 종목답지 않은 움직임인지를 알려줘요.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 밴드 가운데 줄은 어떻게 쓰나요?</b></p>
+<p>가운데 줄은 그냥 20일선입니다. 상승하는 동안 가격이 위 줄까지 갔다가 가운데 줄에서 다시 올라가는 모습이 자주 보여요. 가운데 줄 아래로 내려와서 못 올라오면 힘이 빠진 걸로 봅니다. 그 이상도 이하도 아니에요.</p>
+<p><b>Q. 스퀴즈가 뜬 종목만 찾아주는 검색이 있던데요?</b></p>
+<p>있습니다. 관심 목록을 만드는 데는 쓸 만해요. 다만 코스피에서 재봤듯이 좁아졌다고 방향이 정해지는 건 아닙니다. 조용한 종목 목록이지 오를 종목 목록이 아니에요.</p>
+<p><b>Q. 위 줄 밖에서 끝난 다음 날 바로 안으로 들어오면요?</b></p>
+<p>하루짜리 흥분이었을 가능성이 있습니다. 반대로 며칠 연속 줄 밖이나 줄 근처에서 끝나면 밴드워킹이에요. 그래서 닿은 날 하루보다 <b>그 뒤 이틀, 사흘</b>이 더 많은 걸 말해줍니다.</p>
+<p><b>Q. 95%가 아니면 볼린저밴드가 틀린 건가요?</b></p>
+<p>아니요. 만든 사람의 목적은 확률표가 아니라 '지금 상대적으로 높은가 낮은가'를 보여주는 거였습니다. 95%는 통계 교과서에서 따라온 별명 같은 거예요. 코스피 종가로는 88.4%였다고 기억하면 됩니다.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>방향을 물어보는 것.</b> 밴드는 얼마나 흔들리는지만 압니다. 어디로 갈지는 몰라요.</li><li><b>폭이 넓은 걸 상승이라고 읽는 것.</b> 올해 7월 31일 폭은 37.7%로 6월 꼭대기(22.7%)보다 넓었습니다. 폭락도 폭을 벌립니다.</li><li><b>조용한 종목과 시끄러운 종목을 같은 눈으로 보는 것.</b> 밴드는 자기 자신의 최근과만 비교해요. 밴드 안에 있다고 안전한 종목이라는 뜻이 아닙니다.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내가 보는 차트에 볼린저밴드를 켜고, 최근 석 달(60거래일쯤) 중 밴드 밖에서 끝난 날을 세어보세요. 95%가 맞다면 3일쯤, 코스피 실제 비율대로면 7일쯤이어야 합니다. 몇 개 나왔는지 보면 이 숫자가 몸에 붙어요.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>John Bollinger (Wikipedia) <a href="https://en.wikipedia.org/wiki/John_Bollinger" rel="nofollow">https://en.wikipedia.org/wiki/John_Bollinger</a></li><li>Bollinger Bands 공식 사이트 <a href="https://www.bollingerbands.com/bollinger-bands" rel="nofollow">https://www.bollingerbands.com/bollinger-bands</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 2편 그물망 <a href="https://kimbusae.com/blog/indicator-02-ma-ribbon/" rel="nofollow">https://kimbusae.com/blog/indicator-02-ma-ribbon/</a></li><li>다음 편: 4편 RSI <a href="https://kimbusae.com/blog/indicator-04-rsi/" rel="nofollow">https://kimbusae.com/blog/indicator-04-rsi/</a></li><li>15편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

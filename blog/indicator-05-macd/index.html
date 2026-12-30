@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MACD 골든크로스는 왜 늘 한 발 늦을까 [보조지표 5편] | 김부새 · 검수지표</title>
+<meta name="description" content="MACD는 12일 평균과 26일 평균 사이의 거리다. 2편의 보트와 닻 사이를 숫자로 잰 것이다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-05-macd/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MACD 골든크로스는 왜 늘 한 발 늦을까 [보조지표 5편]">
+<meta property="og:description" content="MACD는 12일 평균과 26일 평균 사이의 거리다. 2편의 보트와 닻 사이를 숫자로 잰 것이다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-05-macd/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-05-macd/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "MACD 골든크로스는 왜 늘 한 발 늦을까 [보조지표 5편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-05-macd/",
+  "description": "MACD는 12일 평균과 26일 평균 사이의 거리다. 2편의 보트와 닻 사이를 숫자로 잰 것이다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-05-macd/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-cta { position:absolute; z-index:3; right:24px; bottom:64px; color:var(--fg); text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-cta { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>MACD 골든크로스는 왜 늘 한 발 늦을까 [보조지표 5편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. MACD는 12일 평균과 26일 평균 사이의 거리다. 2편의 보트와 닻 사이를 숫자로 잰 것이다.<br>2. 골든크로스가 찍힐 때 코스피는 직전 바닥에서 이미 중앙값으로 3.5% 올라 있었다.<br>3. 골든크로스에 사서 데드크로스에 팔았다면 251번 중 이긴 건 44.4%였다. 대신 이길 때 크게 이겼다.</blockquote>
+<p>골든크로스 떴다고 샀는데 거기가 꼭지 근처였던 적, 다들 한 번은 있을 거예요. 손이 느려서가 아닙니다. <b>도장이 원래 늦게 찍힙니다.</b> 왜 늦는지를 알고 나면 MACD가 훨씬 덜 얄미워요.</p>
+<h2>유래: 1970년대 말, 제럴드 아펠</h2>
+<p>만든 사람은 <b>제럴드 아펠</b>입니다. 1970년대 말에 만들었어요. 이름은 Moving Average Convergence Divergence, 풀면 이동평균의 수렴과 발산입니다. 우리는 맥디라고 불러요.</p>
+<p>처음에는 선 두 개뿐이었습니다. 지금 차트 아래에 보이는 막대, 히스토그램은 1986년에 <b>토머스 애스프레이</b>가 붙인 걸로 알려져 있어요. 막대는 두 선이 벌어지고 좁혀지는 걸 눈으로 보여줘서, 크로스가 나기 전에 낌새를 볼 수 있어요.</p>
+<h2>원리: 보트와 닻 사이의 거리</h2>
+<p>세 가지만 기억하면 됩니다.</p>
+<ul><li><b>MACD선</b> = 12일 지수이동평균 − 26일 지수이동평균</li><li><b>시그널선</b> = MACD선을 다시 9일 평균 낸 것</li><li><b>막대(히스토그램)</b> = MACD선 − 시그널선</li></ul>
+<p>2편에서 짧은 평균은 보트, 긴 평균은 닻이라고 했죠. MACD는 그 둘 사이의 거리예요. 0보다 크면 보트가 닻보다 위에 있고, 0보다 작으면 아래에 있습니다.</p>
+<p>12월 29일 코스피를 넣어볼게요. 12일 지수평균 5,190.8에서 26일 지수평균 5,217.1을 빼면 −26.3. 보트가 닻보다 살짝 아래입니다. 시그널은 −48.3이니까 막대는 −26.3 − (−48.3) = +22.0. 아직 닻 아래에 있지만 거리를 좁혀가는 중이라는 뜻이에요.</p>
+<h3>왜 늦을 수밖에 없나</h3>
+<p>MACD선은 평균에서 평균을 뺀 겁니다. 시그널은 그걸 또 평균 낸 거고요. <b>평균의 평균</b>이에요. 가격이 방향을 틀어도 첫 번째 평균이 따라오는 데 시간이 걸리고, 두 번째 평균이 따라오는 데 또 시간이 걸립니다. 크로스는 그 두 번의 지각이 끝난 자리에 찍히는 도장이에요.</p>
+<h2>켜는 법</h2>
+<p>지표 설정에서 MACD를 켜면 12, 26, 9가 기본입니다. 어떤 앱은 선 두 개만 나오고 막대가 없어요. 그럴 땐 'MACD 오실레이터'나 'MACD OSC'를 따로 추가하면 막대가 나옵니다.</p>
+<p>12와 26이 신성한 숫자는 아닙니다. 옛날부터 써온 값이고, 다들 그 값으로 보니까 그대로 두는 거예요.</p>
+<h2>읽는 법 세 가지</h2>
+<p><b>1. 0선.</b> MACD선이 0보다 위면 짧은 평균이 긴 평균보다 높은 상태입니다. 큰 방향을 볼 때 써요.</p>
+<p><b>2. 크로스.</b> MACD선이 시그널을 뚫고 올라가면 골든크로스, 내려가면 데드크로스입니다. 1편에 나온 이평선 골든크로스와 이름만 같고 다른 물건이에요. 이쪽이 훨씬 자주 나옵니다.</p>
+<p><b>3. 막대.</b> 막대가 커지는 동안은 속도가 붙는 중이고, 줄어들기 시작하면 속도가 줄고 있는 겁니다. 방향이 바뀐 게 아니라 <b>가속 페달에서 발을 뗀 것</b>에 가까워요.</p>
+<h2>실제로 재봤습니다</h2>
+<p>2000년 이후 코스피의 MACD 골든크로스는 251번. 1년에 아홉 번쯤입니다.</p>
+<p><b>얼마나 늦나.</b> 직전 데드크로스와 이번 골든크로스 사이의 가장 낮은 종가를 바닥이라고 하면, 바닥에서 크로스까지 중앙값으로 5거래일이 걸렸고 지수는 이미 3.48% 올라 있었습니다.</p>
+<p><b>막대는 먼저 말하나.</b> 네, 막대의 최저점은 크로스보다 중앙값으로 5거래일 먼저 나왔어요. 다만 이건 지나고 나서 "거기가 최저점이었다"고 알게 되는 겁니다. 막대는 줄었다가 다시 커지기도 하니까요.</p>
+<p><b>크로스 뒤에 진짜 오르나.</b> 골든크로스 뒤 20거래일은 평균 +0.83%에 오른 비율 59.4%. 평소 +0.74%, 56.5%보다 아주 조금 낫습니다. 60거래일 뒤는 +1.84%로 평소 +2.35%보다 낮았고요. 데드크로스 뒤 60거래일은 +2.10%였어요. 골든이든 데드든 큰 차이가 없습니다.</p>
+<p><b>골든에 사서 데드에 팔면.</b> 251번 중 수익으로 끝난 건 44.4%. 절반이 안 됩니다. 중앙값은 −0.54%예요. 그런데 평균은 +0.64%입니다. 자주 조금씩 잃고, 가끔 크게 벌었다는 뜻이에요. 들고 있던 기간은 중앙값 11거래일이고, 여기엔 수수료와 세금이 안 들어 있습니다.</p>
+<p>이게 추세를 따라가는 도구의 전형적인 모습입니다. <b>맞히는 도구가 아니라, 큰 놈 하나를 놓치지 않으려고 잔돈을 계속 내는 도구</b>예요. 그 잔돈을 견딜 수 없으면 이 도구는 안 맞는 겁니다.</p>
+<h2>올해 코스피로 보는 예시</h2>
+<img src="01.jpg" alt="2026년 코스피 MACD" loading="lazy">
+<p>4월부터 6월까지가 MACD의 좋은 점과 나쁜 점을 다 보여줍니다.</p>
+<ul><li><b>4월 8일 골든크로스, 5,872.</b> 이건 크게 맞았어요. 5월 19일 데드크로스가 7,272였습니다.</li><li><b>5월 19일 데드크로스, 7,272.</b> 이건 틀렸습니다. 6월 1일 지수는 8,788이었어요.</li><li><b>5월 27일 골든크로스, 8,229.</b> 이건 비싸게 들어갔습니다. 6월 8일 데드크로스가 7,484예요.</li><li><b>6월 17일 골든크로스, 8,864.</b> 꼭대기 3거래일 전입니다.</li><li><b>6월 23일 데드크로스, 8,204.</b> 하루에 9.99% 빠진 날이에요. 워낙 세게 빠져서 이번엔 하루 만에 찍혔습니다.</li></ul>
+<p>막대도 보세요. 막대의 정점은 <b>5월 11일</b>이었습니다. 지수의 정점은 6월 22일이고, 그날 막대는 5월 11일의 절반도 안 됐어요. 먼저 말한 건 맞는데, <b>여섯 주 먼저</b> 말했습니다. 그 여섯 주 동안 지수는 7,822에서 9,115로 더 갔고요. 먼저 말한다는 게 꼭 좋은 게 아닙니다. 너무 일찍 맞은 말은 틀린 말과 구분이 안 돼요.</p>
+<h2>RSI와 같이 쓰면</h2>
+<p>둘은 짝으로 많이 나옵니다. RSI는 박스권에서 말이 되고, MACD는 추세가 있을 때 말이 돼요. 그래서 둘을 같이 켜면 서로의 빈자리를 메우는 느낌이 듭니다.</p>
+<p>다만 둘 다 종가 하나로 만든 지표예요. RSI와 MACD가 같은 말을 한다고 증인이 두 명인 건 아닙니다. 한 명이 존댓말과 반말로 두 번 말한 거예요. 진짜 다른 증인이 필요하면 7편의 거래량처럼 재료가 다른 걸 봐야 합니다.</p>
+<h2>손으로 따라 하는 예시</h2>
+<p>막대가 줄어드는데 가격은 오르는 상황이 제일 헷갈립니다. 숫자로 보면 간단해요. 가상의 종목입니다.</p>
+<table><tr><th>날</th><th>MACD선</th><th>시그널</th><th>막대</th><th>가격</th></tr><tr><td>1일</td><td>100</td><td>60</td><td>+40</td><td>10,000원</td></tr><tr><td>2일</td><td>130</td><td>74</td><td>+56</td><td>10,300원</td></tr><tr><td>3일</td><td>150</td><td>89</td><td>+61</td><td>10,500원</td></tr><tr><td>4일</td><td>160</td><td>103</td><td>+57</td><td>10,600원</td></tr><tr><td>5일</td><td>162</td><td>115</td><td>+47</td><td>10,650원</td></tr></table>
+<p>4일과 5일을 보세요. 가격은 오르고 있습니다. MACD선도 오르고 있어요. 그런데 막대는 61에서 57, 47로 줄었습니다. <b>오르긴 오르는데 오르는 폭이 작아졌기 때문</b>이에요. +200원, +100원, +50원. 시그널이 뒤에서 따라오는 속도가 더 빨라진 겁니다.</p>
+<p>막대가 양수인 채로 줄어드는 건 "내리기 시작했다"가 아니라 "덜 오르기 시작했다"예요. 여기서 다시 힘이 붙으면 막대는 또 커집니다. 끝내 0 아래로 내려가면 그 자리가 데드크로스예요.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 0선 위 골든크로스가 더 좋다던데요?</b></p>
+<p>코스피에서 갈라봤습니다. 0선 위 골든크로스(105번)는 20거래일 뒤 평균 +1.12%, 오른 비율 57.1%. 0선 아래(146번)는 +0.61%, 61.0%였어요. 평균은 위쪽이, 비율은 아래쪽이 나았습니다. 어느 쪽이 확실히 낫다고 말하기 어려운 차이예요.</p>
+<p><b>Q. 12, 26, 9 대신 더 빠른 숫자를 쓰면 덜 늦지 않나요?</b></p>
+<p>덜 늦습니다. 대신 가짜 크로스가 늘어요. 11월처럼 2주에 다섯 번 찍히는 일이 더 자주 생깁니다. 늦는 것과 속는 것 사이에서 고르는 문제라 공짜로 빨라지는 방법은 없어요.</p>
+<p><b>Q. 주봉 MACD는 어떤가요?</b></p>
+<p>신호가 훨씬 드물고 더 크게 늦습니다. 몇 달 단위로 들고 가는 사람이 큰 방향이 바뀌었는지 확인하는 용도에 맞아요. 이번 주에 뭘 할지 정하는 데는 안 맞습니다.</p>
+<p><b>Q. 앱마다 막대 크기가 달라요.</b></p>
+<p>막대에 2를 곱해서 보여주는 프로그램이 있습니다. 모양은 같고 크기만 달라요. 숫자를 다른 앱과 비교하지 말고 같은 앱 안에서 커지는지 줄어드는지만 보면 됩니다.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>박스권에서 크로스를 따라다니는 것.</b> 올해 11월에는 13일 골든, 16일 데드, 19일 골든, 20일 데드, 27일 골든이었습니다. 2주 사이에 다섯 번이에요.</li><li><b>막대가 줄면 바로 판다는 것.</b> 막대는 속도입니다. 속도가 줄어도 차는 앞으로 가요.</li><li><b>종목끼리 MACD 숫자를 비교하는 것.</b> 가격 차이를 그대로 뺀 값이라 비싼 종목일수록 숫자가 큽니다. 420이 26보다 센 게 아니에요.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내 차트에서 최근 골든크로스 세 개를 찾아, 크로스가 찍힌 날 가격과 그 직전 바닥 가격을 적어보세요. 몇 % 올라온 뒤에 도장이 찍혔는지 계산해보면, 이 종목의 도장이 얼마나 늦는지 알게 됩니다. 코스피는 3.5%였어요.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>MACD-V, Alex Spiroglou (NAAIM) <a href="https://www.naaim.org/wp-content/uploads/2022/05/MACD-V-Alex-Spiroglou-WEB.pdf" rel="nofollow">https://www.naaim.org/wp-content/uploads/2022/05/MACD-V-Alex-Spiroglou-WEB.pdf</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 4편 RSI <a href="https://kimbusae.com/blog/indicator-04-rsi/" rel="nofollow">https://kimbusae.com/blog/indicator-04-rsi/</a></li><li>다음 편: 6편 일목균형표 <a href="https://kimbusae.com/blog/indicator-06-ichimoku/" rel="nofollow">https://kimbusae.com/blog/indicator-06-ichimoku/</a></li><li>15편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

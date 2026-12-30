@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그물망 차트, 선이 모이면 폭등한다던데 [보조지표 2편] | 김부새 · 검수지표</title>
+<meta name="description" content="그물망은 이동평균선 20개쯤을 한꺼번에 그린 것이다. 짧은 선 다발은 보트, 긴 선 다발은 닻이다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-02-ma-ribbon/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="그물망 차트, 선이 모이면 폭등한다던데 [보조지표 2편]">
+<meta property="og:description" content="그물망은 이동평균선 20개쯤을 한꺼번에 그린 것이다. 짧은 선 다발은 보트, 긴 선 다발은 닻이다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-02-ma-ribbon/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-02-ma-ribbon/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "그물망 차트, 선이 모이면 폭등한다던데 [보조지표 2편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-02-ma-ribbon/",
+  "description": "그물망은 이동평균선 20개쯤을 한꺼번에 그린 것이다. 짧은 선 다발은 보트, 긴 선 다발은 닻이다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-02-ma-ribbon/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-cta { position:absolute; z-index:3; right:24px; bottom:64px; color:var(--fg); text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-cta { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>그물망 차트, 선이 모이면 폭등한다던데 [보조지표 2편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 그물망은 이동평균선 20개쯤을 한꺼번에 그린 것이다. 짧은 선 다발은 보트, 긴 선 다발은 닻이다.<br>2. 선이 제일 촘촘하게 모였을 때 코스피가 20거래일 뒤 오른 비율은 55.5%, 평소(56.5%)와 같았다.<br>3. 올해 그물이 제일 넓게 벌어진 날은 지수가 거의 바닥까지 빠진 11월 26일이었다. 넓다고 안전한 게 아니다.</blockquote>
+<p>그물망을 처음 켜면 차트가 고장 난 것처럼 보입니다. 선이 20개가 한꺼번에 깔리거든요. 그런데 이건 선 하나하나를 보라고 만든 게 아니에요. 다발만 보면 됩니다.</p>
+<h2>유래: 호주 트레이더의 12줄</h2>
+<p>이평선을 다발로 묶어서 보는 방법으로 제일 유명한 건 <b>GMMA</b>, 구피 다중이동평균입니다. 호주의 트레이더이자 작가 <b>대릴 구피</b>가 만들었어요. 본인이 쓴 글에 따르면 1994년부터 쓰다가 1997년 책 『Trading Tactics』에서 처음 공개했습니다.</p>
+<p>구피의 원본은 지수이동평균 12개예요. 짧은 묶음이 3, 5, 8, 10, 12, 15일, 긴 묶음이 30, 35, 40, 45, 50, 60일. 짧은 묶음은 단타 치는 사람들, 긴 묶음은 오래 들고 가는 투자자들의 마음이라고 봤습니다.</p>
+<p>우리 증권사 앱에 있는 그물망은 이것과 조금 달라요. 보통 10일 근처에서 시작해 일정한 간격으로 스무 개쯤 그립니다. 개수와 간격은 앱마다 다릅니다. 하지만 읽는 생각은 같아요. <b>짧은 다발과 긴 다발이 서로 어떤 사이인가.</b></p>
+<h2>원리: 닻과 보트</h2>
+<p>저는 이걸 배로 봅니다.</p>
+<p>긴 선 다발은 <b>닻을 내린 배</b>예요. 두세 달, 길게는 다섯 달 치 평균이라 하루 이틀 난리가 나도 꿈쩍을 안 합니다. 짧은 선 다발은 거기 묶인 <b>보트</b>고요. 가벼워서 먼저 튀어 나가고 먼저 돌아옵니다.</p>
+<p>보트가 닻에서 멀어지는 게 발산, 다시 모이는 게 수렴입니다. 볼 건 두 가지예요.</p>
+<ul><li><b>방향</b>: 보트가 닻 위로 멀어지면 사람들이 확신하는 중이고, 아래로 멀어지면 겁내는 중입니다.</li><li><b>거리</b>: 멀수록 그 감정이 셉니다.</li></ul>
+<p>짧은 선을 개미, 긴 선을 큰손이라고 부르기도 하는데, 이건 어디까지나 비유예요. 선은 종가의 평균일 뿐, 누가 샀는지는 안 들어 있습니다. 진짜 큰손이 뭘 하는지는 외국인·기관 수급을 따로 봐야 해요.</p>
+<h2>켜는 법</h2>
+<p>증권사 앱 차트에서 지표 설정으로 들어가 '그물망' 또는 '그물차트'를 켭니다. 이때 기존 이평선은 끄세요. 둘 다 켜면 아무것도 안 보입니다.</p>
+<p>색을 바꿀 수 있으면 짧은 쪽 6개와 긴 쪽 6개만 다른 색으로, 색이 안 되면 굵기로 가르세요. 가운데 선들은 얇게 둡니다. 이거 한 번 해두면 선 20개가 띠 두 개로 보입니다.</p>
+<p>TradingView 같은 곳에서는 GMMA나 Guppy로 검색하면 구피의 원본 설정이 나와요.</p>
+<h2>읽는 법 세 단계</h2>
+<p><b>1단계, 위치.</b> 가격이 그물 위인지, 안인지, 아래인지 봅니다. 위면 거의 모든 기간의 평균보다 비싸다는 뜻이고, 안이면 의견이 갈리는 중이에요.</p>
+<p><b>2단계, 폭.</b> 그물이 좁으면 최근에 산 사람이나 다섯 달 전에 산 사람이나 평균 가격이 비슷합니다. 마라톤 출발선에 다 같이 서 있는 상태예요. 넓으면 이미 레이스가 한참 진행된 겁니다.</p>
+<p><b>3단계, 닻이 따라오나.</b> 보트만 위로 튀고 닻이 그대로면 줄이 다시 당겨지는 경우가 많고, 추세가 길어지면 닻도 천천히 끌려옵니다. 닻은 추월은 못 해도 지각해서 따라와요.</p>
+<h2>실제로 재봤습니다</h2>
+<p>2000년 이후 코스피에 10일부터 110일까지 스무 개의 이평선을 깔고 세어봤습니다.</p>
+<p><b>가격 위치별로 20거래일 뒤</b>를 보면, 그물 위에 있던 날(전체의 34.0%)은 평균 +1.36%에 오른 비율 58.6%. 그물 안에 있던 날(46.7%)은 +0.27%에 54.6%. 그물 아래에 있던 날(19.3%)은 +0.80%에 57.3%였어요.</p>
+<p>위가 제일 나은 건 맞습니다. 그런데 제일 나쁜 게 '아래'가 아니라 <b>'안'</b>이에요. 확실히 나쁜 날보다 이도 저도 아닌 날이 더 재미없었습니다.</p>
+<p>이번엔 <b>폭</b>입니다. "선이 모이면 폭등한다"는 말이 있죠. 폭이 가장 좁았던 10%의 날만 골라 봤습니다. 20거래일 뒤 오른 비율은 55.5%, 평균은 +0.05%. 평소 56.5%, +0.74%와 비교하면 폭등은커녕 심심했어요. 그 뒤에 움직인 크기도 위아래 평균 2.88%로, 전체 평균 4.89%보다 작았습니다.</p>
+<p>왜 이럴까요. 조용한 장은 한동안 더 조용한 경향이 있기 때문입니다. <b>모였다는 건 '언젠가 풀린다'는 말이지 '곧, 위로 풀린다'는 말이 아니에요.</b> 이 얘기는 3편 볼린저밴드에서 숫자로 한 번 더 나옵니다.</p>
+<h2>올해 코스피로 보는 예시</h2>
+<img src="01.jpg" alt="2026년 코스피 그물망 차트" loading="lazy">
+<p>6월 22일 꼭대기 날 그물 폭은 지수의 24.2%였습니다. 아주 넓죠. 다들 확신에 차 있었어요.</p>
+<p>10월 7일에는 9.0%까지 좁아졌습니다. 올해 제일 좁은 날이에요. 이때 지수는 7,000 근처에서 몇 주를 옆으로 기고 있었습니다. 차트만 보면 "에너지가 모였다, 이제 간다"고 말하기 딱 좋은 자리였어요. 그리고 정말로 움직였습니다. <b>아래로요.</b> 10월 16일엔 5,668이었습니다.</p>
+<p>그물이 제일 넓었던 날은 11월 26일, 폭 33.9%입니다. 코스피 올해 하반기 최저 종가 4,697.51이 나온 바로 다음 날이에요. 넓은 폭이 6월에는 확신이었고 11월에는 공포였습니다. 그래서 폭만 보면 안 되고 방향을 먼저 봐야 합니다.</p>
+<p>12월 29일 폭은 17.0%. 짧은 다발이 긴 다발 아래에 있고, 가격은 짧은 다발 근처에 붙어 있습니다. 닻은 아직 위에 있어요.</p>
+<h2>손으로 따라 하는 예시</h2>
+<p>그물 폭을 직접 재보는 방법입니다. 가상의 종목에서 10일선이 10,600원, 110일선이 9,800원, 나머지 선들은 그 사이에 있고 오늘 종가가 10,700원이라고 할게요.</p>
+<p><b>폭 = (가장 높은 선 − 가장 낮은 선) ÷ 종가 × 100</b>이니까 (10,600 − 9,800) ÷ 10,700 × 100 = 7.5%입니다. 코스피의 가운데값이 5.6%였으니 지수라면 살짝 벌어진 정도예요. 개별 종목은 이것보다 넓은 게 보통입니다.</p>
+<p>이제 두 달 뒤를 상상해볼게요. 가격이 계속 옆으로 기어서 10일선 10,250원, 110일선 10,150원이 됐습니다. 폭은 1% 정도예요. 두 달 사이에 닻이 보트 쪽으로 올라온 겁니다. 여기서 할 수 있는 말은 이거예요. "최근에 산 사람과 다섯 달 전에 산 사람의 평균이 같아졌다. <b>이제 조금만 움직여도 다 같이 벌거나 다 같이 잃는다.</b>"</p>
+<p>수렴이 의미가 있다면 이 문장입니다. 방향을 알려줘서가 아니라, 다음 움직임에 모두가 동시에 반응하게 되는 자리라서요.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 이평선 5개와 그물망, 하나만 쓴다면요?</b></p>
+<p>구체적인 가격 자리를 보고 싶으면 이평선, 전체 분위기를 보고 싶으면 그물망입니다. 처음이면 이평선부터 익히는 게 순서예요. 그물망은 이평선을 이미 아는 사람한테 더 많은 걸 보여줍니다.</p>
+<p><b>Q. 주봉에 켜도 되나요?</b></p>
+<p>됩니다. 대신 110개면 110주, 2년이 넘는 평균이에요. 흐름은 아주 부드러워지고 신호는 아주 늦어집니다. 상장한 지 얼마 안 된 종목이면 긴 선들이 아예 안 나올 수 있어요.</p>
+<p><b>Q. 가격이 그물 안에 갇혀 있으면 어떻게 하나요?</b></p>
+<p>코스피는 전체의 46.7%가 이 상태였습니다. 거의 절반이에요. 가장 흔한 상태이고, 방향이 정해지지 않은 상태입니다. 뭘 해야 한다는 압박을 내려놔도 되는 자리예요.</p>
+<p><b>Q. 선이 꼬였다 풀렸다 하면요?</b></p>
+<p>짧은 다발끼리만 꼬이는 건 보트가 출렁이는 겁니다. 긴 다발까지 같이 꼬이기 시작하면 두세 달 단위의 의견이 바뀌는 중이라는 뜻이라 훨씬 무거운 일이에요.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>수렴을 매수 신호로 읽는 것.</b> 10월이 그 예시입니다. 수렴은 방향을 모르는 구간이에요.</li><li><b>선이 많으니 근거도 많다고 느끼는 것.</b> 스무 개의 선이 다 위를 보고 있으면 스무 명이 찬성한 것 같습니다. 사실은 같은 종가를 스무 번 평균 낸 거라, 한 사람이 스무 번 말한 것에 가까워요.</li><li><b>그물 아래면 무조건 끝이라고 보는 것.</b> 숫자로는 '아래'에서도 20거래일 뒤 오른 날이 절반을 넘었습니다. 다만 그 안에는 더 빠진 날들도 똑같이 들어 있어요.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>그물망을 켜고 짧은 선 6개만 굵게 바꿔보세요. 그다음 최근 1년에서 그물이 제일 좁았던 자리를 찾아 동그라미를 치고, 그 뒤 한 달이 위였는지 아래였는지 적어보세요. 세 군데만 해봐도 "모이면 폭등"이 왜 반쪽짜리 말인지 보입니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Guppy Multiple Moving Average, 대릴 구피 글 <a href="https://www.scribd.com/document/177324725/Getting-the-GMMA-Right" rel="nofollow">https://www.scribd.com/document/177324725/Getting-the-GMMA-Right</a></li><li>GMMA (Barchart) <a href="https://www.barchart.com/education/technical-indicators/guppy_multiple_moving_average" rel="nofollow">https://www.barchart.com/education/technical-indicators/guppy_multiple_moving_average</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 1편 이동평균선 <a href="https://kimbusae.com/blog/indicator-01-moving-average/" rel="nofollow">https://kimbusae.com/blog/indicator-01-moving-average/</a></li><li>다음 편: 3편 볼린저밴드 <a href="https://kimbusae.com/blog/indicator-03-bollinger-bands/" rel="nofollow">https://kimbusae.com/blog/indicator-03-bollinger-bands/</a></li><li>15편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

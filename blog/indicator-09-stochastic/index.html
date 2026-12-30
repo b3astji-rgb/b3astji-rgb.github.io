@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>스토캐스틱, 1년에 스무 번 팔라고 하는 지표 [보조지표 9편] | 김부새 · 검수지표</title>
+<meta name="description" content="스토캐스틱은 최근 며칠의 가격 범위에서 오늘 종가가 몇 층에 있는지 보여준다. 꼭대기 층이 100, 바닥이 0이다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-09-stochastic/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="스토캐스틱, 1년에 스무 번 팔라고 하는 지표 [보조지표 9편]">
+<meta property="og:description" content="스토캐스틱은 최근 며칠의 가격 범위에서 오늘 종가가 몇 층에 있는지 보여준다. 꼭대기 층이 100, 바닥이 0이다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-09-stochastic/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-09-stochastic/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "스토캐스틱, 1년에 스무 번 팔라고 하는 지표 [보조지표 9편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-09-stochastic/",
+  "description": "스토캐스틱은 최근 며칠의 가격 범위에서 오늘 종가가 몇 층에 있는지 보여준다. 꼭대기 층이 100, 바닥이 0이다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-09-stochastic/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-cta { position:absolute; z-index:3; right:24px; bottom:64px; color:var(--fg); text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-cta { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>스토캐스틱, 1년에 스무 번 팔라고 하는 지표 [보조지표 9편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 스토캐스틱은 최근 며칠의 가격 범위에서 오늘 종가가 몇 층에 있는지 보여준다. 꼭대기 층이 100, 바닥이 0이다.<br>2. 빠른 만큼 말이 많다. 코스피에서 80 위 데드크로스는 1년에 20번, RSI 70 돌파는 5번쯤이었다.<br>3. 올해 4~6월 스토캐스틱은 팔라는 신호를 일곱 번 냈다. 그동안 지수는 5,809에서 9,115로 갔다.</blockquote>
+<p>RSI와 스토캐스틱은 생긴 게 비슷합니다. 둘 다 0에서 100 사이를 오가고, 위에 과매수 줄, 아래에 과매도 줄이 있어요. 그래서 쌍둥이인 줄 아는데, 묻는 질문이 다릅니다.</p>
+<p>RSI는 "요즘 오르는 쪽이 얼마나 이기고 있나"를 묻고, 스토캐스틱은 <b>"최근 움직인 범위 안에서 오늘은 몇 층이냐"</b>를 물어요.</p>
+<h2>유래: 1950년대 시카고의 조지 레인</h2>
+<p>이 지표 하면 나오는 이름은 <b>조지 레인</b>(1921~2004)입니다. 1950년대 후반, 인베스트먼트 에듀케이터스라는 투자 교육 회사에서 일하던 때에 만들었다고 해요. 본인이 정리한 글은 1984년 기술적 분석 잡지에 'Lane's Stochastics'라는 제목으로 실렸습니다.</p>
+<p>원조가 정말 레인 한 사람인지는 약간의 말이 있습니다. 여럿이 함께 연구하던 것을 레인이 다듬고 널리 알렸다는 쪽이에요. 어느 쪽이든 이 지표를 세상에 퍼뜨린 사람이라는 건 같습니다.</p>
+<p>레인의 생각은 이랬어요. <b>속도가 가격보다 먼저 바뀐다.</b> 하늘로 쏜 공은 떨어지기 전에 먼저 느려집니다. 오르는 장도 꺾이기 전에 종가가 그날 범위의 꼭대기 근처에서 못 끝나기 시작한다는 겁니다.</p>
+<h2>원리: 엘리베이터 층수</h2>
+<p>계산은 의외로 쉽습니다.</p>
+<p><b>%K = (오늘 종가 − 기간 최저가) ÷ (기간 최고가 − 기간 최저가) × 100</b></p>
+<p>12월 29일 코스피로 해볼게요. 최근 5일 최고가는 5,312.77, 최저가는 5,125.49. 범위가 187.28포인트짜리 건물입니다. 종가 5,238.44는 바닥에서 112.95포인트 위. 112.95 ÷ 187.28 × 100 = <b>60.3</b>. 100층 건물의 60층이에요.</p>
+<p>여기서 두 번 부드럽게 만듭니다.</p>
+<ul><li>방금 구한 값을 3일 평균 내면 <b>느린 %K</b></li><li>그걸 또 3일 평균 내면 <b>%D</b></li></ul>
+<p>앱에서 보이는 5-3-3이라는 숫자가 이거예요. 5일 범위, 3일 평균, 또 3일 평균. 12월 29일 느린 %K는 44.7, %D는 51.1이었습니다.</p>
+<h3>Fast와 Slow</h3>
+<p>앱에 Fast와 Slow가 따로 있습니다. Fast는 부드럽게 만들기 전 값이라 정신없이 튀어요. 보통은 Slow를 씁니다. 처음이면 'Slow Stochastic'이라고 적힌 걸 고르세요. 해외 차트는 14-3-3을 많이 쓰고, 국내 앱은 5-3-3이 기본인 경우가 많습니다. 같은 이름인데 숫자가 달라서 서로 다른 그림이 나옵니다.</p>
+<h2>읽는 법</h2>
+<p><b>1. 80과 20.</b> 80 위는 최근 범위의 꼭대기 층, 20 아래는 바닥 층입니다. '비싸다', '싸다'가 아니에요. 층수일 뿐이에요.</p>
+<p><b>2. 크로스.</b> %K가 %D를 아래로 뚫으면 데드크로스, 위로 뚫으면 골든크로스입니다. 흔히 80 위에서 나온 데드크로스와 20 아래에서 나온 골든크로스만 골라서 봐요.</p>
+<p><b>3. 다이버전스.</b> 가격은 신고가인데 스토캐스틱의 꼭대기는 낮아지는 모습입니다. 레인이 가장 중요하게 본 신호로 알려져 있어요. RSI와 읽는 법이 같습니다.</p>
+<h2>실제로 재봤습니다</h2>
+<p>2000년 이후 코스피, 5-3-3 기준이에요.</p>
+<p><b>얼마나 자주 과매수인가.</b> 80 위에 있던 날이 전체의 26.2%입니다. 나흘에 하루꼴로 '과매수'였다는 거예요. RSI 70 위는 9.0%였죠. 14-3-3으로 바꾸면 33.2%, 사흘에 하루입니다. 이쯤 되면 과매수라는 말이 민망해요.</p>
+<p><b>신호 횟수.</b> 80 위 데드크로스는 1년에 20.1번, 20 아래 골든크로스는 11.0번. 반면 RSI가 70을 처음 넘은 건 1년에 4.9번, 30 밑으로 처음 내려간 건 3.1번입니다.</p>
+<p><b>팔라는 신호 뒤에 내렸나.</b> 80 위 데드크로스 542번, 5거래일 뒤 오른 비율이 57.0%, 평균 +0.23%였어요. 평소(55.7%, +0.18%)와 같습니다. 20거래일 뒤도 +0.74%로 평소와 똑같았고요.</p>
+<p><b>사라는 신호 뒤에 올랐나.</b> 20 아래 골든크로스 298번, 5거래일 뒤 평균 +0.20%, 오른 비율 57.7%. 역시 평소와 큰 차이가 없습니다.</p>
+<p>정리하면 이래요. 코스피 일봉에서 스토캐스틱 크로스만 보고 움직이면, <b>동전을 1년에 서른 번 던지는 것과 비슷했습니다.</b> 던질 때마다 수수료는 나가고요.</p>
+<h2>올해 코스피로 보는 예시</h2>
+<img src="01.jpg" alt="2026년 코스피 스토캐스틱" loading="lazy">
+<p>4월 1일부터 6월 22일까지 55거래일 중 32일이 80 위였습니다. 그 사이 80 위 데드크로스가 일곱 번 나왔어요.</p>
+<p>4월 13일 5,809 / 4월 23일 6,476 / 4월 30일 6,599 / 5월 11일 7,822 / 5월 28일 8,185 / 6월 4일 8,639 / 6월 19일 9,052</p>
+<p>처음 세 번은 다 틀렸습니다. 5월 11일은 반만 맞았어요. 5월 14일 7,981까지 더 오른 다음 5월 19일에야 7,272로 내려왔으니까요. 5월 28일은 틀렸고, 6월 4일은 맞았습니다. 2거래일 뒤 7,484까지 갔어요. 그리고 마지막 6월 19일은 꼭대기 바로 앞이었습니다.</p>
+<p>일곱 번 중 세 번 정도가 그럴듯했네요. 그런데 이걸 실시간으로 겪는다고 생각해보세요. 세 번 연속 틀린 지표의 네 번째 신호를 믿을 수 있을까요. <b>일곱 번째가 진짜였다는 건 여덟 번째 날이 돼야 압니다.</b></p>
+<h2>그럼 언제 쓰나</h2>
+<p>스토캐스틱이 제 몫을 하는 곳은 천장과 바닥이 눈에 보이는 <b>박스권</b>입니다. 범위 안에서 왔다 갔다 할 때는 층수를 아는 게 도움이 돼요. 90층이면 곧 내려올 차례고 10층이면 올라올 차례인 엘리베이터니까요.</p>
+<p>추세가 생기면 엘리베이터가 아니라 로켓입니다. 꼭대기 층이 계속 새로 생겨요. 그때 100층은 '끝'이 아니라 '아직 가는 중'입니다.</p>
+<p>그래서 순서는 이렇습니다.</p>
+<p>1. 큰 방향을 먼저 봅니다. 120일선 위인지, 일목 구름 위인지.</p>
+<p>2. 방향이 뚜렷하면 스토캐스틱의 <b>반대 방향 신호는 무시</b>합니다. 오르는 장에서는 데드크로스를 넘기고, 20까지 식었다가 올라오는 것만 봐요.</p>
+<p>3. 방향이 없으면 그때 양쪽 신호를 다 참고합니다.</p>
+<p>이렇게 써도 맞는다는 보장은 없습니다. 다만 1년에 서른 번 흔들릴 일이 확 줄어요.</p>
+<h2>손으로 따라 하는 예시</h2>
+<p>층수가 얼마나 상대적인지 보여드릴게요. 가상의 두 종목, 최근 5일입니다.</p>
+<ul><li><b>A종목</b>: 최고 10,100원, 최저 10,000원, 오늘 종가 10,090원</li><li><b>B종목</b>: 최고 13,000원, 최저 10,000원, 오늘 종가 12,700원</li></ul>
+<p>A의 %K는 (10,090 − 10,000) ÷ 100 × 100 = <b>90</b>입니다. B는 (12,700 − 10,000) ÷ 3,000 × 100 = <b>90</b>이에요. 둘 다 90층, 둘 다 과매수입니다.</p>
+<p>그런데 A는 닷새 동안 1% 안에서 꼼지락거린 종목이고 B는 바닥에서 27% 올라온 종목이에요. 같은 90인데 하나는 2층 건물의 옥상이고 하나는 초고층 빌딩의 전망대입니다. <b>스토캐스틱은 건물 높이를 안 알려줍니다.</b> 그래서 3편 볼린저밴드의 폭처럼 흔들리는 크기를 재는 도구를 옆에 두면 좋아요.</p>
+<p>한 가지 더. 다음 날 B의 옛 최저가 10,000원이 창문 밖으로 나가고 최저가가 11,500원으로 바뀌면, 종가가 12,700원 그대로여도 %K는 (12,700 − 11,500) ÷ 1,500 × 100 = 80이 됩니다. 가격은 가만히 있는데 층수가 내려간 거예요. 건물 1층이 위로 올라왔기 때문입니다.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. RSI와 스토캐스틱 중 하나만 고른다면요?</b></p>
+<p>신호가 적은 걸 원하면 RSI, 짧은 박스권에서 빠른 반응을 원하면 스토캐스틱입니다. 처음이면 RSI를 권해요. 신호가 적으면 하나하나를 제대로 들여다볼 수 있거든요.</p>
+<p><b>Q. %K와 %D 중 뭘 봐야 하나요?</b></p>
+<p>%K가 먼저 움직이고 %D가 따라옵니다. 지금 상태는 %K로, 흐름은 %D로 보면 돼요. 둘이 80 위에서 엉켜 있으면 신호가 아니라 그냥 강한 겁니다.</p>
+<p><b>Q. 100이나 0에 딱 붙어 있으면요?</b></p>
+<p>느린 %K가 100 근처라면 사흘 연속 5일 범위의 꼭대기에서 끝났다는 뜻입니다. 힘이 아주 센 상태예요. 이때 반대로 베팅하는 게 스토캐스틱에서 제일 흔하게 다치는 방법입니다.</p>
+<p><b>Q. 숫자를 14-3-3으로 바꾸면 나아지나요?</b></p>
+<p>코스피에서는 크게 다르지 않았습니다. 80 위 데드크로스가 1년에 20번에서 18번으로 줄었고, 5거래일 뒤 오른 비율은 57.1%였어요. 이름표만 바뀌고 성적표는 같았습니다.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>RSI와 스토캐스틱이 둘 다 과매수니까 두 배로 확실하다고 보는 것.</b> 둘 다 같은 가격으로 만들었습니다. 증인 한 명을 두 번 부른 거예요.</li><li><b>분봉에서 크로스를 따라다니는 것.</b> 일봉에서도 1년에 서른 번입니다. 5분봉이면 하루에 몇 번씩 나와요.</li><li><b>조용한 종목의 90을 큰 의미로 보는 것.</b> 5일 동안 1% 안에서 움직인 종목도 그 1% 안에서 꼭대기면 100이 나옵니다. 건물이 2층짜리일 수도 있어요.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>차트에 스토캐스틱을 켜고 최근 석 달의 80 위 데드크로스에 전부 동그라미를 쳐보세요. 그중 정말 한 주 안에 5% 이상 내려간 게 몇 개인지 세어보세요. 숫자를 알고 나면 다음 신호가 떴을 때 심장이 덜 뜁니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>George Lane (Wikipedia) <a href="https://en.wikipedia.org/wiki/George_Lane_(technical_analyst)" rel="nofollow">https://en.wikipedia.org/wiki/George_Lane_(technical_analyst)</a></li><li>Stochastic oscillator (Wikipedia) <a href="https://en.wikipedia.org/wiki/Stochastic_oscillator" rel="nofollow">https://en.wikipedia.org/wiki/Stochastic_oscillator</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 8편 매물대 <a href="https://kimbusae.com/blog/indicator-08-volume-profile/" rel="nofollow">https://kimbusae.com/blog/indicator-08-volume-profile/</a></li><li>다음 편: 10편 이격도 <a href="https://kimbusae.com/blog/indicator-10-disparity/" rel="nofollow">https://kimbusae.com/blog/indicator-10-disparity/</a></li><li>15편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매물대, 날짜를 바꾸면 벽이 이사를 간다 [보조지표 8편] | 김부새 · 검수지표</title>
+<meta name="description" content="매물대는 거래량을 날짜가 아니라 가격별로 쌓은 것이다. 많이 쌓인 가격은 본전을 기다리는 사람이 많은 자리다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-08-volume-profile/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="매물대, 날짜를 바꾸면 벽이 이사를 간다 [보조지표 8편]">
+<meta property="og:description" content="매물대는 거래량을 날짜가 아니라 가격별로 쌓은 것이다. 많이 쌓인 가격은 본전을 기다리는 사람이 많은 자리다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-08-volume-profile/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-08-volume-profile/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "매물대, 날짜를 바꾸면 벽이 이사를 간다 [보조지표 8편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-08-volume-profile/",
+  "description": "매물대는 거래량을 날짜가 아니라 가격별로 쌓은 것이다. 많이 쌓인 가격은 본전을 기다리는 사람이 많은 자리다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-08-volume-profile/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-cta { position:absolute; z-index:3; right:24px; bottom:64px; color:var(--fg); text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-cta { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>매물대, 날짜를 바꾸면 벽이 이사를 간다 [보조지표 8편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 매물대는 거래량을 날짜가 아니라 가격별로 쌓은 것이다. 많이 쌓인 가격은 본전을 기다리는 사람이 많은 자리다.<br>2. 같은 12월 29일 코스피인데 1월부터 세면 5,500~5,750, 6월 꼭대기부터 세면 6,750~7,000이 가장 두꺼웠다.<br>3. 그래서 매물대는 벽을 찾기 전에 "언제부터 셀 건지"를 먼저 정해야 한다.</blockquote>
+<p>내가 산 가격까지 다시 올라오면 팔아야지. 이 생각을 한 적 있다면 매물대가 뭔지 이미 아는 겁니다. <b>본전 심리가 쌓인 자리</b>, 그게 매물대예요. 나 혼자 그러면 아무 일도 없는데, 수십만 명이 비슷한 가격에 물려 있으면 거기가 벽이 됩니다.</p>
+<h2>유래: 시카고 거래소의 종 모양</h2>
+<p>거래를 가격별로 쌓아서 보는 방법은 <b>피터 스타이들마이어</b>의 '마켓 프로파일'로 널리 알려졌습니다. 시카고상품거래소에서 거래하던 사람이에요. 1980년대 초에 거래소와 함께 개발했고, 1985년에는 거래소가 설명서를 냈습니다.</p>
+<p>원래 마켓 프로파일은 거래량이 아니라 <b>시간</b>을 쌓은 거였습니다. 하루를 30분씩 나누고, 그 30분 동안 지나간 가격마다 알파벳을 하나씩 찍어요. 하루가 끝나면 많이 머문 가격에 알파벳이 길게 쌓이고, 옆으로 눕힌 종 모양이 나옵니다. 사람들이 오래 머문 가격이 '서로 납득한 가격'이라는 생각이에요.</p>
+<p>여기서 시간 대신 거래량을 쌓은 게 볼륨 프로파일이고, 우리 앱에 있는 매물대도 같은 생각입니다.</p>
+<h2>원리: 7편을 옆으로 눕힌 것</h2>
+<p>보통 거래량 막대는 아래에 <b>날짜별</b>로 서 있죠. 매물대는 같은 거래량을 <b>가격별</b>로 나눠서 옆으로 눕힙니다.</p>
+<p>예를 들어 사흘 동안 이렇게 거래됐다고 해볼게요.</p>
+<table><tr><th>날</th><th>가격</th><th>거래량</th></tr><tr><td>월</td><td>10,000원</td><td>100만 주</td></tr><tr><td>화</td><td>11,000원</td><td>50만 주</td></tr><tr><td>수</td><td>10,000원</td><td>150만 주</td></tr></table>
+<p>날짜별로 보면 100, 50, 150. 가격별로 보면 10,000원에 250만 주, 11,000원에 50만 주예요. 10,000원에서 주인이 된 사람이 훨씬 많습니다. 10,000원이 두꺼운 매물대인 거죠.</p>
+<p>지금 가격이 매물대 <b>아래</b>면 거기 있는 사람들은 물려 있습니다. 올라오면 본전에 팔고 싶어 하니까 <b>저항</b>이 되기 쉬워요. 지금 가격이 매물대 <b>위</b>면 거기 있는 사람들은 벌고 있습니다. 다시 내려오면 "그때 더 살걸" 했던 사람들이 받아줄 수 있어서 <b>지지</b>가 되기 쉽고요.</p>
+<p>물론 이건 심리에 대한 이야기지 법칙이 아닙니다. 그리고 매물대에는 큰 약점이 하나 있어요. <b>이미 팔고 나간 사람도 계속 쌓여 있습니다.</b> 10,000원에 샀다가 다음 날 판 사람의 거래량도 그대로 막대에 들어 있어요. 그래서 '지금 물려 있는 사람 수'가 아니라 '거기서 거래된 적이 있는 양'입니다.</p>
+<h2>켜는 법</h2>
+<p>차트 지표 설정에서 '매물대' 또는 '매물대분석'을 켭니다. 차트 옆이나 안쪽에 가로 막대가 생겨요. 보통 10~12칸 정도로 나누는데, 칸 수를 바꿀 수 있는 앱도 있습니다.</p>
+<p>꼭 알아둘 것 하나. 대부분의 앱은 <b>지금 화면에 보이는 기간</b>으로 매물대를 계산합니다. 두 손가락으로 차트를 늘리거나 줄이면 막대가 바뀌어요. 같은 종목을 보면서 친구랑 벽 위치가 다르다면, 화면에 띄운 기간이 달라서일 가능성이 큽니다.</p>
+<h2>실제로 재봤습니다: 벽이 세 군데</h2>
+<img src="01.jpg" alt="시작 날짜별 코스피 매물대" loading="lazy">
+<p>12월 29일 코스피 종가는 5,238입니다. 250포인트씩 칸을 나누고, 시작 날짜만 바꿔서 세 번 쌓아봤어요. (하루 거래량을 그날 고가·저가·종가의 평균 가격 한 칸에 몰아넣은 간단한 계산입니다.)</p>
+<ul><li><b>1월 1일부터</b>: 제일 두꺼운 곳은 5,500~5,750(13.3%). 바로 머리 위예요.</li><li><b>6월 22일 꼭대기부터</b>: 제일 두꺼운 곳은 6,750~7,000(19.4%). 벽이 아주 멀리 있습니다.</li><li><b>11월 25일 저점부터</b>: 제일 두꺼운 곳은 5,000~5,250(43.8%). 지금 서 있는 바로 이 자리예요.</li></ul>
+<p>지수도 같고 날짜도 같은데 벽이 세 군데입니다. 셋 다 틀린 게 아니에요. <b>물어본 질문이 달라서</b> 답이 다른 겁니다.</p>
+<ul><li>"올해 산 사람들은 어디 많이 있나?" → 1월부터</li><li>"꼭대기에서 물린 사람들은 어디 많이 있나?" → 6월부터</li><li>"바닥에서 들어온 사람들은 어디 많이 있나?" → 11월부터</li></ul>
+<p>시작 날짜는 아무 데나 잡는 게 아니라 <b>사건이 있던 날</b>로 잡는 게 좋습니다. 꼭대기, 바닥, 큰 뉴스가 난 날, 거래량이 폭발한 날. 거기서부터 새 이야기가 시작되니까요.</p>
+<h3>두꺼움보다 더 중요한 것</h3>
+<p>비중도 보세요. 1월부터 쌓으면 지금 가격보다 위쪽(5,250 이상)에 82.8%가 있습니다. 6월 꼭대기부터면 86.3%예요. 어느 쪽으로 세도 올해 거래의 대부분은 지금보다 비싼 가격에서 일어났습니다. 이런 상태를 '위에 매물이 쌓여 있다'고 말해요.</p>
+<p>반대로 11월 25일 이후만 보면 위쪽은 40.6%입니다. 최근 한 달 사람들은 그렇게 무겁지 않아요. <b>짧은 이야기와 긴 이야기가 다른 말을 하고 있는 겁니다.</b></p>
+<h2>쓸 만한 자리: 다른 선과 겹치는 곳</h2>
+<p>매물대 하나만으로 결정하기엔 기간에 따라 너무 달라집니다. 그래서 다른 도구와 겹치는지 봅니다.</p>
+<ul><li>매물대 두꺼운 곳에 <b>60일선이나 120일선</b>이 같이 지나간다</li><li>매물대 두꺼운 곳이 <b>예전에 여러 번 막혔던 가격</b>이다</li><li>매물대 두꺼운 곳에 <b>5,000이나 6,000 같은 딱 떨어지는 숫자</b>가 있다</li></ul>
+<p>예를 들어 12월 29일 60일선은 5,445예요. 1월부터 쌓은 매물대에서 두 번째로 두꺼운 칸이 5,250~5,500(12.4%)이니까, 둘이 겹칩니다. 이런 자리는 '여기서 머뭇거릴 수 있겠다'고 메모해둘 만해요. 막힌다는 예언이 아니라, 지켜볼 자리를 고르는 용도입니다.</p>
+<h2>반대로, 얇은 자리</h2>
+<p>매물대가 얇은 구간은 거래가 별로 없이 휙 지나간 가격대입니다. 거기엔 미련 있는 사람이 적으니, 가격이 다시 들어가면 이번에도 휙 지나가기 쉽다고 봐요. 올해 1월부터 쌓은 그림에서 9,000 근처가 그렇습니다. 꼭대기에는 오래 머문 적이 없어요.</p>
+<h2>손으로 따라 하는 예시</h2>
+<p>매물대를 볼 때 저지르기 쉬운 실수를 숫자로 보여드릴게요. 가상의 종목, 지금 가격 9,000원입니다. 매물대가 이렇게 나왔어요.</p>
+<table><tr><th>가격대</th><th>비중</th></tr><tr><td>11,000~12,000원</td><td>10%</td></tr><tr><td>10,000~11,000원</td><td>45%</td></tr><tr><td>9,000~10,000원</td><td>15%</td></tr><tr><td>8,000~9,000원</td><td>30%</td></tr></table>
+<p>10,000~11,000원이 45%로 압도적입니다. "저기가 벽이구나" 하고 넘어가기 쉬워요. 그런데 질문을 하나 더 해야 합니다. <b>그 45%는 언제 쌓였나?</b></p>
+<p>차트를 넘겨보니 전부 2년 전에 쌓인 거였다면 어떨까요. 그 사람들 상당수는 이미 손절했거나 잊었을 겁니다. 반대로 지난달에 쌓였다면 지금 매일 계좌를 열어보는 사람들이에요. 같은 45%인데 벽의 단단함이 다릅니다.</p>
+<p>그리고 바로 위 9,000~10,000원이 15%로 얇다는 것도 정보예요. 여기는 비교적 가볍게 지나갈 수 있는 구간입니다. 진짜 시험은 10,000원부터라는 뜻이고요. <b>두꺼운 칸 하나가 아니라 칸들의 순서</b>를 읽으면 매물대는 지도가 됩니다.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 칸 수는 몇 개가 좋나요?</b></p>
+<p>10~12칸이면 큰 벽이 보이고, 30칸쯤으로 늘리면 세밀하지만 자잘한 벽이 잔뜩 생깁니다. 칸 수에 따라 1등 칸이 바뀌면 그 벽은 원래 뚜렷하지 않은 거예요.</p>
+<p><b>Q. 신고가 종목은 매물대가 없지 않나요?</b></p>
+<p>맞습니다. 위로는 물린 사람이 없어요. 그래서 '위에 매물이 없다'고 말합니다. 대신 아래로는 전부 벌고 있는 사람들이라, 꺾이기 시작하면 다 같이 챙기려고 할 수 있습니다.</p>
+<p><b>Q. 앱에서 보이는 '매물대'와 증권사 화면의 '투자자 평균 단가'는 같은 건가요?</b></p>
+<p>다릅니다. 매물대는 거래된 양을 가격별로 쌓은 거고, 평균 단가는 특정 증권사 고객처럼 정해진 사람들의 실제 매수 가격이에요. 후자가 더 정확하지만 그 증권사 고객만의 숫자입니다.</p>
+<p><b>Q. 매물대를 뚫으면 진짜 바닥이 되나요?</b></p>
+<p>그럴 때도 있고 아닐 때도 있습니다. 확인하는 방법은 하나예요. 뚫고 올라간 뒤 <b>다시 내려와서 그 자리를 밟을 때</b> 버티는지 보는 겁니다. 뚫는 날보다 다시 밟는 날이 더 많은 걸 알려줘요.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>화면을 늘렸다 줄였다 하다가 마음에 드는 벽을 고르는 것.</b> 이미 내린 결정에 근거를 붙이는 일이 됩니다. 기간을 먼저 정하고 나서 막대를 보세요.</li><li><b>두꺼우면 무조건 못 뚫는다고 보는 것.</b> 두꺼운 자리를 거래량과 함께 넘으면, 거기 있던 사람들이 전부 버는 쪽으로 바뀝니다. 벽이 바닥이 되는 순간이에요.</li><li><b>아주 오래된 매물을 믿는 것.</b> 3년 전에 산 사람들은 이미 많이 떠났습니다. 앱은 그걸 모르고 계속 쌓아둬요.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내 종목 차트를 1년으로 맞추고 제일 두꺼운 매물대 가격을 적으세요. 그다음 석 달로 줄이고 다시 적으세요. 두 숫자가 같으면 꽤 믿을 만한 자리고, 다르면 지금 그 종목에는 두 무리의 사람이 다른 생각을 하고 있는 겁니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Market profile (Wikipedia) <a href="https://en.wikipedia.org/wiki/Market_profile" rel="nofollow">https://en.wikipedia.org/wiki/Market_profile</a></li><li>Market Profile Part 1 (CQG) <a href="https://news.cqg.com/blogs/commentary/2026/04/market-profile-part-1" rel="nofollow">https://news.cqg.com/blogs/commentary/2026/04/market-profile-part-1</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 7편 거래량 <a href="https://kimbusae.com/blog/indicator-07-volume/" rel="nofollow">https://kimbusae.com/blog/indicator-07-volume/</a></li><li>다음 편: 9편 스토캐스틱 <a href="https://kimbusae.com/blog/indicator-09-stochastic/" rel="nofollow">https://kimbusae.com/blog/indicator-09-stochastic/</a></li><li>15편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

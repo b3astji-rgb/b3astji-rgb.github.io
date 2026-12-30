@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OBV, 지수는 42% 빠졌는데 이 선은 6월보다 높다 [보조지표 11편] | 김부새 · 검수지표</title>
+<meta name="description" content="OBV는 오른 날 거래량은 더하고 내린 날 거래량은 빼서 하나로 이은 선이다. 숫자 크기는 의미가 없고 방향만 본다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-11-obv/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OBV, 지수는 42% 빠졌는데 이 선은 6월보다 높다 [보조지표 11편]">
+<meta property="og:description" content="OBV는 오른 날 거래량은 더하고 내린 날 거래량은 빼서 하나로 이은 선이다. 숫자 크기는 의미가 없고 방향만 본다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-11-obv/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-11-obv/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "OBV, 지수는 42% 빠졌는데 이 선은 6월보다 높다 [보조지표 11편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-11-obv/",
+  "description": "OBV는 오른 날 거래량은 더하고 내린 날 거래량은 빼서 하나로 이은 선이다. 숫자 크기는 의미가 없고 방향만 본다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-11-obv/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-cta { position:absolute; z-index:3; right:24px; bottom:64px; color:var(--fg); text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-cta { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>OBV, 지수는 42% 빠졌는데 이 선은 6월보다 높다 [보조지표 11편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. OBV는 오른 날 거래량은 더하고 내린 날 거래량은 빼서 하나로 이은 선이다. 숫자 크기는 의미가 없고 방향만 본다.<br>2. 올해 코스피는 꼭대기에서 42% 내려왔는데 OBV는 꼭대기 날보다 살짝 높다.<br>3. 코스피가 60일 신고가를 찍을 때 OBV가 못 따라온 날의 뒤가 딱히 나쁘지 않았다. 경고등치고는 헛울림이 많다.</blockquote>
+<p>7편에서 거래량은 맛집 앞에 선 줄이라고 했습니다. 그런데 매일 줄 길이만 보면 장사가 잘되고 있는지 헷갈려요. 그래서 이런 생각을 한 사람이 있습니다. <b>손님이 들어온 날은 더하고 나간 날은 빼서, 장부에 계속 적어두면 어떨까.</b> 그 장부가 OBV입니다.</p>
+<h2>유래: 쇼맨이었던 조지프 그랜빌</h2>
+<p>이 지표를 세상에 알린 사람은 1편에서 나온 <b>조지프 그랜빌</b>입니다. 1963년 책 『Granville's New Key to Stock Market Profits』에서 온밸런스볼륨(On-Balance Volume)이라는 이름으로 소개했어요. 계산법 자체는 그전에 우즈와 비뇰리아라는 사람들이 '연속 거래량'이라는 이름으로 쓰던 것이라고 합니다. 발명은 앞사람들이 했고, 유명하게 만든 건 그랜빌이에요.</p>
+<p>그랜빌은 영향력이 대단했습니다. 1981년 1월, 구독자들에게 팔라는 신호를 보낸 다음 날 미국 증시가 하루에 2~3%쯤 빠진 일이 있어요. 한 사람의 말에 시장이 출렁였다는 이야기로 지금도 전해집니다.</p>
+<p>여기서 배울 건 OBV의 신통함이 아니라 다른 쪽이에요. <b>많은 사람이 같은 신호를 믿으면, 신호가 맞아서가 아니라 믿어서 움직일 수 있습니다.</b></p>
+<h2>원리: 더하기와 빼기뿐</h2>
+<p>규칙은 세 줄입니다.</p>
+<ul><li>어제보다 올랐으면 오늘 거래량을 <b>더한다</b></li><li>어제보다 내렸으면 오늘 거래량을 <b>뺀다</b></li><li>같으면 그대로 둔다</li></ul>
+<p>12월 마지막 주 코스피로 해볼게요. 22일을 0에서 시작합니다.</p>
+<table><tr><th>날짜</th><th>종가</th><th>거래량</th><th>계산</th><th>OBV</th></tr><tr><td>12/22</td><td>5,173</td><td>기준일</td><td>시작</td><td>0</td></tr><tr><td>12/23</td><td>5,223 (상승)</td><td>2.07억 주</td><td>+2.07</td><td>2.07</td></tr><tr><td>12/24</td><td>5,246 (상승)</td><td>1.67억 주</td><td>+1.67</td><td>3.74</td></tr><tr><td>12/28</td><td>5,139 (하락)</td><td>2.01억 주</td><td>−2.01</td><td>1.73</td></tr><tr><td>12/29</td><td>5,238 (상승)</td><td>1.94억 주</td><td>+1.94</td><td>3.67</td></tr></table>
+<p>끝입니다. 이 숫자를 몇 년 치 이으면 선이 됩니다.</p>
+<h3>크기는 무시한다</h3>
+<p>시작을 0으로 했으니 3.67이라는 숫자에는 뜻이 없어요. 2010년부터 더한 앱과 2020년부터 더한 앱은 완전히 다른 숫자가 나옵니다. <b>볼 건 오직 하나, 선이 올라가고 있나 내려가고 있나예요.</b></p>
+<p>그리고 약점도 여기서 보입니다. 0.01% 오른 날과 10% 오른 날을 똑같이 취급해요. 거래량 2억 주면 겨우 플러스로 끝난 날이든 폭등한 날이든 둘 다 +2억입니다.</p>
+<h2>켜는 법</h2>
+<p>지표 설정에서 OBV를 켜면 아래 창에 선이 하나 나옵니다. 시그널(보통 9일 평균)이 같이 나오는 앱도 있어요. 처음엔 시그널을 끄고 선 하나만 보세요. 볼 게 방향뿐이라 선이 많을수록 헷갈립니다.</p>
+<h2>읽는 법</h2>
+<p><b>1. 같이 가나.</b> 가격도 신고가, OBV도 신고가면 거래량이 상승에 동의하는 겁니다.</p>
+<p><b>2. 엇갈리나.</b> 가격은 신고가인데 OBV는 예전 꼭대기를 못 넘으면, 오른 날의 거래량이 예전만 못하다는 뜻이에요. 약세 다이버전스라고 부릅니다.</p>
+<p><b>3. 먼저 움직이나.</b> 가격은 옆으로 기는데 OBV만 슬금슬금 올라가면, 오르는 날에 거래가 더 많이 붙는다는 뜻입니다. 이걸 '매집'이라고들 하는데, 저 단어는 조심해야 해요. <b>OBV는 누가 샀는지 모릅니다.</b> 개미가 모은 건지 기관이 모은 건지 선에는 이름표가 없어요.</p>
+<h2>실제로 재봤습니다</h2>
+<p>2000년 이후 코스피가 60거래일 신고가를 찍은 날을 전부 모아서 둘로 나눴습니다.</p>
+<ul><li><b>OBV도 같이 60일 신고점</b>: 489일. 20거래일 뒤 평균 +1.73%, 오른 비율 57.5%</li><li><b>OBV는 못 따라옴</b>: 282일. 20거래일 뒤 평균 +1.62%, 오른 비율 61.7%</li></ul>
+<p>교과서대로면 아래쪽이 나빠야 합니다. 그런데 거의 똑같아요. 오른 비율은 오히려 아래가 조금 높고요. 신고가를 찍은 날의 <b>36.6%에서 이 경고가 떠 있었습니다.</b> 세 번에 한 번 이상 울리는 화재경보기인데, 울린 날과 안 울린 날의 차이가 없었던 거예요.</p>
+<p>이건 지수라서 그럴 수도 있습니다. 코스피의 거래량은 수백 개 종목을 합친 숫자라, 싼 주식이 많이 거래되면 지수와 상관없이 확 늘어나요. 개별 종목에서는 다르게 나올 수 있습니다. 그래도 "OBV가 안 따라오니까 가짜 상승"이라고 단정하기 전에 한 번 세어볼 이유로는 충분해요.</p>
+<h2>올해 코스피로 보는 예시</h2>
+<img src="01.jpg" alt="2026년 코스피 OBV" loading="lazy">
+<p>이상한 그림입니다. 지수는 6월 22일 9,115에서 12월 29일 5,238로 내려왔는데, OBV는 그날보다 조금 <b>높아요.</b> OBV의 올해 꼭대기는 9월 7일이었습니다. 그날 지수는 6,995였고요.</p>
+<p>"그럼 누가 몰래 모으고 있는 거 아니냐"고 말하기 딱 좋은 그림이죠. 그 전에 계산법을 떠올려보세요. OBV는 <b>얼마나 빠졌는지를 안 셉니다.</b> 6월 23일에 9.99% 빠진 날도, 0.1% 빠진 날도 그날 거래량만큼만 빼요. 크게 빠진 날이 며칠, 조금씩 오른 날이 여러 번이면 지수는 무너져도 OBV는 버팁니다.</p>
+<p>게다가 7편에서 봤듯이 거래량이 상반기에 비해 확 줄었어요. 하반기의 더하기 빼기는 작은 숫자들끼리의 싸움이라 선이 납작합니다. 그림에서 7월 이후 OBV가 거의 옆으로 가는 게 그거예요.</p>
+<p>그래서 이 그림의 정확한 번역은 "누가 모은다"가 아니라 <b>"오른 날과 내린 날의 거래량이 엇비슷했고, 하반기엔 거래 자체가 줄었다"</b>입니다. 재미는 없는데 이게 맞아요.</p>
+<h2>손으로 따라 하는 예시</h2>
+<p>OBV가 속는 모습을 가상의 종목으로 볼게요.</p>
+<table><tr><th>날</th><th>가격 변화</th><th>거래량</th><th>OBV</th></tr><tr><td>1일</td><td>+0.5%</td><td>100만</td><td>+100만</td></tr><tr><td>2일</td><td>−8%</td><td>90만</td><td>+10만</td></tr><tr><td>3일</td><td>+0.3%</td><td>80만</td><td>+90만</td></tr><tr><td>4일</td><td>−6%</td><td>70만</td><td>+20만</td></tr><tr><td>5일</td><td>+0.2%</td><td>100만</td><td>+120만</td></tr></table>
+<p>닷새 동안 가격은 13% 가까이 빠졌습니다. 그런데 OBV는 0에서 +120만으로 <b>올라갔어요.</b> 조금 오른 날의 거래량이 크게 빠진 날보다 많았기 때문입니다. 이 선만 보고 "주가는 빠지는데 누가 모으고 있다"고 말한다면 사실은 덧셈의 착시를 본 거예요.</p>
+<p>이 약점을 고치려고 나온 지표들도 있습니다. 하루 범위 안에서 종가가 어디서 끝났는지에 따라 거래량을 나눠 담거나, 오른 폭만큼 비중을 주는 방식이에요. 이름은 복잡하지만 "0.2% 오른 날과 10% 오른 날을 똑같이 치는 건 너무하지 않나"라는 같은 불만에서 나왔습니다.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. OBV가 먼저 오르고 주가가 따라온다던데요?</b></p>
+<p>그랜빌의 주장이 그거였습니다. 거래량이 가격보다 먼저 움직인다는 거예요. 그런 종목도 찾으면 나옵니다. 안 그런 종목도 똑같이 나오고요. 코스피 신고가로 셌을 때는 차이가 보이지 않았습니다.</p>
+<p><b>Q. OBV가 마이너스면 나쁜 건가요?</b></p>
+<p>아니요. 어디서부터 더했느냐에 달린 숫자라 부호에는 뜻이 없습니다. 작년부터 세면 플러스, 재작년부터 세면 마이너스일 수 있어요.</p>
+<p><b>Q. 거래량 막대와 OBV 중 하나만 켠다면요?</b></p>
+<p>거래량 막대입니다. OBV는 거래량 막대를 다시 가공한 거라, 원본을 볼 줄 알면 OBV가 왜 그런 모양인지도 보여요. 반대 순서는 안 됩니다.</p>
+<p><b>Q. 어떤 때 제일 볼 만한가요?</b></p>
+<p>가격이 몇 달째 옆으로 기는 종목입니다. 가격에 정보가 없을 때 거래량 쪽을 들여다보는 거죠. 오르는 날 거래가 더 붙는지, 내리는 날 더 붙는지 선 하나로 요약해줍니다. 결론이 아니라 더 알아볼 종목을 고르는 용도로 쓰세요.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>숫자끼리 비교하는 것.</b> A 종목 OBV가 B보다 크다고 힘이 센 게 아닙니다.</li><li><b>하루짜리 폭발에 속는 것.</b> 거래량이 한 번 크게 터지면 선에 계단이 생기고, 그 뒤로 몇 달 동안 그 계단 위에 떠 있어요. 계단을 만든 날이 어떤 날이었는지 꼭 확인하세요.</li><li><b>OBV로 세력을 찾는 것.</b> 외국인·기관 수급은 거래소가 따로 발표합니다. 이름표가 붙은 자료가 있는데 이름표 없는 선으로 추리할 필요가 없어요.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내 종목 OBV를 켜고, 선에서 제일 큰 계단 하나를 찾으세요. 그날 날짜를 적고 무슨 뉴스가 있었는지 찾아보세요. 그 계단 하나가 지금까지의 OBV 모양을 거의 다 만들었을 가능성이 큽니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>On-balance volume (Wikipedia) <a href="https://en.wikipedia.org/wiki/On-balance_volume" rel="nofollow">https://en.wikipedia.org/wiki/On-balance_volume</a></li><li>Joseph Granville (Wikipedia) <a href="https://en.wikipedia.org/wiki/Joseph_Granville" rel="nofollow">https://en.wikipedia.org/wiki/Joseph_Granville</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 10편 이격도 <a href="https://kimbusae.com/blog/indicator-10-disparity/" rel="nofollow">https://kimbusae.com/blog/indicator-10-disparity/</a></li><li>다음 편: 12편 엔벨로프 <a href="https://kimbusae.com/blog/indicator-12-envelope/" rel="nofollow">https://kimbusae.com/blog/indicator-12-envelope/</a></li><li>15편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

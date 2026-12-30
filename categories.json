@@ -6,6 +6,27 @@
    "name": "주식",
    "groups": [
     {
+     "name": "보조지표 15편",
+     "posts": [
+      "indicator-guide-20261230",
+      "indicator-01-moving-average",
+      "indicator-02-ma-ribbon",
+      "indicator-03-bollinger-bands",
+      "indicator-04-rsi",
+      "indicator-05-macd",
+      "indicator-06-ichimoku",
+      "indicator-07-volume",
+      "indicator-08-volume-profile",
+      "indicator-09-stochastic",
+      "indicator-10-disparity",
+      "indicator-11-obv",
+      "indicator-12-envelope",
+      "indicator-13-pivot",
+      "indicator-14-adr",
+      "indicator-15-fear-greed"
+     ]
+    },
+    {
      "name": "2026 중간선거",
      "posts": [
       "post-20261103-01",

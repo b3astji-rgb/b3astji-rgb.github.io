@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSI 70이면 과매수라길래, 1월 5일에 팔았으면 어떻게 됐나 [보조지표 4편] | 김부새 · 검수지표</title>
+<meta name="description" content="RSI는 최근 14일 동안 오른 힘이 차지하는 비중이다. 계속 오르면 100, 계속 내리면 0에 가까워진다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-04-rsi/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RSI 70이면 과매수라길래, 1월 5일에 팔았으면 어떻게 됐나 [보조지표 4편]">
+<meta property="og:description" content="RSI는 최근 14일 동안 오른 힘이 차지하는 비중이다. 계속 오르면 100, 계속 내리면 0에 가까워진다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-04-rsi/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-04-rsi/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "RSI 70이면 과매수라길래, 1월 5일에 팔았으면 어떻게 됐나 [보조지표 4편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-04-rsi/",
+  "description": "RSI는 최근 14일 동안 오른 힘이 차지하는 비중이다. 계속 오르면 100, 계속 내리면 0에 가까워진다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-04-rsi/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-cta { position:absolute; z-index:3; right:24px; bottom:64px; color:var(--fg); text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-cta { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>RSI 70이면 과매수라길래, 1월 5일에 팔았으면 어떻게 됐나 [보조지표 4편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. RSI는 최근 14일 동안 오른 힘이 차지하는 비중이다. 계속 오르면 100, 계속 내리면 0에 가까워진다.<br>2. 코스피가 RSI 70을 처음 넘은 131번, 60거래일 뒤 평균은 +4.27%였다. 평소(+2.35%)보다 높았다.<br>3. 올해 첫 70은 1월 5일 4,458이었다. 지수는 6월에 9,114까지 갔다.</blockquote>
+<p>주식 콘텐츠에서 제일 많이 나오는 알파벳 세 글자가 RSI일 겁니다. 그리고 거의 항상 이 문장이 붙어요. "70 넘으면 과매수니까 팔고, 30 밑이면 과매도니까 사라." 외우기 쉽고, 숫자가 딱 떨어지고, 왠지 과학 같습니다. 그래서 국민지표가 됐어요. 그리고 그래서 많이들 다칩니다.</p>
+<h2>유래: 1978년, 한 권에 다 들어 있었다</h2>
+<p>만든 사람은 <b>웰스 와일더</b>입니다. 부동산 개발을 하다 트레이더가 됐다고 소개되는 사람이에요. 1978년 6월 『커머디티스』라는 잡지에 RSI를 소개했고, 같은 해 책 『New Concepts in Technical Trading Systems』에 실었습니다.</p>
+<p>이 책이 대단한 게, 지금도 앱에 기본으로 들어 있는 ATR과 ADX도 같은 책에서 나왔습니다. 공식도 특이합니다. 14일 치를 매번 다시 더하는 게 아니라, 어제 값만 알면 오늘 값을 이어서 구할 수 있게 돼 있어요. 개인용 컴퓨터가 흔하지 않던 시절에 손으로 계산하기 좋은 방식입니다.</p>
+<p>그리고 처음 실린 잡지 이름에서 보이듯, 이 도구가 놀던 동네는 원자재 쪽이었습니다. 우리는 40년도 더 지난 도구를 스마트폰 주식 앱에서 쓰고 있는 거예요.</p>
+<h2>원리: 오른 힘의 비중</h2>
+<p>RSI(Relative Strength Index)는 이렇게 구합니다.</p>
+<p>1. 최근 14일 동안 오른 날의 상승폭을 평균 냅니다.</p>
+<p>2. 내린 날의 하락폭을 평균 냅니다.</p>
+<p>3. 상승 평균 ÷ (상승 평균 + 하락 평균) × 100. 이게 RSI예요.</p>
+<p>예를 들어 하루 평균 10포인트씩 오르고 5포인트씩 내렸다면 10 ÷ 15 × 100 = 66.7입니다. 오르는 힘이 전체의 3분의 2라는 뜻이에요. 똑같이 오르고 내렸으면 50이 나옵니다.</p>
+<p>여기서 바로 보이는 게 있습니다. <b>RSI는 가격이 비싼지 싼지를 재는 게 아닙니다.</b> 요즘 오르는 쪽이 얼마나 이기고 있는지를 재요. 그러니 70은 '너무 비싸다'가 아니라 '요즘 오르는 쪽이 7 대 3으로 이기고 있다'입니다. 이기고 있는 팀이 다음 경기에서 꼭 질 이유는 없죠.</p>
+<p>앱마다 숫자가 조금 다른 이유도 여기 있어요. 와일더 방식은 옛날 값을 조금씩 끌고 오고, 단순 평균 방식은 딱 14일만 봅니다. 같은 날 같은 종목인데 앱 두 개의 RSI가 다르면 고장이 아니라 평균 내는 방식이 다른 거예요. 이 글은 와일더 방식으로 계산했습니다.</p>
+<h2>켜는 법</h2>
+<p>지표 설정에서 RSI를 켜면 기간 14, 시그널 9가 기본인 경우가 많습니다. 시그널은 RSI를 다시 9일 평균 낸 선이에요. 기준선은 70과 30입니다.</p>
+<p>기간을 7로 줄이면 훨씬 자주 70과 30을 찍고, 21로 늘리면 거의 안 찍습니다. 와일더가 고른 14를 그대로 쓰는 게 무난해요.</p>
+<h2>실제로 재봤습니다</h2>
+<p>2000년 이후 코스피입니다. RSI가 70 위에 있던 날은 전체의 9.0%, 30 아래에 있던 날은 3.3%였어요.</p>
+<table><tr><th>상황</th><th>횟수</th><th>20거래일 뒤 평균</th><th>60거래일 뒤 평균</th></tr><tr><td>70을 처음 넘은 날</td><td>131번</td><td>+1.71%</td><td>+4.27%</td></tr><tr><td>30 밑으로 처음 내려간 날</td><td>84번</td><td>+1.62%</td><td>+3.04%</td></tr><tr><td>평소 아무 날</td><td>전체</td><td>+0.74%</td><td>+2.35%</td></tr></table>
+<p>70을 넘은 뒤가 평소보다 나빴어야 "과매수니까 팔아라"가 맞는 말이 됩니다. 결과는 반대였어요. 지수가 오를 힘이 있을 때 70이 찍히고, 그 힘이 조금 더 가는 경우가 많았습니다.</p>
+<p>30은 어떨까요. 평균은 평소보다 좋았습니다. 그런데 오른 비율은 58.3%로 평소 56.5%와 큰 차이가 없어요. 많이 빠진 뒤라 튈 땐 크게 튀고, 더 빠질 땐 더 크게 빠집니다. 평균만 보고 안심하면 안 되는 이유예요.</p>
+<p>70 위에 제일 오래 눌러앉은 건 2017년 5월 2일부터 6월 9일까지 25거래일입니다. 한 달 넘게 매일 '과매수'였어요. 올해 1월에도 20거래일 연속이었습니다.</p>
+<h2>올해 코스피로 보는 예시</h2>
+<img src="01.jpg" alt="2026년 코스피 RSI" loading="lazy">
+<p><b>70 이야기.</b> 올해 RSI가 70을 새로 넘은 날은 일곱 번입니다. 1월 5일(4,458), 2월 3일, 2월 12일, 2월 19일, 4월 27일, 5월 4일, 5월 27일(8,229). 첫 신호에서 내렸다면 그 뒤 지수가 두 배가 되는 걸 밖에서 봤을 거예요.</p>
+<p><b>30 이야기.</b> 30 밑으로 내려간 건 두 번, 10월 13일(6,035)과 10월 20일(5,553)입니다. 20거래일 뒤에는 각각 −13.2%, −10.5%였어요. 과매도라서 싼 줄 알았는데 더 싸졌습니다.</p>
+<p><b>그런데 하나는 맞았습니다.</b> 다이버전스예요. 5월 11일 지수는 7,822, RSI는 83.9였습니다. 6월 22일 지수는 9,115로 훨씬 높은데 RSI는 66.6이었어요. 가격은 신고가인데 오르는 힘은 약해진 겁니다. 다음 날 코스피는 하루에 9.99% 빠졌습니다.</p>
+<p>이 그림만 보면 다이버전스가 만능 같죠. 하지만 5월 26일, 27일, 29일, 6월 1일, 2일에도 지수는 계속 신고가인데 RSI는 5월 11일보다 낮았습니다. <b>똑같은 경고가 한 달 내내 떠 있었어요.</b> 그중 언제가 진짜인지는 RSI가 말해주지 않았습니다. 그래서 다이버전스는 '확신'이 아니라 '의심'까지만입니다.</p>
+<h2>언제 쓸 만한가</h2>
+<p>RSI가 제일 말이 되는 곳은 박스권입니다. 위아래가 막힌 채 왔다 갔다 하는 장에서는 많이 오르면 쉬고 많이 내리면 튀니까 70과 30이 얼추 맞아요. 추세가 강한 장에서는 한쪽에 눌러앉아 버립니다.</p>
+<p>그러니 순서가 중요해요. RSI를 보기 전에 지금이 박스권인지 추세장인지부터 봐야 합니다. 그걸 보는 데는 1편의 이평선 기울기나 2편의 그물망 폭이 더 나아요.</p>
+<ul><li><b>박스권</b>: 70과 30이 참고가 됩니다.</li><li><b>오르는 장</b>: 70은 힘이 있다는 표시에 가깝고, 40~50까지 식었다가 다시 오르는 모습이 자주 나옵니다.</li><li><b>내리는 장</b>: 30은 바닥 표시가 아닙니다. 올해 10월이 그랬어요.</li></ul>
+<h2>손으로 따라 하는 예시</h2>
+<p>14일은 기니까 5일로 줄여서 해볼게요. 가상의 종목이 닷새 동안 이렇게 움직였습니다. +300원, −100원, +200원, +100원, −200원.</p>
+<p>오른 폭의 합은 600원, 내린 폭의 합은 300원이에요. 600 ÷ (600 + 300) × 100 = 66.7. RSI 67입니다.</p>
+<p>여섯째 날 +500원이 나왔어요. 맨 앞의 +300원이 빠지고 +500원이 들어갑니다. 오른 폭의 합은 800원, 내린 폭의 합은 그대로 300원. 800 ÷ 1,100 × 100 = 72.7. 하루 만에 70을 넘었습니다.</p>
+<p>일곱째 날은 0원, 하나도 안 움직였어요. 그런데 맨 앞의 −100원이 빠집니다. 오른 폭 800원, 내린 폭 200원, RSI는 80. <b>가격은 그대로인데 RSI가 올랐습니다.</b> 옛날에 내렸던 날이 창문 밖으로 나갔기 때문이에요.</p>
+<p>이 예시는 단순 평균 방식입니다. RSI가 오늘 가격만이 아니라 며칠 전에 사라진 숫자에도 흔들린다는 걸 보여주죠. 와일더 방식은 옛 숫자를 한 번에 버리지 않고 서서히 잊어서 이런 현상이 덜합니다.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 70 대신 80, 30 대신 20을 쓰면 더 정확한가요?</b></p>
+<p>신호가 줄어듭니다. 줄어든 만큼 더 극단적인 날만 남아요. 하지만 올해 5월처럼 80을 넘기고도 한 달 넘게 더 간 경우가 있으니, 기준을 올린다고 '끝'을 맞히게 되는 건 아닙니다.</p>
+<p><b>Q. RSI 50은 아무 의미가 없나요?</b></p>
+<p>오히려 50이 쓸모 있을 때가 많습니다. 50 위면 오르는 힘이 이기는 중, 아래면 지는 중이에요. 70과 30은 가끔 오지만 50은 매일 물어볼 수 있는 질문입니다.</p>
+<p><b>Q. 주봉 RSI가 70이면 더 무서운 건가요?</b></p>
+<p>주봉 14는 14주, 석 달이 넘는 기간입니다. 석 달 동안 강하게 올랐다는 뜻이라 일봉보다 무게가 있어요. 대신 한 번 올라가면 내려오는 데도 오래 걸려서, 언제인지는 더 알기 어렵습니다.</p>
+<p><b>Q. 다이버전스는 어디랑 어디를 이어야 하나요?</b></p>
+<p>가격의 눈에 띄는 꼭대기 두 개를 잇고, <b>같은 날짜의</b> RSI 두 점을 이으세요. 가격은 이 꼭대기, RSI는 저 꼭대기를 마음대로 고르면 아무 차트에서나 다이버전스가 나옵니다.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>70을 '비싸다'로 번역하는 것.</b> 비싼지는 실적과 가격을 같이 봐야 압니다. RSI에는 실적이 한 글자도 안 들어가요.</li><li><b>앱이 찍어주는 화살표를 전부 따라가는 것.</b> RSI와 시그널이 만날 때마다 화살표를 찍는 앱이 있는데, 차트가 화살표로 도배됩니다.</li><li><b>30에서 한 번에 다 사는 것.</b> RSI는 0까지 자리가 남아 있습니다. 30은 바닥이 아니라 30이에요.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내 종목 차트에 RSI를 켜고, 최근 1년에서 70을 처음 넘은 날을 전부 찾아보세요. 그날 가격과 한 달 뒤 가격을 나란히 적어보세요. 다섯 줄만 적어도 이 종목이 70에서 쉬는 애인지, 70부터 달리는 애인지 성격이 보입니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Relative Strength Index (StoneX) <a href="https://futures.stonex.com/technical-analysis-learning-center/relative-strength-index" rel="nofollow">https://futures.stonex.com/technical-analysis-learning-center/relative-strength-index</a></li><li>New Concepts in Technical Trading Systems (Macroption) <a href="https://www.macroption.com/new-concepts-in-technical-trading-systems/" rel="nofollow">https://www.macroption.com/new-concepts-in-technical-trading-systems/</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 3편 볼린저밴드 <a href="https://kimbusae.com/blog/indicator-03-bollinger-bands/" rel="nofollow">https://kimbusae.com/blog/indicator-03-bollinger-bands/</a></li><li>다음 편: 5편 MACD <a href="https://kimbusae.com/blog/indicator-05-macd/" rel="nofollow">https://kimbusae.com/blog/indicator-05-macd/</a></li><li>15편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>
