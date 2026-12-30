@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMI·ADX, 추세가 있긴 한 건지부터 묻는 지표 [보조지표 17편] | 김부새 · 검수지표</title>
+<meta name="description" content="DMI는 오르는 힘과 내리는 힘을 따로 재고, ADX는 둘의 차이가 얼마나 큰지만 잰다. ADX가 높다고 오르는 중이 아니다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-17-adx/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DMI·ADX, 추세가 있긴 한 건지부터 묻는 지표 [보조지표 17편]">
+<meta property="og:description" content="DMI는 오르는 힘과 내리는 힘을 따로 재고, ADX는 둘의 차이가 얼마나 큰지만 잰다. ADX가 높다고 오르는 중이 아니다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-17-adx/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-17-adx/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "DMI·ADX, 추세가 있긴 한 건지부터 묻는 지표 [보조지표 17편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-17-adx/",
+  "description": "DMI는 오르는 힘과 내리는 힘을 따로 재고, ADX는 둘의 차이가 얼마나 큰지만 잰다. ADX가 높다고 오르는 중이 아니다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-17-adx/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>DMI·ADX, 추세가 있긴 한 건지부터 묻는 지표 [보조지표 17편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. DMI는 오르는 힘과 내리는 힘을 따로 재고, ADX는 둘의 차이가 얼마나 큰지만 잰다. ADX가 높다고 오르는 중이 아니다.<br>2. 코스피에서 ADX가 20 아래인 날은 37.6%였다. 셋 중 하나는 추세라고 부르기 민망한 날이었다.<br>3. +DI가 −DI를 뚫는 골든크로스 283번의 20거래일 뒤 평균은 −0.16%로, 평소의 +0.74%보다 나빴다.</blockquote>
+<p>앞에서 이동평균선은 추세장에서 쓰고 RSI는 박스권에서 쓰라고 했습니다. 그러면 바로 이 질문이 나오죠. <b>지금이 추세장인지 박스권인지는 뭘로 아는데요?</b></p>
+<p>그 질문 하나에 답하려고 만든 지표가 ADX입니다. 사라, 팔아라보다 한 단계 앞에서 "지금 방향이라는 게 있긴 합니까"를 물어요.</p>
+<h2>유래: 또 와일더</h2>
+<p>16편 ATR과 같은 사람, 같은 책입니다. 웰스 와일더가 1978년에 냈어요. RSI가 훨씬 유명해졌지만, 이쪽은 부품이 많고 계산이 깁니다. 이름도 줄줄이예요.</p>
+<ul><li><b>+DI</b>: 오르는 힘</li><li><b>−DI</b>: 내리는 힘</li><li><b>ADX</b>: 둘이 얼마나 차이 나는지</li><li>이 셋을 묶어서 <b>DMI</b>(방향성 지표)</li></ul>
+<p>앱에 따라 DMI를 켜면 ADX가 같이 나오기도 하고, 따로 켜야 하기도 합니다. 결국 한 식구예요.</p>
+<h2>원리: 줄다리기 중계</h2>
+<p>어렵게 생겼는데 줄다리기로 생각하면 쉽습니다.</p>
+<p>매일 어제와 오늘을 비교해요. 오늘 고가가 어제 고가보다 얼마나 더 올라갔는지, 오늘 저가가 어제 저가보다 얼마나 더 내려갔는지를 봅니다. 둘 중에 <b>더 많이 넓힌 쪽만</b> 그날의 점수를 가져가요. 위로 30, 아래로 10 넓혔으면 오르는 팀이 30점, 내리는 팀은 0점입니다. 어제 범위 안에 쏙 들어간 날은 둘 다 0점이에요.</p>
+<p>이 점수를 14일 동안 모아서 하루 흔들림(16편의 ATR)으로 나눕니다. 이게 +DI와 −DI예요. 흔들림으로 나누니까 거친 종목과 얌전한 종목을 같은 자로 볼 수 있습니다.</p>
+<p>그다음 두 팀의 차이를 봅니다.</p>
+<p>차이의 크기 = (+DI와 −DI의 차이) ÷ (+DI와 −DI의 합) × 100</p>
+<p>이걸 다시 14일 동안 부드럽게 만든 게 ADX입니다. 여기서 제일 중요한 게 나와요. <b>차이의 '크기'만 재기 때문에 누가 이기는지는 지워집니다.</b> 오르는 팀이 압도해도 ADX는 높고, 내리는 팀이 압도해도 ADX는 높아요.</p>
+<h2>손으로 한 번: 12월 29일</h2>
+<p>12월 29일 코스피의 값입니다.</p>
+<ul><li>+DI 22.18</li><li>−DI 23.77</li><li>차이 1.59, 합 45.95</li><li>1.59 ÷ 45.95 × 100 = <b>3.5</b></li></ul>
+<p>이날 하루만 보면 줄이 거의 가운데에 있습니다. 14일 동안 부드럽게 만든 ADX는 11.24예요. 어느 쪽도 끌고 가지 못하는 중입니다. 12월 내내 오르락내리락했는데 결국 제자리 근처인 이유가 이 숫자 하나에 들어 있어요.</p>
+<h2>켜는 법과 읽는 법</h2>
+<p>'DMI'나 'ADX'를 추가하고 기간은 14로 둡니다. 선이 세 개 나와요. 보통 이렇게 읽습니다.</p>
+<ul><li><b>ADX 25 이상</b>: 추세가 있다고 볼 만하다</li><li><b>ADX 20 아래</b>: 방향이 없다. 박스권에 가깝다</li><li><b>+DI가 −DI보다 위</b>: 방향은 위쪽</li><li><b>−DI가 +DI보다 위</b>: 방향은 아래쪽</li></ul>
+<p>순서는 ADX 먼저, DI 나중입니다. 줄다리기가 진행 중인지 먼저 보고, 그다음 누가 이기는지 보는 거예요.</p>
+<h2>실제로 재봤습니다</h2>
+<img src="01.jpg" alt="2026년 코스피 DMI·ADX" loading="lazy">
+<p>2000년 이후 코스피에서 ADX가 25를 넘은 날은 39.4%, 20 아래였던 날은 37.6%였습니다. <b>열 날 중 네 날은 추세, 네 날은 추세 없음, 나머지는 애매함.</b> 이 비율만 알아도 추세 지표가 왜 그렇게 자주 헛스윙하는지 이해가 됩니다. 열 번 중 네 번은 애초에 탈 물결이 없었던 거예요.</p>
+<p>상태별로 그 뒤를 봤습니다.</p>
+<table><tr><th>그날의 상태</th><th>20거래일 뒤 평균</th><th>60거래일 뒤 평균</th></tr><tr><td>ADX 25 이상, 오르는 쪽</td><td>+2.11%</td><td>+5.22%</td></tr><tr><td>ADX 25 이상, 내리는 쪽</td><td>+1.35%</td><td>+2.44%</td></tr><tr><td>ADX 20 아래</td><td><b>−0.12%</b></td><td>+1.21%</td></tr><tr><td>평소</td><td>+0.74%</td><td>+2.35%</td></tr></table>
+<p>세 번째 줄이 눈에 들어옵니다. 방향이 없는 날에 들어가면 뒤가 제일 시원찮았어요. ADX가 25를 넘고 오르는 쪽이었을 때가 제일 좋았고요. 다만 여기엔 2025년과 2026년 상반기의 엄청난 상승이 섞여 있습니다. 날짜들이 서로 붙어 있어서 1,292번의 독립된 실험이 아니라 몇 번의 큰 추세를 여러 번 센 것에 가까워요. 참고만 하세요.</p>
+<h3>골든크로스는 별로였다</h3>
+<p>+DI가 −DI를 위로 뚫으면 사라는 말이 있습니다. 283번 있었어요.</p>
+<ul><li>20거래일 뒤 평균 <b>−0.16%</b> (평소 +0.74%)</li><li>60거래일 뒤 평균 +0.95% (평소 +2.35%)</li></ul>
+<p>평소보다 못했습니다. ADX가 25를 넘은 상태에서 뚫은 경우만 골라도 36번에 +0.52%로, 여전히 평소만 못해요. 이유는 앞에서 본 비율에 있습니다. 두 선은 방향이 없을 때 제일 자주 엉키거든요. 엉켜 있을 때마다 골든, 데드가 번갈아 찍히는 겁니다.</p>
+<h2>2026년 코스피로 읽어보기</h2>
+<p><b>1월 30일, ADX 58.3.</b> 올해 제일 높았습니다. 1월은 거의 매일 올랐어요. 누가 봐도 한쪽이 끌고 가는 줄다리기였죠.</p>
+<p><b>6월 22일, ADX 25.3.</b> 지수가 9,115로 제일 높았던 날입니다. 지수는 1월보다 훨씬 높은데 추세의 힘은 절반도 안 됐어요. 그사이 하루 크게 빠졌다 다시 오르기를 반복했기 때문입니다.</p>
+<p><b>9월 말, ADX 9.1.</b> 지수가 6,500에서 7,000 사이를 왔다 갔다 하던 때예요. 추세가 완전히 사라졌습니다. 그리고 10월에 무너졌어요. ADX가 낮다고 안전한 게 아니라, <b>다음 방향이 아직 안 정해졌다</b>는 뜻이었던 겁니다.</p>
+<p><b>11월 25일, ADX 29.9.</b> 지수는 하반기 최저인데 ADX는 6월 꼭대기 때보다 높습니다. 내리는 쪽으로 추세가 강했으니까요. ADX만 보고 "추세가 세네, 좋다" 하면 정확히 거꾸로 읽는 겁니다.</p>
+<h2>쓸 만한 자리: 다른 지표의 스위치</h2>
+<p>ADX는 신호가 아니라 <b>스위치</b>에 가깝습니다. 이걸 보고 어떤 지표를 켤지 고르는 거예요.</p>
+<ul><li>ADX가 높고 올라가는 중이면: 이동평균선, 돈치안 채널 같은 추세 지표를 본다</li><li>ADX가 낮고 누워 있으면: RSI, 스토캐스틱, 볼린저밴드 위아래를 본다</li><li>ADX가 높다가 꺾이기 시작하면: 추세가 끝났다는 게 아니라 숨이 찬다는 정도로 읽는다</li></ul>
+<h2>따라 해보기: 사흘짜리 줄다리기</h2>
+<p>점수를 어떻게 나눠 갖는지 숫자로 해볼게요.</p>
+<table><tr><th>날</th><th>고가</th><th>저가</th><th>위로 넓힌 폭</th><th>아래로 넓힌 폭</th><th>점수</th></tr><tr><td>월</td><td>10,300</td><td>10,000</td><td></td><td></td><td>기준일</td></tr><tr><td>화</td><td>10,500</td><td>10,100</td><td>200</td><td>없음</td><td>오르는 팀 200</td></tr><tr><td>수</td><td>10,550</td><td>9,950</td><td>50</td><td>150</td><td>내리는 팀 150</td></tr><tr><td>목</td><td>10,400</td><td>10,000</td><td>없음</td><td>없음</td><td>둘 다 0</td></tr></table>
+<p>수요일이 재밌습니다. 고가도 어제보다 높고 저가도 어제보다 낮아요. 양쪽으로 다 넓혔는데 <b>더 많이 넓힌 쪽만</b> 점수를 받습니다. 목요일은 어제 범위 안에 쏙 들어갔으니 무승부예요.</p>
+<p>사흘 합계는 오르는 팀 200, 내리는 팀 150. 차이 50을 합 350으로 나누면 14.3입니다. 이긴 쪽은 있는데 시원하게 이긴 게 아니죠. 만약 수요일 점수가 없었다면 200 대 0이라 100이 나옵니다. <b>하루가 섞이면 추세의 힘은 뚝 떨어져요.</b> 6월 꼭대기 근처에서 ADX가 힘을 못 쓴 이유가 바로 이런 날들 때문이었습니다.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. ADX가 꺾이면 하락 시작인가요?</b></p>
+<p>아니요. 끌고 가는 힘이 줄었다는 뜻입니다. 올해 2월에 꺾인 뒤에도 지수는 더 올랐어요. 옆으로 쉬어도 ADX는 내려갑니다.</p>
+<p><b>Q. ADXR은 또 뭔가요?</b></p>
+<p>오늘 ADX와 며칠 전 ADX를 평균 낸 겁니다. 더 부드럽고 더 늦어요. 처음에는 안 켜도 됩니다.</p>
+<p><b>Q. 기준을 25로 할까요 20으로 할까요?</b></p>
+<p>둘 다 씁니다. 숫자보다 방향이 중요해요. 15에서 올라오는 20과 40에서 내려오는 25는 완전히 다른 상황입니다.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>ADX 상승을 주가 상승으로 읽는 것.</b> 제일 흔한 실수입니다. ADX는 폭락 때도 올라갑니다.</li><li><b>DI 크로스만 보고 사는 것.</b> 평소보다 나쁜 결과였습니다.</li><li><b>ADX가 확 높아진 뒤에 추세를 믿고 들어가는 것.</b> 두 번이나 평균 낸 값이라 늦습니다. 58을 찍었을 때는 이미 한참 온 뒤예요.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내 종목에 ADX만 켜고 1년 차트에서 20 아래로 누워 있던 구간을 찾아 표시해보세요. 그 구간에서 내가 산 적이 있는지 떠올려보세요. 방향도 없는 데서 혼자 바빴던 날이 보일 수 있습니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>J. Welles Wilder Jr. (Wikipedia) <a href="https://en.wikipedia.org/wiki/J._Welles_Wilder_Jr." rel="nofollow">https://en.wikipedia.org/wiki/J._Welles_Wilder_Jr.</a></li><li>Directional Movement Index and the ADX (O'Reilly) <a href="https://oreilly.com/library/view/kirkpatricks-investment-and/9780132597609/ch07.html" rel="nofollow">https://oreilly.com/library/view/kirkpatricks-investment-and/9780132597609/ch07.html</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 16편 ATR <a href="https://kimbusae.com/blog/indicator-16-atr/" rel="nofollow">https://kimbusae.com/blog/indicator-16-atr/</a></li><li>다음 편: 18편 CCI <a href="https://kimbusae.com/blog/indicator-18-cci/" rel="nofollow">https://kimbusae.com/blog/indicator-18-cci/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

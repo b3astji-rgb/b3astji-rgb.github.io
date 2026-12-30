@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파라볼릭 SAR, 점이 넘어오면 끝이라는데 절반도 못 맞혔다 [보조지표 20편] | 김부새 · 검수지표</title>
+<meta name="description" content="파라볼릭 SAR는 차트에 찍히는 점이다. 점이 가격 아래면 오르는 중, 위로 넘어오면 끝났다는 뜻이다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-20-parabolic-sar/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="파라볼릭 SAR, 점이 넘어오면 끝이라는데 절반도 못 맞혔다 [보조지표 20편]">
+<meta property="og:description" content="파라볼릭 SAR는 차트에 찍히는 점이다. 점이 가격 아래면 오르는 중, 위로 넘어오면 끝났다는 뜻이다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-20-parabolic-sar/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-20-parabolic-sar/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "파라볼릭 SAR, 점이 넘어오면 끝이라는데 절반도 못 맞혔다 [보조지표 20편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-20-parabolic-sar/",
+  "description": "파라볼릭 SAR는 차트에 찍히는 점이다. 점이 가격 아래면 오르는 중, 위로 넘어오면 끝났다는 뜻이다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-20-parabolic-sar/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>파라볼릭 SAR, 점이 넘어오면 끝이라는데 절반도 못 맞혔다 [보조지표 20편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 파라볼릭 SAR는 차트에 찍히는 점이다. 점이 가격 아래면 오르는 중, 위로 넘어오면 끝났다는 뜻이다.<br>2. 코스피에서 26년 동안 점만 따라 사고팔았다면 302번 중 43.0%만 벌었다. 그런데 평균은 +0.53%였다.<br>3. 자주 조금 잃고 가끔 크게 버는 지표다. 그 '가끔'이 올 때까지 열 번쯤 틀리는 걸 견뎌야 한다.</blockquote>
+<p>차트를 켰을 때 제일 직관적인 지표를 고르라면 이겁니다. 선도 막대도 아니고 <b>점</b>이에요. 점이 캔들 아래에 줄지어 있으면 오르는 중, 캔들 위로 휙 넘어가면 끝. 초등학생도 읽을 수 있습니다. 그런데 읽기 쉬운 것과 잘 맞는 건 다른 문제죠.</p>
+<h2>유래: 멈추고, 뒤집는다</h2>
+<p>16편 ATR, 17편 ADX와 같은 책에서 나왔습니다. 웰스 와일더, 1978년. SAR는 <b>Stop And Reverse</b>의 줄임말이에요. '멈추고 뒤집어라'. 점에 닿으면 갖고 있던 걸 정리하고, 거기서 끝나지 않고 반대 방향으로 갈아타라는 뜻입니다.</p>
+<p>언제나 사거나 팔거나 둘 중 하나인 원자재 거래에서 나온 생각이라 '뒤집는다'가 들어 있어요. 주식만 사고파는 사람에게는 앞의 '멈춘다'만 쓸모가 있습니다. 앞에 붙은 '파라볼릭'은 포물선이라는 뜻이에요. 점들이 그리는 모양이 공을 던졌을 때의 곡선처럼 휘거든요.</p>
+<h2>원리: 시간이 갈수록 조여오는 줄</h2>
+<p>강아지 산책 줄을 생각해보세요. 처음엔 줄이 넉넉합니다. 그런데 강아지가 신나서 앞으로 갈수록 줄이 점점 짧아져요. 그러다 강아지가 잠깐 멈추는 순간 줄이 딱 걸립니다.</p>
+<p>계산은 이렇습니다.</p>
+<p>오늘의 점 = 어제의 점 + <b>속도</b> × (지금까지의 최고가 − 어제의 점)</p>
+<ul><li>속도는 0.02에서 시작한다</li><li>신고가가 나올 때마다 0.02씩 빨라진다</li><li>아무리 빨라져도 0.2까지만</li></ul>
+<p>숫자로 해볼게요. 어제 점이 10,000원, 최고가가 11,000원이고 이제 막 시작했다면 속도는 0.02예요. 오늘 점은 10,000 + 0.02 × 1,000 = <b>10,020원</b>. 거의 안 움직였죠. 그런데 신고가가 열 번 나온 뒤라면 속도가 0.2입니다. 같은 자리라면 10,000 + 0.2 × 1,000 = <b>10,200원</b>. 열 배 빨리 쫓아옵니다.</p>
+<p>여기에 와일더의 생각이 담겨 있어요. <b>"올랐으면 계속 올라야지. 쉬는 것도 이상한 신호야."</b> 가격이 안 내려가고 옆으로만 가도 점은 계속 다가와서 결국 닿습니다. 시간이 지나는 것 자체를 벌점으로 치는, 꽤 성격 급한 지표입니다.</p>
+<h2>켜는 법</h2>
+<p>'파라볼릭 SAR' 또는 'Parabolic SAR'를 추가하면 캔들 위아래에 점이 찍힙니다. 설정은 <b>0.02와 0.2</b>, 두 개예요. 앞 숫자를 키우면 줄이 빨리 짧아져서 신호가 잦아지고, 줄이면 느긋해집니다.</p>
+<p>12월 29일 코스피의 점은 5,442.68이었습니다. 종가 5,238보다 위에 있으니 '내리는 중'이라고 말하고 있어요. 12월 15일(5,010)에 위로 넘어간 뒤로 그대로입니다.</p>
+<h2>실제로 재봤습니다: 43%</h2>
+<img src="01.jpg" alt="2026년 코스피 파라볼릭SAR" loading="lazy">
+<p>규칙은 단순하게 잡았어요. 점이 아래로 내려온 날 종가에 사고, 위로 넘어간 날 종가에 판다. 수수료와 세금은 뺐습니다. 2000년부터 지금까지 <b>302번</b>이었어요.</p>
+<table><tr><th></th><th>결과</th></tr><tr><td>1년에 산 횟수</td><td>11.2번</td></tr><tr><td>번 비율</td><td><b>43.0%</b></td></tr><tr><td>벌었을 때 평균</td><td>+4.72%</td></tr><tr><td>잃었을 때 평균</td><td>−2.64%</td></tr><tr><td>한 번에 평균</td><td>+0.53%</td></tr><tr><td>가운데 값</td><td><b>−0.76%</b></td></tr></table>
+<p>마지막 두 줄을 나란히 보세요. 평균은 플러스인데 가운데 값은 마이너스입니다. <b>보통의 한 번은 손해</b>인데, 가끔 나오는 큰 한 방이 전체를 끌어올린다는 뜻이에요.</p>
+<p>제일 컸던 다섯 번입니다.</p>
+<ul><li>2026년 4월 8일 → 5월 15일: +27.6%</li><li>2009년 3월 9일 → 4월 20일: +24.7%</li><li>2025년 12월 29일 → 2026년 2월 2일: +17.3%</li><li>2025년 5월 26일 → 7월 2일: +16.3%</li><li>2020년 11월 4일 → 12월 22일: +16.0%</li></ul>
+<p>26년 중에 제일 큰 세 번 가운데 두 번이 최근 1년 안에 있습니다. 올해 이 지표가 유난히 좋아 보였다면 지표가 좋아진 게 아니라 <b>장이 이상했던</b> 거예요. 그리고 여기에 1년에 열한 번씩 드는 거래 비용을 빼면 +0.53%는 더 얇아집니다.</p>
+<h2>2026년을 한 줄씩</h2>
+<p>올해 끝난 거래만 전부 적어봤습니다.</p>
+<table><tr><th>산 날</th><th>판 날</th><th>결과</th></tr><tr><td>2/4 (5,371)</td><td>2/6 (5,089)</td><td>−5.2%</td></tr><tr><td>2/10 (5,302)</td><td>3/3 (5,792)</td><td>+9.2%</td></tr><tr><td>3/18 (5,925)</td><td>3/30 (5,277)</td><td>−10.9%</td></tr><tr><td>4/8 (5,872)</td><td>5/15 (7,493)</td><td><b>+27.6%</b></td></tr><tr><td>5/22 (7,848)</td><td>6/8 (7,484)</td><td>−4.6%</td></tr><tr><td>6/16 (8,727)</td><td>7/1 (8,303)</td><td>−4.8%</td></tr><tr><td>7/31 (6,595)</td><td>8/31 (6,820)</td><td>+3.4%</td></tr><tr><td>9/8 (6,955)</td><td>10/8 (6,626)</td><td>−4.7%</td></tr><tr><td>10/29 (5,938)</td><td>11/5 (5,384)</td><td>−9.3%</td></tr><tr><td>12/1 (5,285)</td><td>12/15 (5,010)</td><td>−5.2%</td></tr></table>
+<p>열 번 중 일곱 번 손해입니다. 그래도 하나 인정할 게 있어요. <b>지수가 9,115에서 4,698까지 반토막 가까이 나는 동안, 이 지표는 절반쯤 밖에 있었습니다.</b> 7월 1일에 나왔고, 다시 들어갔을 때도 잃은 폭은 매번 한 자릿수였어요. 많이 틀리지만 크게 물리지는 않습니다. 이게 이 지표의 진짜 성격이에요.</p>
+<h2>ADX로 거르면 나아질까</h2>
+<p>박스권에서 약하니까 추세가 있을 때만 쓰라는 조언을 많이 봅니다. 그럴듯해서 세어봤어요. 살 때 ADX가 25를 넘었던 경우와 아닌 경우로 나눴습니다.</p>
+<table><tr><th>살 때</th><th>횟수</th><th>번 비율</th><th>평균</th></tr><tr><td>ADX 25 초과</td><td>132번</td><td>41.7%</td><td>+0.53%</td></tr><tr><td>ADX 25 이하</td><td>170번</td><td>44.1%</td><td>+0.53%</td></tr></table>
+<p><b>차이가 없었습니다.</b> ADX가 25를 넘었을 때는 추세가 이미 한참 온 뒤인 경우가 많아서 그런 것 같아요. 그럴듯한 조언도 세어보면 이렇게 될 때가 있습니다. 개별 종목에서는 다를 수 있고요.</p>
+<h2>쓸 만한 자리: 나가는 문</h2>
+<p>사는 신호로는 약합니다. 그런데 <b>이미 갖고 있을 때 나갈 자리를 올려가는 용도</b>로는 생각이 괜찮아요. 점은 오르는 동안 절대 뒤로 물러나지 않거든요. 처음 산 가격이 아니라 지금까지 온 만큼을 기준으로 선이 따라옵니다. "본전 오면 팔아야지"라는 생각을 못 하게 만드는 구조예요.</p>
+<h2>따라 해보기: 줄이 짧아지는 닷새</h2>
+<p>10,000원에 점이 있고 가격은 매일 신고가를 낸다고 해볼게요. 속도는 0.02에서 시작해 신고가마다 0.02씩 붙습니다.</p>
+<table><tr><th>날</th><th>지금까지 최고가</th><th>속도</th><th>다음 점</th></tr><tr><td>1일</td><td>10,500</td><td>0.02</td><td>10,000 + 0.02 × 500 = 10,010</td></tr><tr><td>2일</td><td>10,800</td><td>0.04</td><td>10,010 + 0.04 × 790 = 10,042</td></tr><tr><td>3일</td><td>11,100</td><td>0.06</td><td>10,042 + 0.06 × 1,058 = 10,105</td></tr><tr><td>4일</td><td>11,400</td><td>0.08</td><td>10,105 + 0.08 × 1,295 = 10,209</td></tr><tr><td>5일</td><td>11,700</td><td>0.10</td><td>10,209 + 0.10 × 1,491 = 10,358</td></tr></table>
+<p>첫날은 10원 움직였는데 다섯째 날은 149원을 움직였습니다. 가격은 매일 300원씩 똑같이 올랐는데 점은 점점 빨리 쫓아와요.</p>
+<p>이제 여섯째 날부터 가격이 11,700원에서 옆으로만 간다고 해볼게요. 신고가가 없으니 속도는 0.10에서 멈추지만, 점은 매일 남은 거리의 10%씩 계속 다가옵니다. 가격이 조금만 흔들려도 결국 닿아요. <b>안 빠졌는데 쫓겨나는 일</b>이 이렇게 생깁니다.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 장중에 점을 건드렸는데 종가는 다시 위예요. 어떻게 봐요?</b></p>
+<p>원래 규칙은 장중에 닿으면 뒤집는 겁니다. 이 글도 장중 고가와 저가로 뒤집힘을 판단하고, 사고파는 건 그날 종가로 셌어요.</p>
+<p><b>Q. 0.02를 0.01로 낮추면요?</b></p>
+<p>점이 느긋하게 따라와서 덜 속고, 대신 꺾였을 때 더 많이 돌려주고 나옵니다.</p>
+<p><b>Q. 점이 멀리 있으면 좋은 건가요?</b></p>
+<p>이제 막 시작했거나 크게 뛴 겁니다. 멀수록 여기서 틀렸을 때 잃는 폭도 커요.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>점이 바뀔 때마다 다 따라 사고파는 것.</b> 1년에 스물두 번쯤 뒤집힙니다.</li><li><b>박스권에서 믿는 것.</b> 줄이 계속 짧아지니까 옆으로만 가도 걸립니다.</li><li><b>세 번 틀렸다고 끄고, 네 번째를 놓치는 것.</b> 이 지표는 네 번째에 버는 지표예요. 끝까지 못 따라갈 거면 처음부터 안 쓰는 게 낫습니다.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내 종목 1년 차트에 SAR를 켜고, 점이 아래로 내려온 날과 위로 넘어간 날 가격을 짝지어 적어보세요. 번 횟수와 잃은 횟수를 세고, 제일 컸던 한 번을 지워보세요. 그 한 번을 뺐더니 전체가 마이너스라면, 그 한 번을 기다릴 자신이 있는지가 진짜 질문입니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Parabolic SAR (Wikipedia) <a href="https://en.wikipedia.org/wiki/Parabolic_SAR" rel="nofollow">https://en.wikipedia.org/wiki/Parabolic_SAR</a></li><li>New Concepts in Technical Trading Systems (Macroption) <a href="https://www.macroption.com/new-concepts-in-technical-trading-systems/" rel="nofollow">https://www.macroption.com/new-concepts-in-technical-trading-systems/</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 19편 MFI <a href="https://kimbusae.com/blog/indicator-19-mfi/" rel="nofollow">https://kimbusae.com/blog/indicator-19-mfi/</a></li><li>다음 편: 21편 VWAP <a href="https://kimbusae.com/blog/indicator-21-vwap/" rel="nofollow">https://kimbusae.com/blog/indicator-21-vwap/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

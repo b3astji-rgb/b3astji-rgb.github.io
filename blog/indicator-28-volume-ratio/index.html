@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR, 거래량 쪽에서 바닥이라고 했는데 바닥이 아니었다 [보조지표 28편] | 김부새 · 검수지표</title>
+<meta name="description" content="VR은 오른 날의 거래량을 내린 날의 거래량으로 나눈 비율이다. 100이면 반반, 70 아래면 바닥권이라고들 한다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-28-volume-ratio/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VR, 거래량 쪽에서 바닥이라고 했는데 바닥이 아니었다 [보조지표 28편]">
+<meta property="og:description" content="VR은 오른 날의 거래량을 내린 날의 거래량으로 나눈 비율이다. 100이면 반반, 70 아래면 바닥권이라고들 한다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-28-volume-ratio/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-28-volume-ratio/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "VR, 거래량 쪽에서 바닥이라고 했는데 바닥이 아니었다 [보조지표 28편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-28-volume-ratio/",
+  "description": "VR은 오른 날의 거래량을 내린 날의 거래량으로 나눈 비율이다. 100이면 반반, 70 아래면 바닥권이라고들 한다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-28-volume-ratio/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>VR, 거래량 쪽에서 바닥이라고 했는데 바닥이 아니었다 [보조지표 28편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. VR은 오른 날의 거래량을 내린 날의 거래량으로 나눈 비율이다. 100이면 반반, 70 아래면 바닥권이라고들 한다.<br>2. 코스피에서 70 아래로 처음 내려간 204번, 60거래일 뒤 평균은 +0.42%였다. 평소는 +2.35%다. 더 나빴다.<br>3. 과열이라는 300을 넘은 63번은 60거래일 뒤 평균 +4.15%였다. 이 지표도 거꾸로였다.</blockquote>
+<p>"바닥은 거래량이 먼저 말해준다." 이 말을 숫자로 만든 지표가 VR입니다. Volume Ratio, 거래량 비율이에요. 국내 앱에 거의 다 들어 있고, "VR 70 이하는 무조건 바닥"이라는 말도 꽤 돌아다닙니다. 무조건이라는 말이 나오면 세어봐야죠.</p>
+<h2>유래: 아시아에서 많이 쓰는 지표</h2>
+<p>미국 교과서에서는 보기 힘들고, 일본, 대만, 한국의 증권 사이트와 앱에서 많이 보입니다. 만든 사람이 누군지는 확실한 자료를 찾지 못했어요. 27편 투자심리선이 '오른 날의 수'를 셌다면, VR은 <b>'오른 날의 거래량'</b>을 셉니다. 족보로 보면 사촌쯤 돼요.</p>
+<p>기준선도 나라와 설명마다 다릅니다. 과열을 150이라고 하는 곳, 300이라고 하는 곳, 450이라고 하는 곳이 다 있어요. 바닥도 40, 70, 75로 갈립니다. <b>기준이 이렇게 제각각이면 의심부터 하는 게 맞습니다.</b></p>
+<h2>원리: 거래량으로 하는 줄다리기</h2>
+<p>최근 20일을 세 무리로 나눕니다.</p>
+<ul><li>오른 날의 거래량 합</li><li>내린 날의 거래량 합</li><li>그대로인 날의 거래량 합 (반씩 나눠 양쪽에 준다)</li></ul>
+<p>VR = 오른 쪽 ÷ 내린 쪽 × 100</p>
+<p>12월 29일까지 20거래일의 코스피는 이렇습니다.</p>
+<ul><li>오른 날 거래량: 27.16억 주</li><li>내린 날 거래량: 17.07억 주</li><li>VR = 27.16 ÷ 17.07 × 100 = <b>159</b></li></ul>
+<p>오른 날에 거래가 1.6배쯤 많았다는 뜻이에요. 그런데 같은 20일 동안 지수는 겨우 0.33% 올랐습니다. 거래량은 오른 쪽이 훨씬 많은데 가격은 제자리. 이상하죠? 이유는 간단합니다. 오른 날이 12일, 내린 날이 8일이었거든요. <b>날수가 많으니 거래량 합도 큰 겁니다.</b> VR에는 '며칠'과 '얼마나 많이'가 뒤섞여 있어요.</p>
+<h2>19편 MFI와 뭐가 다른가</h2>
+<p>둘 다 거래량으로 줄다리기를 시킵니다. 다른 점은 두 가지예요.</p>
+<ul><li>MFI는 가격을 곱한 '돈'을 쓰고, VR은 <b>주식 수</b>만 쓴다</li><li>MFI는 0에서 100 사이인데, VR은 <b>천장이 없다</b></li></ul>
+<p>천장이 없다는 게 골치 아픕니다. 내린 날의 거래량이 0에 가까워지면 VR은 하늘로 가요. 실제로 올해 1월 30일 VR이 <b>900</b>이었습니다. 20일 중에 내린 날이 이틀뿐이었거든요.</p>
+<h2>켜는 법</h2>
+<p>'VR', '볼륨레이쇼', 'Volume Ratio'를 추가하고 기간은 20일이 기본입니다. 100에 가로선을 그어두면 보기 좋아요. 코스피의 26년 중간값은 100이 아니라 <b>115</b>입니다. 그러니 110이라고 해서 사는 쪽이 이기고 있는 게 아니라 그냥 평범한 날이에요.</p>
+<h2>실제로 재봤습니다</h2>
+<img src="01.jpg" alt="2026년 코스피 VR" loading="lazy">
+<table><tr><th>신호</th><th>횟수</th><th>20거래일 뒤 평균</th><th>60거래일 뒤 평균</th><th>60거래일 뒤 오른 비율</th></tr><tr><td>VR이 70 아래로 처음 간 날</td><td>204번</td><td>+0.31%</td><td><b>+0.42%</b></td><td>51.8%</td></tr><tr><td>VR이 300을 처음 넘은 날</td><td>63번</td><td>+2.62%</td><td><b>+4.15%</b></td><td>66.7%</td></tr><tr><td>평소</td><td></td><td>+0.74%</td><td>+2.35%</td><td>59.3%</td></tr></table>
+<p>바닥이라는 자리에서 산 사람이 평소에 아무 날이나 산 사람보다 못했습니다. 과열이라는 자리는 평소보다 나았고요. 설명서와 정반대예요.</p>
+<p>왜 그럴까요. 70 아래라는 건 지난 한 달 동안 <b>내린 날에 거래가 훨씬 많았다</b>는 뜻입니다. 사람들이 진짜로 팔고 있었던 거예요. 진짜로 파는 중인 시장은 며칠 더 파는 경우가 많습니다. 300은 반대로 진짜로 사들이는 중이고요.</p>
+<p>"바닥에서는 거래량이 말라 있다"는 말과도 헷갈리면 안 됩니다. 그건 거래량 <b>크기</b> 얘기고, VR은 <b>비율</b> 얘기예요. VR이 낮다고 거래가 마른 게 아니라 내린 날에 몰렸다는 뜻입니다.</p>
+<h2>2026년: 900에서 45까지</h2>
+<p><b>1월 30일, 900.</b> 26년 동안 제일 높았던 기록이 2009년 8월 11일의 905입니다. 거의 맞먹었어요. 여기서 "과열이다" 하고 내렸다면 다섯 달 뒤 9,115를 놓쳤겠죠. 1월 13일(4,693)에 이미 300을 넘었고, 5월에만 네 번 300을 새로 넘었습니다.</p>
+<p><b>10월 8일(6,626), 올해 처음으로 70 아래.</b> 이날부터 바닥권이라고 했습니다. 그 뒤로 새로 70 아래로 간 날을 늘어놓으면 이래요.</p>
+<ul><li>10월 8일: 6,626</li><li>10월 20일: 5,553</li><li>10월 22일: 5,534</li><li>11월 16일: 5,100</li><li>11월 20일: 4,870</li></ul>
+<p>다섯 번 전부 바닥권이라고 했고, 지수는 그때마다 더 낮았습니다. 올해 제일 낮은 VR은 11월 3일의 45였는데, 진짜 저점 11월 25일의 VR은 50으로 오히려 높았어요.</p>
+<h2>쓸 만한 자리: 분위기의 재료 보기</h2>
+<p>VR을 바닥 찾기에 쓰면 실망합니다. 대신 이런 질문에는 답이 돼요. <b>"요즘 거래는 주로 오르는 날에 일어나나, 내리는 날에 일어나나?"</b></p>
+<p>지금 코스피처럼 VR 159인데 지수는 제자리인 때가 재밌습니다. 11편 OBV에서 "지수는 크게 빠졌는데 거래량 쪽은 덜 빠졌다"고 했던 이야기의 이번 달 버전이에요. 좋은 신호인지는 모릅니다. <b>가격만 봐서는 안 보이는 게 하나 더 보인다</b>, 거기까지입니다.</p>
+<p>그리고 내 종목에 쓸 때는 앱의 기준선을 믿지 말고 1년 치를 쭉 보세요. 어떤 종목은 평소에도 200이고 어떤 종목은 평소에도 80입니다.</p>
+<h2>따라 해보기: 하루가 한 달을 끌고 다닌다</h2>
+<p>20일 동안 오른 날 10일, 내린 날 10일. 매일 거래량이 100만 주로 똑같은 종목이 있습니다.</p>
+<ul><li>VR = 1,000만 ÷ 1,000만 × 100 = <b>100</b>. 완벽한 반반이에요</li></ul>
+<p>이제 오른 날 중 하루에 큰 뉴스가 나서 거래량이 1,000만 주였다고 바꿔볼게요.</p>
+<ul><li>오른 쪽 = 900만 + 1,000만 = 1,900만</li><li>VR = 1,900만 ÷ 1,000만 × 100 = <b>190</b></li></ul>
+<p>나머지 19일은 하나도 안 변했는데 VR이 두 배 가까이 됐습니다. 그리고 이 190은 그 하루가 20일 창문을 빠져나갈 때까지 계속 남아 있어요. 그러다 21일째 아침, 아무 일도 없었는데 100 근처로 뚝 떨어집니다.</p>
+<p>앱에서 "VR 급락, 매수세 이탈"이라고 뜨면 이걸 떠올리세요. 오늘 사람들이 떠난 게 아니라 <b>한 달 전 하루가 떠난 것</b>일 수 있습니다. 볼 때는 VR 옆에 거래량 막대를 꼭 같이 두세요.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. OBV, MFI, VR 중에 하나만 켠다면요?</b></p>
+<p>긴 흐름은 OBV, 0에서 100으로 깔끔하게 보고 싶으면 MFI가 낫습니다. VR은 천장이 없어서 비교하기가 불편해요.</p>
+<p><b>Q. VR이 갑자기 뛰었는데 아무 일도 없었어요.</b></p>
+<p>20일 전에 있던 큰 하락일이 계산에서 빠져나간 걸 수 있습니다. 오늘이 아니라 20일 전을 확인해보세요.</p>
+<p><b>Q. 거래량이 터진 하루가 섞이면요?</b></p>
+<p>그 하루가 20일 내내 VR을 끌고 다닙니다. 그 하루가 오른 날이었으면 한 달 내내 높고, 내린 날이었으면 한 달 내내 낮아요.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>"70 이하는 무조건 바닥".</b> 올해만 다섯 번 바닥이라고 했습니다.</li><li><b>앱마다 다른 기준선을 그대로 외우는 것.</b> 과열이 150, 300, 450으로 갈립니다.</li><li><b>숫자 크기에 놀라는 것.</b> 900은 100의 아홉 배로 뜨겁다는 뜻이 아니에요. 내린 날이 이틀이었다는 뜻입니다.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내 종목의 VR을 1년 치 켜고 제일 낮았던 세 날을 찾아보세요. 그 날짜에서 한 달 뒤 가격을 적어보세요. 세 번 다 올랐는지, 아니면 두 번은 더 빠졌는지. '무조건'이라는 말은 세 줄이면 확인됩니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>VR 成交量比率 (MoneyDJ) <a href="https://www.moneydj.com/z/analyst/vr.htm" rel="nofollow">https://www.moneydj.com/z/analyst/vr.htm</a></li><li>VR 해설 (알파스퀘어) <a href="https://alphasquare.co.kr/home/insight/posts/a9d3b801-ee3c-4072-aad5-961d14853554" rel="nofollow">https://alphasquare.co.kr/home/insight/posts/a9d3b801-ee3c-4072-aad5-961d14853554</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 27편 투자심리선 <a href="https://kimbusae.com/blog/indicator-27-psychological-line/" rel="nofollow">https://kimbusae.com/blog/indicator-27-psychological-line/</a></li><li>다음 편: 29편 차이킨 <a href="https://kimbusae.com/blog/indicator-29-chaikin/" rel="nofollow">https://kimbusae.com/blog/indicator-29-chaikin/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

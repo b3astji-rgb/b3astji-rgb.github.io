@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>돈치안 채널, 거북이들은 이걸로 신고가에 샀다 [보조지표 23편] | 김부새 · 검수지표</title>
+<meta name="description" content="돈치안 채널은 지난 20일의 최고가와 최저가를 이은 두 줄이다. 계산이 필요 없는 거의 유일한 지표다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-23-donchian/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="돈치안 채널, 거북이들은 이걸로 신고가에 샀다 [보조지표 23편]">
+<meta property="og:description" content="돈치안 채널은 지난 20일의 최고가와 최저가를 이은 두 줄이다. 계산이 필요 없는 거의 유일한 지표다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-23-donchian/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-23-donchian/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "돈치안 채널, 거북이들은 이걸로 신고가에 샀다 [보조지표 23편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-23-donchian/",
+  "description": "돈치안 채널은 지난 20일의 최고가와 최저가를 이은 두 줄이다. 계산이 필요 없는 거의 유일한 지표다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-23-donchian/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>돈치안 채널, 거북이들은 이걸로 신고가에 샀다 [보조지표 23편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 돈치안 채널은 지난 20일의 최고가와 최저가를 이은 두 줄이다. 계산이 필요 없는 거의 유일한 지표다.<br>2. 1983년 "투자는 배울 수 있나"를 두고 벌인 내기에서, 배운 사람들이 쓴 방법의 바탕이 이 두 줄이었다.<br>3. 코스피에 그대로 대보면 105번 중 절반만 벌었다. 대신 벌 때 7.05%, 잃을 때 2.76%였다.</blockquote>
+<p>"신고가에 사라고? 제정신이야?"</p>
+<p>싸게 사서 비싸게 팔라고 배운 사람에게 신고가 매수는 미친 짓처럼 들립니다. 그런데 신고가에 사는 게 규칙인 사람들이 있었어요. 별명이 <b>거북이</b>입니다.</p>
+<h2>유래: 싱가포르 거북이 농장에서 온 별명</h2>
+<p>채널을 만든 사람은 <b>리처드 돈치안</b>입니다. 1편 이동평균선에서도 이름이 나왔죠. 추세 추종의 아버지라고 불리는 사람이에요. 이 사람의 규칙은 정말 단순했습니다. 지난 4주 동안의 최고가를 넘으면 사고, 최저가를 깨면 판다.</p>
+<p>그런데 이 두 줄을 진짜 유명하게 만든 건 내기 하나였습니다. 1983년 시카고, 크게 성공한 트레이더 <b>리처드 데니스</b>와 동료 <b>윌리엄 에크하트</b>가 다퉜어요. 데니스는 "투자는 가르칠 수 있다", 에크하트는 "타고나는 거다". 말로는 끝이 안 나니까 진짜로 사람을 뽑았습니다. 1983년 12월과 1984년 12월, 두 번에 걸쳐 스물몇 명을 뽑아 규칙을 가르치고 돈을 맡겼어요.</p>
+<p>싱가포르에서 거북이 농장을 보고 온 데니스가 "거북이를 키우듯 트레이더를 키우겠다"고 해서 '터틀'이라는 이름이 붙었다고 합니다. 터틀이었던 사람의 말로는 5년 동안 1억 7,500만 달러 넘게 벌었다고 해요. 참여한 사람 쪽에서 나온 숫자라 그 정도로 들어두면 됩니다.</p>
+<p>그 규칙의 뼈대가 돈치안 채널이었습니다.</p>
+<h2>원리: 계산기가 필요 없다</h2>
+<ul><li>위쪽 줄 = 지난 20일 중 제일 높았던 가격</li><li>아래쪽 줄 = 지난 20일 중 제일 낮았던 가격</li><li>가운데 줄 = 둘의 중간</li></ul>
+<p>끝입니다. 평균도, 제곱도 없어요. 12월 29일 코스피로 해보면 지난 20일 최고가는 12월 4일의 5,682.55, 최저가는 4,862.12입니다. 이 두 숫자가 그대로 줄이에요.</p>
+<p>이 단순함에 생각이 하나 숨어 있습니다. <b>신고가를 넘었다는 건, 그 기간에 산 사람이 전부 벌고 있다는 뜻입니다.</b> 물려서 본전만 기다리는 사람이 없어요. 위에 눌러앉은 매물이 없으니 가볍게 갈 수 있다는 겁니다.</p>
+<h2>거북이 규칙, 아주 짧게</h2>
+<p>알려진 규칙은 두 벌입니다.</p>
+<table><tr><th></th><th>사는 때</th><th>파는 때</th></tr><tr><td>1번 규칙</td><td>20일 최고가를 넘으면</td><td>10일 최저가를 깨면</td></tr><tr><td>2번 규칙</td><td>55일 최고가를 넘으면</td><td>20일 최저가를 깨면</td></tr></table>
+<p>여기에 16편에서 배운 ATR이 붙어요. 산 가격에서 ATR 2배만큼 내려가면 무조건 자릅니다. 그리고 하루 흔들림이 큰 종목은 적게, 작은 종목은 많이 샀습니다. 사실 거북이들의 진짜 무기는 채널이 아니라 <b>이 돈 조절</b>이었다고 말하는 사람이 많아요.</p>
+<h2>켜는 법</h2>
+<p>'돈치안 채널', '돈치안', 'Donchian Channels', 앱에 따라 '프라이스 채널'이라고도 나옵니다. 기간은 20이 기본이에요. 거북이 1번 규칙처럼 보고 싶으면 20짜리 하나, 10짜리 하나를 겹쳐 켜면 됩니다.</p>
+<h2>실제로 재봤습니다</h2>
+<img src="01.jpg" alt="2026년 코스피 돈치안채널" loading="lazy">
+<p>채널만 떼어서 코스피에 대봤습니다. 종가가 앞선 20일의 최고가를 넘으면 그날 종가에 사고, 앞선 10일의 최저가를 깨면 그날 종가에 판다. ATR 손절이나 추가 매수는 뺐고, 떨어지는 쪽에 거는 것도 뺐어요. 비용도 뺐습니다.</p>
+<table><tr><th></th><th>1번 규칙 (20/10)</th><th>2번 규칙 (55/20)</th></tr><tr><td>26년 동안</td><td>105번</td><td>57번</td></tr><tr><td>번 비율</td><td>50.5%</td><td>43.9%</td></tr><tr><td>벌 때 평균</td><td><b>+7.05%</b></td><td><b>+11.04%</b></td></tr><tr><td>잃을 때 평균</td><td>−2.76%</td><td>−3.62%</td></tr><tr><td>한 번에 평균</td><td>+2.19%</td><td>+2.81%</td></tr><tr><td>가운데 값</td><td>+0.02%</td><td>−1.87%</td></tr></table>
+<p>20편 파라볼릭 SAR과 성격이 같습니다. 반은 틀리는데 벌 때가 잃을 때의 두 배 반에서 세 배예요. 다만 SAR이 1년에 11번 사고팔 때 이쪽은 4번입니다. 덜 바쁘고 한 번에 더 크게 먹었어요.</p>
+<p>그런데 <b>가운데 값을 보세요.</b> 0.02%와 −1.87%입니다. 보통의 한 번은 본전이거나 손해라는 뜻이에요. 1번 규칙에서 제일 컸던 건 2001년 10월부터 2002년 4월까지의 +62.0%였습니다. 이 한 번을 놓친 사람에게 이 규칙은 완전히 다른 물건이 됩니다.</p>
+<h3>신고가에 사면 물린다?</h3>
+<p>규칙은 빼고 신고가만 봤습니다. 20일 최고가를 처음 넘은 날은 411번.</p>
+<ul><li>20거래일 뒤 평균 <b>+1.72%</b> (평소 +0.74%)</li><li>오른 비율 <b>61.8%</b> (평소 56.5%)</li></ul>
+<p>반대로 20일 최저가를 처음 깬 254번은 +0.78%에 57.5%로 평소와 비슷했습니다. "많이 올랐으니 무섭다"는 느낌과 달리, <b>코스피에서는 신고가 쪽이 평소보다 나았어요.</b> 큰 차이는 아니지만 방향은 분명합니다.</p>
+<h2>2026년: 천국과 지옥을 두 달 만에</h2>
+<p>1번 규칙으로 올해를 살았다면 이랬습니다. (작년에 산 것이 이어진 경우는 뺐어요.)</p>
+<ul><li><b>4월 14일 5,968에 산다 → 6월 8일 7,484에 판다: +25.4%</b></li><li><b>6월 18일 9,064에 산다 → 7월 2일 7,648에 판다: −15.6%</b></li></ul>
+<p>6월 18일은 신고가였습니다. 규칙대로 하면 무서워도 사야 해요. 그리고 나흘 뒤가 올해의 꼭대기였습니다. 규칙은 잘못한 게 없어요. 신고가는 진짜로 신고가였으니까요. <b>제일 비싼 신고가도 신고가입니다.</b> 그래서 거북이들에게 ATR 손절이 필요했던 거고요.</p>
+<p>2번 규칙은 이랬어요. 1월 2일 4,310에 사서 3월 31일 5,052에 팔고(+17.2%), 4월 21일 6,388에 사서 7월 8일 7,247에 팔았습니다(+13.4%). 느린 규칙이라 6월의 신고가 소동에 휘말리지 않았어요. 이미 4월부터 타고 있었거든요.</p>
+<p>그리고 7월 뒤로 둘 다 <b>한 번도 안 샀습니다.</b> 9,115에서 4,698까지 가는 하반기를 대부분 구경만 한 거예요. 이 지표의 제일 큰 재주는 신고가에 사는 게 아니라, <b>신고가가 안 나오면 아무것도 안 하는 것</b>일지도 모릅니다.</p>
+<h2>쓸 만한 자리: 지금 어디쯤인지 한눈에</h2>
+<p>매매 규칙으로 안 써도 됩니다. 채널을 켜두면 내 종목이 지난 한 달의 어디쯤에 있는지 바로 보여요. 위쪽 줄에 붙어 있으면 한 달 중 제일 비싼 데, 아래쪽 줄이면 제일 싼 데. 뉴스에서 '급등', '급락'이라고 할 때 채널 안인지 밖인지만 봐도 호들갑인지 진짜인지 구분이 됩니다.</p>
+<p>줄이 며칠째 수평이면 새 최고가도 새 최저가도 안 나왔다는 뜻이에요. 조용한 겁니다.</p>
+<h2>따라 해보기: 세 번 지고 한 번 이기기</h2>
+<p>절반이 틀리는 규칙으로 어떻게 버티는지 숫자로 볼게요. 코스피에서 나온 평균(벌 때 +7.05%, 잃을 때 −2.76%)을 100만 원에 그대로 대입합니다. 매번 100만 원씩 넣었다고 치고요.</p>
+<table><tr><th>차례</th><th>결과</th><th>쌓인 돈</th></tr><tr><td>1번째</td><td>−27,600원</td><td>−27,600원</td></tr><tr><td>2번째</td><td>−27,600원</td><td>−55,200원</td></tr><tr><td>3번째</td><td>−27,600원</td><td>−82,800원</td></tr><tr><td>4번째</td><td>+70,500원</td><td>−12,300원</td></tr><tr><td>5번째</td><td>+70,500원</td><td><b>+58,200원</b></td></tr></table>
+<p>세 번째까지 가면 대부분 그만둡니다. "이거 안 맞네" 하고요. 그런데 규칙이 망가진 게 아니라 원래 이런 모양이에요. 동전처럼 반반이라면 세 번 내리 지는 일은 여덟 번에 한 번꼴로 일어납니다.</p>
+<p>그래서 이런 규칙을 쓰려면 질문이 바뀌어야 해요. "맞을까?"가 아니라 <b>"세 번 내리 틀려도 네 번째를 할 수 있을 만큼만 넣었나?"</b> 거북이들이 돈 조절에 목숨을 건 이유가 이겁니다.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 장중에 넘으면 사요, 종가에 넘으면 사요?</b></p>
+<p>거북이 규칙은 장중에 넘는 순간입니다. 이 글은 종가로 셌어요. 종가로 하면 가짜 돌파를 조금 거르는 대신 비싸게 삽니다.</p>
+<p><b>Q. 52주 신고가도 같은 건가요?</b></p>
+<p>같은 생각을 1년으로 늘린 거예요. 돈치안 채널 기간을 250으로 바꾸면 거의 52주 신고가 선이 됩니다.</p>
+<p><b>Q. 거북이들처럼 하면 돈 버나요?</b></p>
+<p>거북이들은 수십 가지 상품에 나눠서, 오르는 쪽과 내리는 쪽 모두에 걸고, 손실을 정해두고 했습니다. 주식 한 종목에 줄 두 개만 켜는 건 이름만 같은 다른 놀이예요.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>옆으로 기는 장에서 돌파마다 따라 사는 것.</b> 넘었다 돌아오고 넘었다 돌아옵니다. 반이 틀리는 이유예요.</li><li><b>세 번 틀리고 그만두는 것.</b> 전체 결과가 몇 번의 큰 추세에서 나옵니다.</li><li><b>손절 없이 신고가만 따라 하는 것.</b> 올해 6월 18일을 기억하세요.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내 종목에 돈치안 20일을 켜고, 1년 동안 위쪽 줄을 뚫은 날을 전부 표시해보세요. 그날 내가 뭘 했는지 떠올려보세요. 팔았는지, 무서워서 구경했는지, 아니면 아래쪽 줄 근처에서만 샀는지. 신고가 앞에서 내가 어떤 사람인지 알게 됩니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Richard Dennis (Wikipedia) <a href="https://en.wikipedia.org/wiki/Richard_Dennis" rel="nofollow">https://en.wikipedia.org/wiki/Richard_Dennis</a></li><li>The Original Turtle Trading Rules <a href="https://www.turtletrader.com/rules" rel="nofollow">https://www.turtletrader.com/rules</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 22편 켈트너 채널 <a href="https://kimbusae.com/blog/indicator-22-keltner/" rel="nofollow">https://kimbusae.com/blog/indicator-22-keltner/</a></li><li>다음 편: 24편 윌리엄스 %R <a href="https://kimbusae.com/blog/indicator-24-williams-r/" rel="nofollow">https://kimbusae.com/blog/indicator-24-williams-r/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

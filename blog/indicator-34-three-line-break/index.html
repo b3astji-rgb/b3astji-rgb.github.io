@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>삼선전환도, 날짜를 버린 차트 [보조지표 34편] | 김부새 · 검수지표</title>
+<meta name="description" content="삼선전환도에는 날짜가 없다. 새 가격이 나온 날만 막대를 하나 그리고, 아무 일 없는 날은 그리지 않는다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-34-three-line-break/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="삼선전환도, 날짜를 버린 차트 [보조지표 34편]">
+<meta property="og:description" content="삼선전환도에는 날짜가 없다. 새 가격이 나온 날만 막대를 하나 그리고, 아무 일 없는 날은 그리지 않는다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-34-three-line-break/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-34-three-line-break/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "삼선전환도, 날짜를 버린 차트 [보조지표 34편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-34-three-line-break/",
+  "description": "삼선전환도에는 날짜가 없다. 새 가격이 나온 날만 막대를 하나 그리고, 아무 일 없는 날은 그리지 않는다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-34-three-line-break/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>삼선전환도, 날짜를 버린 차트 [보조지표 34편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 삼선전환도에는 날짜가 없다. 새 가격이 나온 날만 막대를 하나 그리고, 아무 일 없는 날은 그리지 않는다.<br>2. 막대 세 개를 한꺼번에 뒤집어야 방향이 바뀐다. 2026년 243거래일이 막대 100개로 줄었다.<br>3. 그대로 따라 사고팔면 코스피에서 230번 중 46.1%를 벌었고, 한 번에 평균 +0.27%였다.</blockquote>
+<p>차트에서 제일 당연한 게 뭘까요. 아래에 날짜가 있다는 겁니다. 하루에 봉 하나, 다음 날 또 하나. 아무 일이 없어도 하나.</p>
+<p>삼선전환도는 그걸 버렸습니다. <b>아무 일 없으면 안 그립니다.</b> 일주일 동안 제자리면 막대가 하나도 안 생겨요. 하루에도 의미 있는 움직임이면 하나 생기고요. 달력이 아니라 사건으로 만든 차트입니다.</p>
+<h2>유래: 이름 모를 일본 차트</h2>
+<p>일본에서는 신네아시(新値足), '새 가격 봉'이라고 부릅니다. 세 개를 기준으로 하면 신네 산본아시(新値三本足). 우리말 삼선전환도는 '세 줄로 방향 바꿈을 보는 그림'이라는 뜻이에요. 영어로는 스리 라인 브레이크입니다.</p>
+<p>누가 언제 만들었는지는 전해지지 않습니다. 일본에서 생긴 건 분명한데 특정한 발명자는 없다고 해요. 영어권에는 스티브 니슨이 1990년대에 책으로 소개하면서 퍼졌고, 우리나라 증권 앱에는 오래전부터 기본으로 들어 있습니다. 렌코, 카기, 포인트앤피겨처럼 <b>시간을 지운 차트</b> 형제들이 있어요.</p>
+<h2>원리: 세 개를 이겨야 뒤집힌다</h2>
+<p>종가만 봅니다. 규칙은 두 개예요.</p>
+<p><b>1. 같은 방향으로 새 가격이 나오면 막대를 하나 더 그린다.</b></p>
+<p>오르는 중이면 지난 막대의 꼭대기보다 높은 종가가 나와야 합니다. 안 나오면 안 그려요.</p>
+<p><b>2. 방향을 바꾸려면 최근 막대 세 개를 전부 이겨야 한다.</b></p>
+<p>오르는 중에 하루 빠졌다고 안 바뀝니다. 최근 세 막대의 제일 낮은 곳보다 더 아래에서 끝나야 파란 막대가 하나 생겨요.</p>
+<p>예를 들어 1만 원에서 시작해서 종가가 이렇게 나왔다고 해볼게요.</p>
+<table><tr><th>날</th><th>종가</th><th>무슨 일</th></tr><tr><td>월</td><td>10,200</td><td>새 가격. 빨간 막대 ① (10,000→10,200)</td></tr><tr><td>화</td><td>10,150</td><td>안 그린다</td></tr><tr><td>수</td><td>10,400</td><td>새 가격. 빨간 막대 ② (10,200→10,400)</td></tr><tr><td>목</td><td>10,500</td><td>새 가격. 빨간 막대 ③ (10,400→10,500)</td></tr><tr><td>금</td><td>10,100</td><td>많이 빠졌지만 10,000 위. <b>안 그린다</b></td></tr><tr><td>월</td><td>9,950</td><td>세 막대의 바닥 10,000을 깼다. <b>파란 막대</b></td></tr></table>
+<p>금요일에 4% 가까이 빠졌는데 차트에는 아무 흔적이 없습니다. 장점이자 단점이에요. 잔소리가 없는 대신, <b>아플 때 아프다고 안 알려줍니다.</b></p>
+<h2>켜는 법</h2>
+<p>차트 종류에서 '삼선전환도'를 고릅니다. 국내 증권사 앱과 프로그램에는 대부분 있어요. 트레이딩뷰에서는 'Line break'라는 이름이고요. 숫자를 3에서 2로 줄이면 자주 바뀌고, 4나 5로 늘리면 느긋해집니다.</p>
+<p>빨강으로 바뀌면 '양전환', 파랑으로 바뀌면 '음전환'이라고 부릅니다. "오늘 양전환 떴다"는 글을 보셨다면 이 얘기일 수 있어요. 단순히 마이너스에서 플러스로 바뀐 걸 양전환이라고 부르는 사람도 많으니 어느 쪽인지는 물어봐야 합니다.</p>
+<h2>실제로 재봤습니다</h2>
+<img src="01.jpg" alt="2026년 코스피 삼선전환도" loading="lazy">
+<p>양전환한 날 종가에 사고 음전환한 날 종가에 팔았습니다. 비용은 뺐어요.</p>
+<table><tr><th></th><th>결과</th></tr><tr><td>26년 동안</td><td>230번 (1년에 8.5번)</td></tr><tr><td>번 비율</td><td>46.1%</td></tr><tr><td>벌 때 평균</td><td>+4.14%</td></tr><tr><td>잃을 때 평균</td><td>−3.04%</td></tr><tr><td>한 번에 평균</td><td><b>+0.27%</b></td></tr></table>
+<p>기대보다 못했습니다. 추세 지표들과 비교하면 이래요.</p>
+<table><tr><th>지표</th><th>한 번에 평균</th><th>벌 때 ÷ 잃을 때</th></tr><tr><td>돈치안 20/10 (23편)</td><td>+2.19%</td><td>2.6배</td></tr><tr><td>슈퍼트렌드 (30편)</td><td>+2.06%</td><td>2.1배</td></tr><tr><td>파라볼릭 SAR (20편)</td><td>+0.53%</td><td>1.8배</td></tr><tr><td><b>삼선전환도</b></td><td><b>+0.27%</b></td><td><b>1.4배</b></td></tr></table>
+<p>승률은 비슷한데 벌 때 덜 벌었어요. 세 개를 뒤집어야 하니 <b>꺾인 걸 늦게 알아차리고, 다시 오르는 것도 늦게 알아차립니다.</b> 양쪽에서 조금씩 손해를 봐요.</p>
+<p>왜 늦는지는 막대의 크기에 달려 있습니다. 천천히 오를 때는 막대 세 개가 얇아서 금방 뒤집힙니다. 빠르게 오를 때는 세 개가 두꺼워서 뒤집으려면 한참 빠져야 해요. 제일 빨리 알려줘야 할 때 제일 늦습니다.</p>
+<h2>2026년: 6월의 늦은 대답</h2>
+<ul><li><b>6월 17일 양전환, 8,864</b></li><li><b>7월 2일 음전환, 7,648: −13.7%</b></li></ul>
+<p>꼭대기 9,115에서 7,648까지, 16% 빠진 다음에야 색이 바뀌었습니다. 막대 하나하나가 수백 포인트짜리였으니 세 개를 뒤집는 데 그만큼 필요했던 거예요.</p>
+<p>좋았던 때도 있습니다. 4월 15일(6,091)에 양전환해서 5월 15일(7,493)까지 +23.0%. 한 달 동안 한 번도 안 흔들렸어요.</p>
+<h3>지금은 어디에</h3>
+<p>12월 11일(5,064)에 음전환한 뒤로 그대로입니다. 최근 막대 세 개는 이래요.</p>
+<ul><li>5,349 → 5,518 (빨강)</li><li>5,349 → 5,064 (파랑)</li><li>5,064 → 5,010 (파랑)</li></ul>
+<p>다시 양전환하려면 세 막대의 제일 높은 곳, <b>5,518을 넘어서 끝나야</b> 합니다. 12월 29일 종가가 5,238이니 280포인트가 남았어요. 거꾸로 파란 막대가 하나 더 생기려면 5,010 아래에서 끝나야 하고요. 12월 15일 뒤로 두 주 동안 막대가 하나도 안 생겼습니다. <b>삼선전환도의 눈에는 이번 두 주가 없었던 시간이에요.</b></p>
+<p>이게 이 차트의 제일 좋은 점이라고 생각합니다. 매일 뉴스가 쏟아졌는데 "아무 일도 없었다"고 말해주거든요.</p>
+<h2>쓸 만한 자리: 기준 가격 두 개 뽑기</h2>
+<p>위에서 한 것처럼 <b>지금 방향이 바뀌는 가격과 이어지는 가격</b>을 뽑는 데 쓰면 좋습니다. 5,518과 5,010. 이 사이에서 일어나는 일은 소음으로 치자고 정하는 거예요. 매일 흔들리는 사람에게 울타리를 쳐줍니다.</p>
+<p>울타리 안에서는 앱을 안 열어도 돼요. 울타리를 넘으면 그때 다시 생각하고요. 다만 울타리가 너무 넓을 때는 조심해야 합니다. 5,010을 깰 때까지 가만히 있겠다는 건 거기까지의 손실을 받아들인다는 말이에요.</p>
+<h2>따라 해보기: 천천히 오른 종목과 빨리 오른 종목</h2>
+<p>둘 다 지금 막 꼭대기 12,000원에 왔습니다. 최근 빨간 막대 세 개만 볼게요.</p>
+<table><tr><th></th><th>천천히 오른 종목</th><th>빨리 오른 종목</th></tr><tr><td>막대 ①</td><td>11,700 → 11,800</td><td>9,000 → 10,000</td></tr><tr><td>막대 ②</td><td>11,800 → 11,900</td><td>10,000 → 11,000</td></tr><tr><td>막대 ③</td><td>11,900 → 12,000</td><td>11,000 → 12,000</td></tr><tr><td>파랑으로 바뀌는 가격</td><td>11,700원 아래</td><td>9,000원 아래</td></tr><tr><td>꼭대기에서의 거리</td><td>2.5%</td><td><b>25%</b></td></tr></table>
+<p>규칙은 똑같이 '세 개 뒤집기'인데 한쪽은 2.5%, 한쪽은 25%입니다. 신나게 오른 종목일수록 차트는 오래 침묵해요. 6월의 코스피가 오른쪽에 가까웠습니다.</p>
+<p>그래서 삼선전환도를 켰으면 막대 세 개의 길이부터 재보세요. 꼭대기에서 바뀌는 가격까지의 거리가 내가 견딜 수 있는 폭보다 크다면, <b>색이 바뀌기를 기다리는 건 계획이 아니라 방치</b>가 됩니다.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 장중에 양전환이 떴다가 사라졌어요.</b></p>
+<p>종가로 정해집니다. 장중은 임시예요.</p>
+<p><b>Q. 거래량은 어떻게 봐요?</b></p>
+<p>이 차트에는 날짜가 없어서 거래량을 붙이기 어렵습니다. 보통 봉으로 돌아가서 보세요.</p>
+<p><b>Q. 하이킨아시랑 뭐가 달라요?</b></p>
+<p>하이킨아시는 매일 그리되 가격을 섞고, 삼선전환도는 진짜 종가를 쓰되 날을 건너뜁니다. 그래서 <b>삼선전환도의 가격은 진짜예요.</b> 손절선을 잡는 데 써도 어긋나지 않습니다.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>막대 개수를 날짜로 착각하는 것.</b> 막대 열 개가 열흘일 수도, 석 달일 수도 있습니다.</li><li><b>빠르게 오른 뒤의 음전환을 기다리는 것.</b> 이미 많이 빠진 다음에 옵니다.</li><li><b>막대가 안 생기면 안전하다고 느끼는 것.</b> 세 개를 뒤집기 직전까지 빠져도 화면은 조용합니다.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내 종목을 삼선전환도로 켜고, 마지막 막대 세 개의 제일 높은 가격과 제일 낮은 가격을 적으세요. 그 두 숫자를 포스트잇에 써서 붙여두고, 둘 중 하나를 넘을 때까지 차트를 안 열어보세요. 며칠이나 참았는지가 이 실험의 진짜 결과입니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>新値足の見方 (라쿠텐증권) <a href="https://www.rakuten-sec.co.jp/MarketSpeed/onLineHelp/msman2_5_2_12.html" rel="nofollow">https://www.rakuten-sec.co.jp/MarketSpeed/onLineHelp/msman2_5_2_12.html</a></li><li>Line break chart (TradingView) <a href="https://jp.tradingview.com/support/solutions/43000502273/" rel="nofollow">https://jp.tradingview.com/support/solutions/43000502273/</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 33편 하이킨아시 <a href="https://kimbusae.com/blog/indicator-33-heikin-ashi/" rel="nofollow">https://kimbusae.com/blog/indicator-33-heikin-ashi/</a></li><li>다음 편: 35편 VIX <a href="https://kimbusae.com/blog/indicator-35-vix/" rel="nofollow">https://kimbusae.com/blog/indicator-35-vix/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

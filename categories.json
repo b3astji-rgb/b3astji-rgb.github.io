@@ -6,7 +6,7 @@
    "name": "주식",
    "groups": [
     {
-     "name": "보조지표 15편",
+     "name": "보조지표 35편",
      "posts": [
       "indicator-guide-20261230",
       "indicator-01-moving-average",
@@ -23,7 +23,27 @@
       "indicator-12-envelope",
       "indicator-13-pivot",
       "indicator-14-adr",
-      "indicator-15-fear-greed"
+      "indicator-15-fear-greed",
+      "indicator-16-atr",
+      "indicator-17-adx",
+      "indicator-18-cci",
+      "indicator-19-mfi",
+      "indicator-20-parabolic-sar",
+      "indicator-21-vwap",
+      "indicator-22-keltner",
+      "indicator-23-donchian",
+      "indicator-24-williams-r",
+      "indicator-25-momentum",
+      "indicator-26-trix",
+      "indicator-27-psychological-line",
+      "indicator-28-volume-ratio",
+      "indicator-29-chaikin",
+      "indicator-30-supertrend",
+      "indicator-31-fibonacci",
+      "indicator-32-aroon",
+      "indicator-33-heikin-ashi",
+      "indicator-34-three-line-break",
+      "indicator-35-vix"
      ]
     },
     {

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIX, 세 번 다림질한 선은 얼마나 늦을까 [보조지표 26편] | 김부새 · 검수지표</title>
+<meta name="description" content="TRIX는 가격을 세 번 다림질해서 잔주름을 없앤 뒤, 그 선이 오르는 중인지 내리는 중인지만 보는 지표다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-26-trix/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TRIX, 세 번 다림질한 선은 얼마나 늦을까 [보조지표 26편]">
+<meta property="og:description" content="TRIX는 가격을 세 번 다림질해서 잔주름을 없앤 뒤, 그 선이 오르는 중인지 내리는 중인지만 보는 지표다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-26-trix/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-26-trix/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "TRIX, 세 번 다림질한 선은 얼마나 늦을까 [보조지표 26편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-26-trix/",
+  "description": "TRIX는 가격을 세 번 다림질해서 잔주름을 없앤 뒤, 그 선이 오르는 중인지 내리는 중인지만 보는 지표다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-26-trix/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>TRIX, 세 번 다림질한 선은 얼마나 늦을까 [보조지표 26편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. TRIX는 가격을 세 번 다림질해서 잔주름을 없앤 뒤, 그 선이 오르는 중인지 내리는 중인지만 보는 지표다.<br>2. 코스피에서 0선으로 사고팔면 1년에 3번꼴이었다. 89번 중 46.1%를 벌었고 한 번에 평균 +3.09%였다.<br>3. 대신 늦다. 올해 꼭대기 9,115에서 팔라는 신호는 7월 8일 7,247에 나왔다.</blockquote>
+<p>MACD를 켜놓고 "신호가 왜 이렇게 자주 바뀌어?" 했던 분들을 위한 지표입니다. TRIX는 그 짜증에서 출발해요. 잔물결에는 대답하지 않겠다고 작정한 지표거든요.</p>
+<h2>유래: 잡지 만든 사람이 만든 지표</h2>
+<p><b>잭 허트슨</b>이라는 사람이 1983년에 『Technical Analysis of Stocks &amp; Commodities』에 'Good TRIX'라는 글로 소개했습니다. 이 잡지, 낯이 익죠. 19편 MFI도 여기에 실렸어요. 허트슨은 이 잡지를 만든 사람이기도 합니다.</p>
+<p>이름은 <b>TRI</b>ple e<b>X</b>ponential, 세 번 지수평균을 냈다는 뜻이에요. 트릭스라고 읽습니다. 그 시절 과자 이름과 똑같아서 글 제목에 말장난을 친 것 같고요.</p>
+<h2>원리: 다리미 세 번</h2>
+<p>5편 MACD에서 지수이동평균을 봤습니다. 최근 가격에 무게를 더 주는 평균이에요. TRIX는 이걸 세 번 겹칩니다.</p>
+<p>1. 종가의 12일 지수평균을 낸다 (다림질 한 번)</p>
+<p>2. 그 선의 12일 지수평균을 낸다 (두 번)</p>
+<p>3. 그 선의 12일 지수평균을 또 낸다 (세 번)</p>
+<p>4. 이렇게 나온 선이 <b>어제보다 몇 % 변했는지</b>를 본다. 이게 TRIX</p>
+<p>네 번째가 중요합니다. TRIX는 다림질한 선의 높이가 아니라 <b>기울기</b>예요. 0보다 크면 다림질한 선이 오르는 중, 0보다 작으면 내리는 중.</p>
+<p>셔츠를 생각해보세요. 한 번 다리면 큰 주름이 펴지고, 세 번 다리면 잔주름까지 없어집니다. 대신 원래 셔츠에 있던 바느질 무늬도 같이 눌려요. TRIX에서 없어지는 무늬가 뭐냐면, <b>하루이틀짜리 급등락</b>입니다.</p>
+<p>12월 29일 코스피의 TRIX는 <b>−0.02</b>예요. 거의 평평합니다. 11월 25일에는 −0.79였으니까 내려가던 기울기가 한 달 동안 거의 다 펴진 거죠. 아직 0을 넘지는 않았습니다.</p>
+<h2>켜는 법</h2>
+<p>'TRIX'를 추가합니다. 기간은 앱마다 달라요. 12, 14, 15, 18까지 다 있습니다. 이 글은 12, 시그널은 9로 했어요. 보통 두 가지를 봅니다.</p>
+<ul><li><b>0선</b>: 위로 넘으면 큰 흐름이 위로, 아래로 가면 아래로</li><li><b>시그널</b>: TRIX를 9일 평균 낸 선. TRIX가 이 선을 넘나드는 걸 본다. MACD와 같은 방식</li></ul>
+<h2>실제로 재봤습니다</h2>
+<img src="01.jpg" alt="2026년 코스피 TRIX" loading="lazy">
+<p>두 방법으로 각각 사고팔았다고 치고 26년을 돌려봤습니다. 신호 난 날 종가에 사고, 반대 신호 난 날 종가에 팔고, 비용은 뺐어요.</p>
+<table><tr><th></th><th>0선으로</th><th>시그널로</th></tr><tr><td>횟수</td><td>89번 (1년에 3.3번)</td><td>192번 (1년에 7.1번)</td></tr><tr><td>번 비율</td><td>46.1%</td><td>44.8%</td></tr><tr><td>벌 때 평균</td><td><b>+10.66%</b></td><td>+6.33%</td></tr><tr><td>잃을 때 평균</td><td>−3.38%</td><td>−3.33%</td></tr><tr><td>한 번에 평균</td><td><b>+3.09%</b></td><td>+0.99%</td></tr><tr><td>가운데 값</td><td>−0.44%</td><td>−0.47%</td></tr></table>
+<p>여기서 배울 게 있습니다. <b>잃을 때는 둘이 똑같은데, 벌 때가 다릅니다.</b> 시그널은 신호가 빨라서 좋을 것 같지만, 큰 추세를 탄 채 중간에 자꾸 내려버려요. 0선은 둔해서 끝까지 타고 갑니다. 둔한 게 재주가 되는 드문 경우예요.</p>
+<p>그래도 여전히 절반은 넘게 틀립니다. 20편 SAR, 23편 돈치안과 같은 집안이에요. 추세를 따라가는 지표들은 이 얼굴을 못 벗어납니다. <b>많이 틀리고, 가끔 크게 번다.</b></p>
+<h2>2026년: 늦음의 가격표</h2>
+<p>0선으로 올해를 살았다면 이렇습니다.</p>
+<ul><li><b>4월 13일 5,809에 산다 → 7월 8일 7,247에 판다: +24.8%</b></li><li><b>8월 31일 6,820에 산다 → 10월 13일 6,035에 판다: −11.5%</b></li></ul>
+<p>첫 거래를 자세히 볼게요. 꼭대기는 6월 22일 9,115였습니다. 팔라는 신호는 7월 8일 7,247에 나왔고요. <b>꼭대기에서 1,868포인트, 20.5%를 돌려주고 나온 겁니다.</b> 이게 세 번 다림질한 값이에요.</p>
+<p>그런데 뒤집어 볼 수도 있습니다. 6월 8일에 지수가 7,484까지 빠졌을 때, 다른 지표들은 줄줄이 팔라고 했어요. MACD도, SAR도, 돈치안도, 슈퍼트렌드도 내렸습니다. TRIX는 꿈쩍도 안 했어요. 2주 뒤에 신고가가 났습니다.</p>
+<p>늦어서 살았고, 늦어서 돌려줬어요. <b>같은 성격의 앞면과 뒷면입니다.</b> 앞면만 가질 수는 없어요.</p>
+<p>두 번째 거래는 옆으로 기는 장의 전형적인 모습입니다. 8월 말에 이제 오르나 싶어 샀는데 9월 내내 6,500에서 7,000 사이를 맴돌다가 무너졌죠.</p>
+<h2>MACD와 뭐가 다른가</h2>
+<table><tr><th></th><th>MACD</th><th>TRIX</th></tr><tr><td>보는 것</td><td>빠른 평균과 느린 평균의 거리</td><td>세 번 다린 선의 기울기</td></tr><tr><td>단위</td><td>원, 포인트</td><td>%</td></tr><tr><td>신호 빈도</td><td>잦다</td><td>드물다</td></tr><tr><td>종목끼리 비교</td><td>어렵다</td><td>할 수 있다</td></tr></table>
+<p>세 번째 줄까지는 성격 차이인데, 마지막 줄은 실용적인 차이입니다. MACD는 주가가 비싼 종목이면 값도 큽니다. 50만 원짜리의 MACD와 5천 원짜리의 MACD는 비교가 안 돼요. TRIX는 %라서 나란히 놓을 수 있습니다.</p>
+<h2>쓸 만한 자리: 잔소리 줄이기</h2>
+<p>앱을 하루에 열 번 여는데 신호가 매일 바뀌어서 괴롭다면, TRIX의 0선은 괜찮은 처방입니다. 1년에 서너 번만 의견을 바꾸거든요. 큰 흐름은 TRIX에게 물어보고, 그 안에서 생기는 하루하루는 그냥 흘려보내는 거예요.</p>
+<p>반대로 단타를 하는 사람에게는 쓸모가 거의 없습니다. 대답이 올 때쯤 거래는 끝나 있어요.</p>
+<h2>따라 해보기: 하루 급등이 세 번 다려지면</h2>
+<p>10,000원에서 가만히 있던 종목이 딱 하루 11,000원으로 뛰었다가 다음 날 10,000원으로 돌아왔다고 해볼게요. 12일 지수평균은 새 가격을 2 ÷ 13, 약 15.4%만 받아들입니다.</p>
+<ul><li>한 번 다린 선: 1,000원의 15.4% = <b>154원</b> 오른다</li><li>두 번 다린 선: 154원의 15.4% = <b>약 24원</b> 오른다</li><li>세 번 다린 선: 24원의 15.4% = <b>약 4원</b> 오른다</li></ul>
+<p>1,000원짜리 소동이 4원이 됐습니다. TRIX로는 0.04%예요. 거의 못 느낍니다. 이게 잔소리가 없는 비결이에요.</p>
+<p>그런데 만약 그 1,000원이 진짜 시작이었다면요? 11,000원에 계속 머문다고 해도 세 번 다린 선이 거기까지 따라오려면 한 달 넘게 걸립니다. <b>가짜를 안 믿는 대신 진짜도 늦게 믿어요.</b> 의심 많은 친구에게 비밀을 말했을 때와 비슷합니다. 헛소문을 안 퍼뜨리는데, 진짜 소식도 제일 늦게 알아요.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 기간을 줄이면 빨라지겠네요?</b></p>
+<p>네. 그런데 그러면 TRIX를 쓰는 이유가 사라집니다. 빠른 게 필요하면 MACD를 쓰는 게 나아요.</p>
+<p><b>Q. 주봉에서 써도 되나요?</b></p>
+<p>됩니다. 대신 일봉에서도 늦은 지표라 주봉에서는 몇 달 늦습니다. 몇 년 들고 가는 사람에게나 맞아요.</p>
+<p><b>Q. TRIX 다이버전스도 있나요?</b></p>
+<p>있습니다. 올해 TRIX는 5월 15일에 제일 높았고 지수는 6월 22일에 제일 높았어요. 다른 지표들과 같은 이야기를 하고 있습니다. 다 같은 가격으로 만들었으니까요.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>늦었다고 화내는 것.</b> 늦게 만들려고 세 번이나 다린 겁니다.</li><li><b>꼭대기에서 빠져나오길 기대하는 것.</b> 구조상 안 됩니다. 이 지표를 쓰기로 했으면 꼭대기 값은 포기한 거예요.</li><li><b>박스권에서 0선을 믿는 것.</b> 0 근처에서 살짝 넘었다 내려오기를 반복합니다. 지금 −0.02가 딱 그런 자리예요.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내 종목에 TRIX를 켜고 최근 3년 동안 0선을 넘은 날을 전부 찾아보세요. 열 번이 안 될 겁니다. 그 날짜들과 내가 실제로 사고판 날짜를 비교해보세요. 큰 흐름은 열 번 바뀌었는데 나는 몇 번 바뀌었는지. 그 차이가 잔물결에 낸 수수료예요.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>TRIX (StockCharts) <a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/trix" rel="nofollow">https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/trix</a></li><li>TRIX, Jack K. Hutson (Traders.com) <a href="https://store.traders.com/-v02-c03-trip-pdf.html" rel="nofollow">https://store.traders.com/-v02-c03-trip-pdf.html</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 25편 모멘텀 <a href="https://kimbusae.com/blog/indicator-25-momentum/" rel="nofollow">https://kimbusae.com/blog/indicator-25-momentum/</a></li><li>다음 편: 27편 투자심리선 <a href="https://kimbusae.com/blog/indicator-27-psychological-line/" rel="nofollow">https://kimbusae.com/blog/indicator-27-psychological-line/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

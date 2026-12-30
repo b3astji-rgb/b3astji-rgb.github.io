@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATR, 내 종목은 하루에 얼마나 흔들리는 애인가 [보조지표 16편] | 김부새 · 검수지표</title>
+<meta name="description" content="ATR은 하루에 보통 얼마나 움직이는지를 재는 지표다. 오를지 내릴지는 한 글자도 말해주지 않는다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-16-atr/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ATR, 내 종목은 하루에 얼마나 흔들리는 애인가 [보조지표 16편]">
+<meta property="og:description" content="ATR은 하루에 보통 얼마나 움직이는지를 재는 지표다. 오를지 내릴지는 한 글자도 말해주지 않는다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-16-atr/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-16-atr/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ATR, 내 종목은 하루에 얼마나 흔들리는 애인가 [보조지표 16편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-16-atr/",
+  "description": "ATR은 하루에 보통 얼마나 움직이는지를 재는 지표다. 오를지 내릴지는 한 글자도 말해주지 않는다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-16-atr/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>ATR, 내 종목은 하루에 얼마나 흔들리는 애인가 [보조지표 16편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. ATR은 하루에 보통 얼마나 움직이는지를 재는 지표다. 오를지 내릴지는 한 글자도 말해주지 않는다.<br>2. 코스피의 하루 흔들림은 2017년에 0.77%, 2026년에 4.31%였다. 같은 지수인데 다섯 배 넘게 거칠어졌다.<br>3. "5% 빠지면 판다"는 똑같은 규칙이 2017년엔 큰 사고고 2026년엔 하루치 흔들림이다. ATR은 그 차이를 알려준다.</blockquote>
+<p>"마이너스 5% 되면 무조건 손절." 많이들 정해두는 규칙입니다. 그런데 하루에 1%도 안 움직이는 종목의 5%와, 하루에 5%씩 출렁이는 종목의 5%가 같은 5%일까요? 앞은 무슨 일이 난 거고, 뒤는 그냥 화요일입니다.</p>
+<p>ATR은 그걸 재는 자예요. 이름은 '평균 진폭', 영어로 Average True Range입니다.</p>
+<h2>유래: 공학을 공부한 사람이 만든 자</h2>
+<p>4편 RSI를 만든 <b>웰스 와일더</b>를 기억하시나요. 기계공학을 공부했고 부동산 일을 하다가 거래를 시작한 사람입니다. 이 사람이 1978년에 낸 책 『New Concepts in Technical Trading Systems』에 RSI, ATR, ADX, 파라볼릭 SAR가 한꺼번에 들어 있습니다. 책 한 권이 지금 우리 앱 지표 목록의 한 줄을 통째로 만든 셈이에요.</p>
+<p>그중에서 ATR은 제일 조용한 지표입니다. 사라 팔아라가 없거든요. 대신 다른 지표들의 재료로 쓰입니다. 이 시리즈 뒤에 나올 켈트너 채널도, 슈퍼트렌드도, ADX도 속을 열어보면 ATR이 들어 있어요. 양념통의 소금 같은 존재입니다.</p>
+<h2>원리: 밤사이에 벌어진 틈까지 잰다</h2>
+<p>하루 흔들림을 재는 제일 쉬운 방법은 고가에서 저가를 빼는 겁니다. 그런데 이러면 놓치는 게 하나 있어요. <b>밤사이 점프</b>입니다.</p>
+<p>어제 10,000원에 끝난 종목이 오늘 9,000원에 시작해서 하루 종일 8,950~9,050원에 있었다고 해볼게요. 고가 빼기 저가는 100원입니다. 아주 얌전한 하루처럼 보이죠. 그런데 들고 있던 사람은 하루 만에 10%를 맞았습니다.</p>
+<p>그래서 와일더는 셋 중에 제일 큰 것을 골랐습니다. 이걸 '진짜 범위(True Range)'라고 불러요.</p>
+<ul><li>오늘 고가 − 오늘 저가</li><li>오늘 고가와 어제 종가의 차이</li><li>오늘 저가와 어제 종가의 차이</li></ul>
+<p>위 예시라면 어제 종가 10,000원과 오늘 저가 8,950원의 차이, <b>1,050원</b>이 진짜 범위입니다. 이제 좀 말이 되죠.</p>
+<p>ATR은 이 값을 14일 동안 평균 낸 겁니다.</p>
+<h2>손으로 한 번: 12월 29일</h2>
+<p>코스피로 직접 해볼게요. 12월 28일 종가는 5,139.09, 29일은 고가 5,239.77, 저가 5,172.13이었습니다.</p>
+<table><tr><th>재는 방법</th><th>값</th></tr><tr><td>고가 − 저가</td><td>67.64</td></tr><tr><td>고가 − 어제 종가</td><td><b>100.68</b></td></tr><tr><td>저가와 어제 종가의 차이</td><td>33.04</td></tr></table>
+<p>제일 큰 100.68이 이날의 진짜 범위예요. 전날까지의 ATR이 189.39였으니까, 와일더 방식대로 어제 값에 13을 곱하고 오늘 값을 더해 14로 나눕니다.</p>
+<p>(189.39 × 13 + 100.68) ÷ 14 = <b>약 183</b></p>
+<p>코스피는 요즘 하루에 183포인트쯤 움직이는 게 보통이라는 뜻입니다. 종가로 나누면 3.49%예요.</p>
+<p><b>종목끼리 비교할 때는 꼭 이렇게 %로 바꾸세요.</b> 50만 원짜리 주식의 ATR 1만 원과 5천 원짜리 주식의 ATR 500원 중에 뒤쪽이 훨씬 거칩니다. 앞은 2%, 뒤는 10%니까요.</p>
+<h2>켜는 법</h2>
+<p>지표 추가에서 'ATR'을 찾으면 됩니다. 기간은 14가 기본이에요. 차트 아래에 선 하나가 생기는데, 0에서 100 사이 같은 정해진 범위가 없습니다. 그냥 원이나 포인트예요. 그래서 70 넘으면 과열 같은 기준선이 없습니다. 선이 올라가면 거칠어지는 중, 내려가면 잔잔해지는 중. 그게 전부입니다.</p>
+<h2>실제로 재봤습니다: 다른 시장이 된 코스피</h2>
+<img src="01.jpg" alt="2026년 코스피 ATR" loading="lazy">
+<p>ATR을 종가로 나눈 값으로 26년을 쭉 봤습니다.</p>
+<table><tr><th>언제</th><th>하루 흔들림(중간값)</th></tr><tr><td>2000년 이후 전체</td><td>1.43%</td></tr><tr><td>2017년</td><td>0.77%</td></tr><tr><td>2026년</td><td><b>4.31%</b></td></tr></table>
+<p>2026년 7월 29일에는 9.18%까지 갔습니다. 2000년 이후 제일 높은 값이에요. 금융위기였던 2008년의 최고가 8.22%였습니다.</p>
+<p>이 숫자를 보고 나면 올해 손절이 왜 그렇게 자주 걸렸는지 짐작이 됩니다. 하루에 4%씩 흔들리는 장에서 5% 손절선은 방 안에서 팔 벌리고 서 있는 것과 같아요. 가만히 있어도 어딘가 닿습니다.</p>
+<h3>ATR이 높으면 떨어질까?</h3>
+<p>많이 하는 오해라 세어봤습니다. ATR이 제일 높았던 10%의 날(3.12% 이상)과 제일 낮았던 10%의 날(0.90% 이하)을 골라 20거래일 뒤를 봤어요.</p>
+<table><tr><th></th><th>20거래일 뒤 오른 비율</th><th>20거래일 동안 움직인 크기</th></tr><tr><td>아주 거친 날</td><td>52.4%</td><td>평균 8.77%</td></tr><tr><td>아주 잔잔한 날</td><td>55.3%</td><td>평균 2.36%</td></tr><tr><td>평소</td><td>56.5%</td><td>평균 4.89%</td></tr></table>
+<p>오른 비율은 크게 다르지 않습니다. 그런데 <b>움직인 크기는 네 배 가까이</b> 차이가 나요. ATR은 약속을 지켰습니다. 방향은 모른다고 했고, 크기는 안다고 했으니까요. 거친 날 다음에는 거친 날이 옵니다.</p>
+<h2>쓸 만한 자리 하나: 손절선을 종목에 맞추기</h2>
+<p>ATR의 제일 유명한 쓰임새입니다. "최근 고점에서 ATR의 몇 배만큼 내려오면 그만 본다"로 정하는 거예요. 척 르보라는 사람이 만든 방법으로 알려져 있고, 샹들리에처럼 천장에서 매달아 내린다고 해서 '샹들리에 청산'이라고 부릅니다. 보통 22일 최고가에서 ATR 3배를 뺍니다.</p>
+<p>올여름 코스피에 대봤어요.</p>
+<ul><li><b>3배</b>: 6월 8일(7,484)에 한 번 걸리고, 7월 2일(7,648)에 또 걸렸습니다.</li><li><b>2배</b>: 6월 5일(8,161), 6월 23일(8,204), 6월 26일(8,411)에 걸렸습니다.</li></ul>
+<p>6월 8일에 걸린 사람은 약이 올랐을 겁니다. 2주 뒤에 지수가 9,115까지 갔으니까요. 7월 2일에 걸린 사람은 지금 생각하면 잘 나온 거고요. 배수를 줄이면 빨리 나오는 대신 자주 속고, 늘리면 덜 속는 대신 늦게 나옵니다. 공짜는 없어요. ATR이 해주는 건 <b>배수라는 하나의 자로 모든 종목을 같이 재게 해주는 것</b>까지입니다.</p>
+<h2>쓸 만한 자리 둘: 얼마나 담을지 정하기</h2>
+<p>이건 정말 쓸모가 있습니다. 하루에 흔들려도 괜찮은 돈을 먼저 정하는 거예요.</p>
+<p>하루에 1만 원까지는 출렁여도 잠이 온다고 해볼게요.</p>
+<ul><li>A종목: 하루 흔들림 1% → 100만 원어치까지</li><li>B종목: 하루 흔들림 5% → 20만 원어치까지</li></ul>
+<p>둘 다 하루에 1만 원쯤 움직입니다. 그런데 보통은 반대로 하죠. 더 화끈한 B를 더 많이 삽니다. 그래서 계좌 전체가 B의 기분을 따라가요. ATR은 뭘 살지는 모르지만, <b>내가 지금 얼마나 큰 놀이기구에 타고 있는지</b>는 알려줍니다.</p>
+<h2>따라 해보기: 같은 50만 원, 다른 손절선</h2>
+<p>숫자를 넣어서 끝까지 한번 가볼게요. 두 종목이 다 지금 10,000원이고, 나는 각각 50만 원어치(50주)를 갖고 있습니다.</p>
+<table><tr><th></th><th>얌전한 종목</th><th>거친 종목</th></tr><tr><td>ATR(14)</td><td>100원 (1%)</td><td>500원 (5%)</td></tr><tr><td>ATR 2배</td><td>200원</td><td>1,000원</td></tr><tr><td>그만 볼 가격</td><td>9,800원</td><td>9,000원</td></tr><tr><td>거기까지 가면 잃는 돈</td><td>10,000원</td><td>50,000원</td></tr></table>
+<p>거리를 종목에 맞췄더니 이번엔 <b>잃는 돈이 다섯 배</b> 차이 납니다. 손절선만 바꾸고 산 양을 안 바꾸면 이렇게 돼요. 둘 다 만 원만 잃고 싶다면 거친 종목은 10주만 있어야 합니다. 10주 × 1,000원 = 10,000원.</p>
+<p>순서가 이겁니다. <b>잃어도 되는 돈을 정한다 → ATR로 거리를 정한다 → 나눠서 몇 주인지 나온다.</b> 보통은 몇 주 살지부터 정하고 나머지를 끼워 맞추죠. 순서만 뒤집어도 같은 종목이 다르게 느껴집니다.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. ATR이 갑자기 확 올라가면 무슨 뜻인가요?</b></p>
+<p>큰 움직임이 있었다는 뜻입니다. 위로 튀어도 올라가고 아래로 꺼져도 올라가요. 방향은 차트를 봐야 압니다.</p>
+<p><b>Q. ATR이 아주 낮으면 곧 터지나요?</b></p>
+<p>언젠가는 커지겠지만 언제인지는 모릅니다. 2017년처럼 1년 내내 낮을 수도 있어요.</p>
+<p><b>Q. 볼린저밴드 폭이랑 뭐가 다른가요?</b></p>
+<p>볼린저밴드는 종가끼리 얼마나 흩어졌는지를 재고, ATR은 하루 안에서 고가와 저가가 얼마나 벌어졌는지, 밤사이 얼마나 뛰었는지까지 잽니다. 장중에 크게 출렁이고 제자리로 돌아온 날은 ATR만 알아챕니다.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>높은 ATR을 매도 신호로 읽는 것.</b> 세어보면 오른 비율은 별 차이가 없습니다.</li><li><b>원 단위 그대로 종목끼리 비교하는 것.</b> 반드시 가격으로 나누세요.</li><li><b>14일 전 조용했던 시절의 값을 믿는 것.</b> ATR은 평균이라 한발 늦습니다. 폭풍 첫날의 ATR은 아직 맑은 날 숫자예요.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내가 가진 종목마다 ATR을 현재 가격으로 나눠서 한 줄로 세워보세요. 그다음 그 옆에 내가 넣은 돈을 적으세요. 제일 거친 종목에 제일 많은 돈이 들어 있다면, 그게 요즘 잠을 설친 이유일 수 있습니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>J. Welles Wilder Jr. (Wikipedia) <a href="https://en.wikipedia.org/wiki/J._Welles_Wilder_Jr." rel="nofollow">https://en.wikipedia.org/wiki/J._Welles_Wilder_Jr.</a></li><li>New Concepts in Technical Trading Systems (Macroption) <a href="https://www.macroption.com/new-concepts-in-technical-trading-systems/" rel="nofollow">https://www.macroption.com/new-concepts-in-technical-trading-systems/</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 15편 공포탐욕지수 <a href="https://kimbusae.com/blog/indicator-15-fear-greed/" rel="nofollow">https://kimbusae.com/blog/indicator-15-fear-greed/</a></li><li>다음 편: 17편 DMI·ADX <a href="https://kimbusae.com/blog/indicator-17-adx/" rel="nofollow">https://kimbusae.com/blog/indicator-17-adx/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

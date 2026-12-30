@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>윌리엄스 %R, 스토캐스틱을 뒤집으면 이게 된다 [보조지표 24편] | 김부새 · 검수지표</title>
+<meta name="description" content="윌리엄스 %R은 14일 최고가에서 얼마나 내려와 있는지를 0에서 −100으로 보여준다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-24-williams-r/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="윌리엄스 %R, 스토캐스틱을 뒤집으면 이게 된다 [보조지표 24편]">
+<meta property="og:description" content="윌리엄스 %R은 14일 최고가에서 얼마나 내려와 있는지를 0에서 −100으로 보여준다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-24-williams-r/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-24-williams-r/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "윌리엄스 %R, 스토캐스틱을 뒤집으면 이게 된다 [보조지표 24편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-24-williams-r/",
+  "description": "윌리엄스 %R은 14일 최고가에서 얼마나 내려와 있는지를 0에서 −100으로 보여준다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-24-williams-r/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>윌리엄스 %R, 스토캐스틱을 뒤집으면 이게 된다 [보조지표 24편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 윌리엄스 %R은 14일 최고가에서 얼마나 내려와 있는지를 0에서 −100으로 보여준다.<br>2. 스토캐스틱의 %K에서 100을 빼면 정확히 같은 숫자다. 둘을 같이 켜는 건 같은 지표를 두 번 켜는 것이다.<br>3. 코스피에서 과매수 신호는 509번 떴고, 20거래일 뒤 오른 비율은 56.1%였다. 평소 56.5%와 같다.</blockquote>
+<p>지표 목록에서 유난히 이상하게 생긴 이름이 있습니다. <b>%R</b>. 게다가 숫자가 전부 마이너스예요. 0이 제일 높고 −100이 제일 낮습니다. 뭔가 대단한 비밀이 있을 것 같은데, 까보면 우리가 이미 아는 얼굴입니다.</p>
+<h2>유래: 만 달러로 백만 달러를 만든 사람</h2>
+<p>만든 사람은 <b>래리 윌리엄스</b>예요. 원자재 트레이더이자 책을 여러 권 쓴 사람입니다. %R은 1970년대에 나온 『작년에 원자재 거래로 백만 달러를 번 방법』이라는 책으로 널리 알려졌다고 해요. 정확히 언제 처음 만들었는지는 자료마다 다릅니다.</p>
+<p>이 사람이 진짜 전설이 된 건 1987년입니다. 선물 거래 대회에서 1만 달러로 시작해 1년 만에 약 110만 달러를 만들었거든요. 그 기록은 지금도 이야기됩니다.</p>
+<p>여기서 잠깐. 그 1년 중에 계좌가 200만 달러를 넘겼다가 75만 달러까지 줄어든 적이 있었다고 해요. 본인 인터뷰에 나오는 얘기입니다. <b>수익률 만 퍼센트의 뒷면에는 계좌의 절반이 넘게 사라진 구간이 들어 있었던 거예요.</b> 지표 이름에 전설이 붙어 있으면 숫자의 앞면만 보게 되니까 적어둡니다.</p>
+<h2>원리: 천장에서 몇 칸 내려왔나</h2>
+<p>%R = (14일 최고가 − 오늘 종가) ÷ (14일 최고가 − 14일 최저가) × (−100)</p>
+<p>2주짜리 엘리베이터를 생각하면 됩니다. 지난 14일 동안 제일 높이 간 층이 옥상, 제일 낮게 간 층이 지하예요. 지금 옥상에서 몇 % 내려와 있는지가 %R입니다. 옥상이면 0, 지하면 −100.</p>
+<p>12월 29일 코스피로 해볼게요.</p>
+<ul><li>14일 최고가 5,445.97</li><li>14일 최저가 4,862.12</li><li>종가 5,238.44</li></ul>
+<p>(5,445.97 − 5,238.44) ÷ (5,445.97 − 4,862.12) = 207.53 ÷ 583.85 = 0.3555</p>
+<p>그래서 %R은 <b>−35.55</b>. 옥상에서 3분의 1쯤 내려온 자리입니다.</p>
+<h2>어디서 본 것 같다면</h2>
+<p>9편 스토캐스틱의 %K를 떠올려보세요. 그건 <b>지하에서 얼마나 올라왔는지</b>였습니다.</p>
+<p>%K = (오늘 종가 − 14일 최저가) ÷ (14일 최고가 − 14일 최저가) × 100</p>
+<p>같은 날 같은 기간으로 계산하면 (5,238.44 − 4,862.12) ÷ 583.85 = <b>64.45</b>입니다.</p>
+<p>64.45 − 100 = −35.55. 딱 맞죠. 한 명은 "옥상에서 35칸 아래"라고 하고, 다른 한 명은 "지하에서 64칸 위"라고 하는데 둘은 같은 층에 서 있습니다. 26년 치를 하루도 빠짐없이 비교해봤는데 전부 같았어요.</p>
+<p>차이는 하나 있습니다. 보통 스토캐스틱은 이 값을 두 번 부드럽게 다듬어서 쓰고, %R은 <b>다듬지 않은 날것</b>을 씁니다. 그래서 %R이 훨씬 빠르고, 훨씬 정신없어요.</p>
+<p>그러니까 화면에 스토캐스틱과 %R을 같이 켜고 "둘 다 과매수니까 확실해"라고 하는 건, 같은 사람에게 두 번 물어보고 만장일치라고 하는 것과 같습니다.</p>
+<h2>켜는 법</h2>
+<p>'윌리엄스 %R', 'Williams %R'을 추가하고 기간은 14예요. 기준선은 두 개입니다.</p>
+<ul><li><b>−20 위</b>: 과매수. 2주 최고가 바로 근처</li><li><b>−80 아래</b>: 과매도. 2주 최저가 바로 근처</li></ul>
+<p>마이너스라서 헷갈리면 <b>"0에 가까울수록 옥상"</b> 하나만 외우면 됩니다.</p>
+<h2>실제로 재봤습니다</h2>
+<img src="01.jpg" alt="2026년 코스피 윌리엄스R" loading="lazy">
+<p>먼저 얼마나 자주 뜨는지부터. 코스피에서 %R이 −20 위였던 날은 <b>34.6%</b>였습니다. 세 날 중 하루가 과매수예요. −80 아래는 17.4%입니다. 두 개를 합치면 이틀에 하루는 과매수거나 과매도라고 외치고 있는 셈이에요.</p>
+<table><tr><th>신호</th><th>횟수</th><th>5거래일 뒤 오른 비율</th><th>20거래일 뒤 오른 비율</th></tr><tr><td>과매수에 처음 들어간 날</td><td>509번</td><td>51.1%</td><td>56.1%</td></tr><tr><td>과매도에 처음 들어간 날</td><td>415번</td><td>54.0%</td><td>57.3%</td></tr><tr><td>평소</td><td></td><td>55.7%</td><td>56.5%</td></tr></table>
+<p>한 달 뒤는 평소와 똑같습니다. 다만 5거래일 뒤를 보면 과매수 뒤에 오른 비율이 51.1%로 평소보다 4%포인트쯤 낮아요. 평균으로는 −0.12%였고요. <b>며칠 쉬어가는 경향은 살짝 보인다</b> 정도입니다. 이걸로 뭘 하기엔 수수료가 더 셉니다. 그리고 과매도 뒤 5거래일도 평소보다 나을 게 없었어요.</p>
+<h2>2026년: 과매도가 열한 번</h2>
+<p>6월 22일 꼭대기 다음 날부터 11월 25일 저점까지, %R이 −80 아래로 새로 내려간 날이 11번입니다.</p>
+<p>첫 번째가 7월 1일, 지수는 <b>8,303</b>이었어요. 마지막 열한 번째가 11월 25일, <b>4,698</b>이었습니다.</p>
+<p>과매도의 뜻이 여기서 분명해집니다. <b>싸다는 말이 아니에요. "2주 중에 제일 낮은 데 있다"는 말입니다.</b> 내려가는 엘리베이터에서는 매일이 2주 중 제일 낮은 층이에요. 그러니 내려가는 장에서는 과매도가 계속 뜰 수밖에 없습니다.</p>
+<p>오르는 쪽도 마찬가지입니다. 1월에는 %R이 거의 내내 0 근처에 붙어 있었어요. 매일이 2주 중 제일 높은 층이었으니까요. 올라가는 장에서 과매수는 "비싸다"가 아니라 "계속 올라가는 중"이라는 뜻에 가깝습니다.</p>
+<h2>쓸 만한 자리: 0에 못 닿을 때</h2>
+<p>%R을 오래 쓴 사람들이 보는 건 과매수가 아니라 <b>과매수에 못 가는 순간</b>입니다.</p>
+<p>잘 오르던 종목이 조금 빠졌다가 다시 오르는데, %R이 −20 위로 못 올라오고 꺾인다면? 2주 최고가 근처에도 못 갔다는 뜻이에요. 전에는 쉽게 가던 곳을 못 가기 시작한 겁니다. 힘이 빠졌는지 의심해볼 만한 자리예요.</p>
+<p>반대도 됩니다. 계속 빠지던 종목이 −80까지 안 내려가고 돌아선다면, 2주 최저가를 새로 안 만들고 있다는 뜻이에요.</p>
+<p>물론 이것도 의심까지만입니다. 의심이 들면 거래량(7편)과 추세(1편)를 같이 보세요. 재료가 다른 증인을 불러야 합니다.</p>
+<h2>따라 해보기: 가격은 올랐는데 %R이 내려갔다</h2>
+<p>이상해 보이지만 실제로 일어나는 일입니다.</p>
+<table><tr><th></th><th>14일 최고가</th><th>14일 최저가</th><th>종가</th><th>%R</th></tr><tr><td>어제</td><td>11,000원</td><td>9,000원</td><td>10,500원</td><td>−25</td></tr><tr><td>오늘</td><td>11,000원</td><td>10,000원</td><td>10,600원</td><td>−40</td></tr></table>
+<p>오늘 100원 올랐습니다. 그런데 %R은 −25에서 −40으로 나빠졌어요. 왜일까요. 오늘이 되면서 <b>14일 전에 있던 9,000원짜리 바닥이 계산에서 빠져나갔기</b> 때문입니다. 지하가 9,000원에서 10,000원으로 올라오니까, 같은 층에 서 있어도 바닥에 가까워진 거예요.</p>
+<p>그러니 %R이 갑자기 움직였는데 오늘 가격은 별일이 없었다면, 오늘 뉴스를 찾지 말고 <b>2주 전 차트를 보세요.</b> 답이 거기 있을 때가 많습니다. 이건 스토캐스틱, 돈치안, 아룬처럼 '며칠 중 최고, 최저'를 쓰는 지표 전부에 해당하는 이야기예요.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 스토캐스틱이랑 %R 중에 하나만 고르면요?</b></p>
+<p>다듬어진 게 보기 편하면 스토캐스틱, 빠른 게 좋으면 %R입니다. 처음이면 스토캐스틱이 낫습니다. 설명도 많고 덜 어지러워요.</p>
+<p><b>Q. 왜 굳이 마이너스예요?</b></p>
+<p>옥상을 0으로 놓고 내려온 만큼을 쟀기 때문입니다. 앱에 따라 플러스로 바꿔서 보여주는 곳도 있으니 0이 위인지 아래인지 먼저 확인하세요.</p>
+<p><b>Q. 기간을 늘리면 좋아지나요?</b></p>
+<p>덜 정신없어집니다. 대신 의미가 '2주 중'에서 '두 달 중'으로 바뀌어요. 내가 보통 얼마나 오래 들고 있는지에 맞추면 됩니다.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>과매도를 '싸다'로 번역하는 것.</b> 싼 게 아니라 낮은 겁니다. 8,303도 과매도였어요.</li><li><b>스토캐스틱과 같이 켜고 근거가 두 개라고 세는 것.</b> 하나입니다.</li><li><b>−20과 −80을 스칠 때마다 반응하는 것.</b> 코스피에서도 1년에 서른 번 넘게 뜹니다.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>차트에 스토캐스틱(기간 14, 다듬기 1과 1)과 윌리엄스 %R(14)을 위아래로 같이 켜보세요. 똑같은 모양이 나옵니다. 그다음 지금 켜둔 다른 지표들도 둘씩 짝지어 비교해보세요. 쌍둥이가 또 나오면 하나를 끄세요. 화면이 넓어지고, 내가 가진 근거가 진짜로 몇 개인지 알게 됩니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Williams %R (Wikipedia) <a href="https://en.wikipedia.org/wiki/Williams_%25R" rel="nofollow">https://en.wikipedia.org/wiki/Williams_%25R</a></li><li>Larry Williams 인터뷰 (Benzinga) <a href="https://feeds2.benzinga.com/markets/futures/10/06/321532/making-millions-with-commodities-benzinga-s-exclusive-interview-with-la" rel="nofollow">https://feeds2.benzinga.com/markets/futures/10/06/321532/making-millions-with-commodities-benzinga-s-exclusive-interview-with-la</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 23편 돈치안 채널 <a href="https://kimbusae.com/blog/indicator-23-donchian/" rel="nofollow">https://kimbusae.com/blog/indicator-23-donchian/</a></li><li>다음 편: 25편 모멘텀 <a href="https://kimbusae.com/blog/indicator-25-momentum/" rel="nofollow">https://kimbusae.com/blog/indicator-25-momentum/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

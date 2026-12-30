@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>켈트너 채널, 2017년에도 2026년에도 안 찢어진 봉투 [보조지표 22편] | 김부새 · 검수지표</title>
+<meta name="description" content="켈트너 채널은 하루 흔들림(ATR)만큼 폭을 벌리는 봉투다. 시장이 거칠어지면 저절로 넓어진다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-22-keltner/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="켈트너 채널, 2017년에도 2026년에도 안 찢어진 봉투 [보조지표 22편]">
+<meta property="og:description" content="켈트너 채널은 하루 흔들림(ATR)만큼 폭을 벌리는 봉투다. 시장이 거칠어지면 저절로 넓어진다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-22-keltner/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-22-keltner/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "켈트너 채널, 2017년에도 2026년에도 안 찢어진 봉투 [보조지표 22편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-22-keltner/",
+  "description": "켈트너 채널은 하루 흔들림(ATR)만큼 폭을 벌리는 봉투다. 시장이 거칠어지면 저절로 넓어진다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-22-keltner/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>켈트너 채널, 2017년에도 2026년에도 안 찢어진 봉투 [보조지표 22편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 켈트너 채널은 하루 흔들림(ATR)만큼 폭을 벌리는 봉투다. 시장이 거칠어지면 저절로 넓어진다.<br>2. 5% 고정 엔벨로프는 2017년에 99.2%를 담다가 2026년엔 44.9%만 담았다. 켈트너는 69.7%와 67.9%로 거의 그대로였다.<br>3. 볼린저밴드가 켈트너 안으로 쏙 들어가면 '스퀴즈'라고 부른다. 폭발한다는 말이 많지만 코스피에서는 반반이었다.</blockquote>
+<p>12편 엔벨로프에서 봉투가 찢어지는 걸 봤습니다. 20일선 위아래 5%라는 봉투가 2017년에는 거의 모든 날을 담았는데, 올해는 절반도 못 담았어요. 봉투가 나빠진 게 아니라 시장이 커졌는데 봉투 크기가 그대로였던 게 문제였죠.</p>
+<p>그럼 <b>시장이 커지면 봉투도 알아서 커지게</b> 만들면 되잖아요. 그 생각이 켈트너 채널입니다.</p>
+<h2>유래: 곡물 트레이더의 열흘짜리 규칙</h2>
+<p><b>체스터 켈트너</b>는 시카고의 곡물 트레이더였습니다. 1960년에 낸 책 『How to Make Money in Commodities』에서 열흘짜리 이동평균선 위아래로 하루 가격 폭의 평균만큼 띠를 두르는 규칙을 소개했어요. 볼린저밴드가 나오기 20년도 더 전입니다.</p>
+<p>지금 우리가 앱에서 보는 모양은 1980년대에 <b>린다 라쉬키</b>가 고친 버전으로 알려져 있어요. 가운데 선을 지수이동평균으로 바꾸고, 폭을 ATR로 바꿨습니다. 켈트너라는 이름은 그대로 남았고요.</p>
+<h2>원리: 가운데 선 하나, ATR 두 개</h2>
+<ul><li>가운데 선 = 20일 지수이동평균</li><li>위쪽 선 = 가운데 + ATR × 2</li><li>아래쪽 선 = 가운데 − ATR × 2</li></ul>
+<p>(ATR은 하루 흔들림의 평균입니다. 16편에서 길게 다뤘어요. 여기서는 10일짜리를 썼습니다.)</p>
+<p>12월 29일 코스피로 직접 해볼게요. 20일 지수이동평균은 5,194.55, ATR(10일)은 166.28입니다.</p>
+<ul><li>위쪽 = 5,194.55 + 332.56 = <b>5,527</b></li><li>아래쪽 = 5,194.55 − 332.56 = <b>4,862</b></li></ul>
+<p>종가 5,238은 가운데 선 바로 위예요. 통로 한복판에 서 있습니다.</p>
+<h2>봉투 세 개를 나란히 놓으면</h2>
+<p>세 지표가 정말 비슷하게 생겼습니다. 차이는 딱 하나, <b>폭을 뭘로 정하는지</b>예요.</p>
+<table><tr><th>지표</th><th>폭을 정하는 재료</th><th>성격</th></tr><tr><td>엔벨로프 (12편)</td><td>내가 정한 %</td><td>안 변한다. 내가 바꿔야 한다</td></tr><tr><td>볼린저밴드 (3편)</td><td>종가가 흩어진 정도</td><td>확 넓어지고 확 좁아진다</td></tr><tr><td>켈트너</td><td>하루에 움직이는 폭</td><td>천천히 부드럽게 변한다</td></tr></table>
+<p>볼린저밴드는 하루만 크게 튀어도 밴드가 나팔처럼 벌어집니다. 켈트너는 그럴 때도 조금만 넓어져요. 그래서 밴드가 울렁거리지 않아 보기 편합니다.</p>
+<h2>켜는 법</h2>
+<p>'켈트너 채널'이나 'Keltner Channels'를 추가합니다. 설정이 세 개예요. 가운데 선 기간 20, ATR 기간 10(앱에 따라 14나 20), 배수 2(앱에 따라 1.5). 앱마다 기본값이 달라서 <b>친구 화면과 선 위치가 다를 수 있습니다.</b> 비교할 때는 설정부터 맞추세요.</p>
+<h2>실제로 재봤습니다: 이번엔 안 찢어졌다</h2>
+<img src="01.jpg" alt="2026년 코스피 켈트너채널" loading="lazy">
+<table><tr><th></th><th>엔벨로프 5% 안에서 끝난 날</th><th>켈트너 안에서 끝난 날</th></tr><tr><td>2017년</td><td>99.2%</td><td>69.7%</td></tr><tr><td>2026년</td><td>44.9%</td><td><b>67.9%</b></td></tr></table>
+<p>2017년의 하루 흔들림은 0.77%, 2026년은 4.31%였습니다(16편). 시장이 다섯 배 넘게 거칠어졌는데 켈트너가 담은 비율은 거의 그대로예요. 폭이 어떻게 변했는지 보면 이유가 나옵니다. 위아래 폭이 2017년에는 가운데 선의 3.2%였는데, 2026년에는 17.4%까지 벌어졌어요. <b>봉투가 시장을 따라 컸습니다.</b></p>
+<p>26년 전체로는 77.6%가 안에서 끝났고, 위로 나간 날이 14.9%, 아래로 나간 날이 7.5%였습니다. 위로 나간 날이 두 배쯤 많아요. 코스피가 26년 동안 길게 보면 올랐기 때문입니다.</p>
+<h3>밖으로 나가면 어떻게 됐을까</h3>
+<table><tr><th>신호</th><th>횟수</th><th>20거래일 뒤 평균</th><th>오른 비율</th></tr><tr><td>위쪽 선을 처음 넘은 날</td><td>241번</td><td>+1.45%</td><td>61.0%</td></tr><tr><td>아래쪽 선을 처음 깬 날</td><td>181번</td><td>+1.56%</td><td>65.7%</td></tr><tr><td>평소</td><td></td><td>+0.74%</td><td>56.5%</td></tr></table>
+<p>재밌는 결과입니다. 위로 나가도 평소보다 좋았고, 아래로 나가도 평소보다 좋았어요. 크게 움직인 뒤에는 한 달 뒤가 조금 나았다는 정도로 읽으면 됩니다. 평균이 평소의 두 배라고 해도 열 번 중 서너 번은 틀렸고요.</p>
+<p>그리고 올해 10월을 보면 이 평균이 얼마나 믿을 게 못 되는지 나옵니다. <b>10월 12일부터 26일까지 코스피는 11거래일 내내 아래쪽 선 밖에서 끝났어요.</b> 첫날 "아래로 나갔으니 반등"이라고 샀다면 6,384에 산 거고, 한 달 반 뒤 지수는 4,698이었습니다.</p>
+<h2>스퀴즈: 봉투 안에 봉투가 들어갈 때</h2>
+<p>켈트너가 요즘 유명한 건 이것 때문입니다. 트레이더 <b>존 카터</b>가 널리 알린 방법으로, 볼린저밴드와 켈트너 채널을 같이 켜요. (이때는 켈트너 배수를 1.5로 줄입니다.)</p>
+<p>볼린저밴드는 확확 변하고 켈트너는 천천히 변한다고 했죠. 그래서 시장이 아주 조용해지면 볼린저밴드가 켈트너 <b>안으로</b> 쏙 들어갑니다. 이걸 스퀴즈, 쥐어짜였다고 불러요. 그러다 볼린저밴드가 다시 밖으로 나오면 "용수철이 튕겼다"고 합니다.</p>
+<p>그럴듯하죠. 세어봤습니다.</p>
+<ul><li>스퀴즈였던 날은 전체의 2.5%. 정말 드뭅니다.</li><li>풀린 횟수는 26년 동안 48번</li><li>풀린 뒤 20거래일 뒤 오른 비율 <b>50.0%</b>, 평균 −0.62%</li><li>풀릴 때 가격이 가운데 선 위였던 20번만 골라도 오른 비율 50.0%</li></ul>
+<p><b>동전 던지기였습니다.</b> 코스피에는 그렇게 조용한 날 자체가 드물어서 48번이라는 숫자도 적어요. 개별 종목이나 분봉에서는 다를 수 있습니다. 그래도 '스퀴즈 = 폭등 직전'이라는 말을 코스피에 갖다 대면 안 맞는다는 건 분명해요.</p>
+<p>올해 딱 한 번 있었습니다. 9월 22일, 7,018에서 풀렸고 방향도 위쪽이었어요. 석 주 뒤부터 무너졌습니다.</p>
+<h2>쓸 만한 자리: 추세의 온도계</h2>
+<p>켈트너는 "어디서 튕길까"보다 <b>"어느 쪽 벽에 붙어 걷고 있나"</b>를 보는 데 어울립니다.</p>
+<ul><li>위쪽 절반에서만 놀고 있다: 오르는 힘이 있는 중</li><li>위쪽 선 밖을 자꾸 나간다: 아주 센 중. 올해 1월은 21거래일이 전부 그랬어요</li><li>가운데 선을 넘었다 내렸다: 방향이 없는 중. 지금 12월이 여기예요</li><li>아래쪽 절반에서만 논다: 내리는 힘이 있는 중</li></ul>
+<h2>따라 해보기: 하루가 크게 튀면 세 봉투는 어떻게 변할까</h2>
+<p>20일 내내 10,000원 근처에서 하루 200원씩 움직이던 종목이 오늘 갑자기 11,000원으로 뛰었다고 해볼게요. 오늘의 하루 폭은 1,000원입니다.</p>
+<ul><li><b>5% 엔벨로프</b>: 가운데 선이 조금 올라 10,050원쯤. 폭은 여전히 5%라 위쪽 선은 약 10,550원. <b>봉투는 꿈쩍도 안 했습니다.</b></li><li><b>켈트너</b>: 하루 폭의 평균이 200원에서 (200 × 9 + 1,000) ÷ 10 = 280원으로 커집니다. 2배면 위아래 560원. 전에는 400원이었으니 <b>조금 넓어졌어요.</b></li><li><b>볼린저밴드</b>: 종가가 거의 안 흩어져 있다가 하나가 1,000원 튀었으니 흩어진 정도가 몇 배로 뜁니다. <b>나팔처럼 벌어져요.</b></li></ul>
+<p>오늘 가격 11,000원은 셋 다 밖입니다. 다만 며칠 뒤가 달라요. 볼린저밴드는 그 하루가 20일 동안 남아서 계속 넓고, 켈트너는 며칠 조용하면 금방 다시 좁아집니다. 하루짜리 소동에 오래 휘둘리기 싫으면 켈트너, 소동이 있었다는 걸 확실히 보고 싶으면 볼린저밴드가 어울립니다.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 볼린저밴드랑 둘 중 하나만 쓴다면요?</b></p>
+<p>흔들림이 커지고 작아지는 걸 보고 싶으면 볼린저밴드, 추세가 이어지는지를 편하게 보고 싶으면 켈트너입니다. 스퀴즈를 볼 게 아니라면 둘 다 켤 필요는 없어요.</p>
+<p><b>Q. 배수는 1.5와 2 중에 뭐가 맞아요?</b></p>
+<p>맞는 숫자는 없습니다. 좁히면 자주 나가고 넓히면 덜 나가요. 내 종목에서 열 날 중 일고여덟 날이 안에 들어오는 폭이면 보기에 적당합니다.</p>
+<p><b>Q. 위쪽 선에 닿으면 팔아요?</b></p>
+<p>코스피에서는 처음 넘은 뒤 한 달이 평소보다 좋았습니다. 닿았다는 것만으로 팔 이유는 안 돼요.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>스퀴즈를 폭등 예고로 읽는 것.</b> 방향은 안 알려줍니다. 코스피에서는 반반이었어요.</li><li><b>ATR 기간과 배수를 자꾸 바꾸는 것.</b> 지난 차트에 딱 맞는 설정은 언제나 찾을 수 있습니다.</li><li><b>밖으로 나갔다고 바로 되돌아올 거라 믿는 것.</b> 올해 1월과 10월에는 몇 주씩 밖에서 살았습니다.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내 종목에 5% 엔벨로프와 켈트너 채널을 같이 켜고 1년 치를 보세요. 엔벨로프 밖으로 나간 날과 켈트너 밖으로 나간 날을 비교해보세요. 엔벨로프는 자주 찢어지는데 켈트너는 멀쩡하다면, 놀란 건 시장이 아니라 내가 정한 5%였던 겁니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Keltner Channels (StockCharts) <a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/keltner-channels" rel="nofollow">https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/keltner-channels</a></li><li>TTM Squeeze (Barchart) <a href="https://www.barchart.com/education/technical-indicators/ttm_squeeze" rel="nofollow">https://www.barchart.com/education/technical-indicators/ttm_squeeze</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 21편 VWAP <a href="https://kimbusae.com/blog/indicator-21-vwap/" rel="nofollow">https://kimbusae.com/blog/indicator-21-vwap/</a></li><li>다음 편: 23편 돈치안 채널 <a href="https://kimbusae.com/blog/indicator-23-donchian/" rel="nofollow">https://kimbusae.com/blog/indicator-23-donchian/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

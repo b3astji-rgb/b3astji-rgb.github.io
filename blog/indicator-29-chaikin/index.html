@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>차이킨 머니플로우, 하루 중 어디서 끝났는지가 거래량보다 솔직하다 [보조지표 29편] | 김부새 · 검수지표</title>
+<meta name="description" content="차이킨은 올랐는지 내렸는지를 안 본다. 하루의 고가와 저가 사이에서 종가가 어디쯤인지를 본다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-29-chaikin/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="차이킨 머니플로우, 하루 중 어디서 끝났는지가 거래량보다 솔직하다 [보조지표 29편]">
+<meta property="og:description" content="차이킨은 올랐는지 내렸는지를 안 본다. 하루의 고가와 저가 사이에서 종가가 어디쯤인지를 본다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-29-chaikin/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-29-chaikin/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "차이킨 머니플로우, 하루 중 어디서 끝났는지가 거래량보다 솔직하다 [보조지표 29편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-29-chaikin/",
+  "description": "차이킨은 올랐는지 내렸는지를 안 본다. 하루의 고가와 저가 사이에서 종가가 어디쯤인지를 본다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-29-chaikin/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>차이킨 머니플로우, 하루 중 어디서 끝났는지가 거래량보다 솔직하다 [보조지표 29편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 차이킨은 올랐는지 내렸는지를 안 본다. 하루의 고가와 저가 사이에서 종가가 어디쯤인지를 본다.<br>2. 오늘 내렸어도 고가 근처에서 끝났으면 산 쪽으로 친다. 코스피에서 이런 날이 26년 동안 121번 있었다.<br>3. CMF가 플러스일 때 60거래일 뒤 평균 +2.90%, 마이너스일 때 +1.07%였다. 한 달 단위로는 거꾸로였다.</blockquote>
+<p>같은 −1%라도 두 가지가 있습니다.</p>
+<p>아침에 −4%로 출발해서 하루 종일 기어올라 −1%로 끝난 날. 아침에 +2%로 출발해서 줄줄 새다가 −1%로 끝난 날.</p>
+<p>뉴스에는 둘 다 '1% 하락'으로 나옵니다. 11편 OBV도 둘을 똑같이 '내린 날'로 쳐요. 그런데 하루를 지켜본 사람은 알죠. 완전히 다른 날이라는 걸. <b>마크 차이킨</b>은 그 차이를 숫자로 만들고 싶었습니다.</p>
+<h2>유래: 월가 토박이의 답</h2>
+<p>마크 차이킨은 1965년에 증권 중개인으로 시작해서 옵션 부서를 이끌고, 나중에는 자기 회사까지 만든 사람입니다. 이 사람이 만든 도구 세 개가 지금 앱에 나란히 있어요.</p>
+<ul><li><b>누적분배선(A/D Line)</b>: 하루하루의 점수를 계속 쌓은 선</li><li><b>차이킨 오실레이터</b>: 그 선의 빠른 평균과 느린 평균의 차이</li><li><b>차이킨 머니플로우(CMF)</b>: 최근 21일(앱에 따라 20일)의 점수를 거래량으로 나눈 값</li></ul>
+<p>이름은 셋인데 재료는 하나예요. 이 편에서는 그 재료부터 봅니다.</p>
+<h2>원리: 종가의 자리</h2>
+<p>하루 점수 = ((종가 − 저가) − (고가 − 종가)) ÷ (고가 − 저가)</p>
+<p>어려워 보이지만 뜻은 쉽습니다. 고가에서 끝나면 <b>+1</b>, 저가에서 끝나면 <b>−1</b>, 딱 가운데면 <b>0</b>.</p>
+<p>12월 29일 코스피로 해볼게요. 고가 5,239.77, 저가 5,172.13, 종가 5,238.44.</p>
+<ul><li>종가 − 저가 = 66.31</li><li>고가 − 종가 = 1.33</li><li>(66.31 − 1.33) ÷ 67.64 = <b>+0.96</b></li></ul>
+<p>거의 제일 높은 데서 끝났습니다. 이 점수에 그날 거래량을 곱한 게 하루치 '돈의 방향'이에요. 이걸 21일 동안 더해서 21일 거래량으로 나누면 CMF가 됩니다. −1에서 +1 사이를 움직여요.</p>
+<h3>극적인 날 두 개</h3>
+<ul><li><b>6월 23일</b>: 코스피가 9.99% 빠진 날. 저가가 8,203.84, 종가도 8,203.84. <b>점수 −1.</b> 하루 중 제일 낮은 데서 문이 닫혔습니다. 마지막까지 산 사람이 밀린 날이에요.</li><li><b>7월 31일</b>: 17.91% 오른 날. 고가 6,630.77, 종가 6,595.45. <b>점수 +0.93.</b> 끝까지 사는 쪽이 이겼습니다.</li></ul>
+<h2>켜는 법</h2>
+<p>'차이킨 머니플로우', 'CMF', '차이킨 오실레이터', '누적분배선' 중에 앱에 있는 걸 켭니다. 처음이면 CMF가 제일 읽기 쉬워요.</p>
+<ul><li><b>0 위</b>: 최근 한 달, 하루의 위쪽에서 끝난 거래가 많았다</li><li><b>0 아래</b>: 하루의 아래쪽에서 끝난 거래가 많았다</li><li><b>±0.2 밖</b>: 한쪽으로 꽤 치우쳤다</li></ul>
+<h2>실제로 재봤습니다</h2>
+<img src="01.jpg" alt="2026년 코스피 차이킨" loading="lazy">
+<p>코스피에서 CMF가 0 위였던 날이 69.5%입니다. 열 날 중 일곱 날이 플러스예요. 지수가 하루의 위쪽에서 끝나는 버릇이 있는 거죠. 그러니 <b>0 위라는 것만으로는 특별한 게 없습니다.</b></p>
+<table><tr><th>상태</th><th>20거래일 뒤 평균</th><th>60거래일 뒤 평균</th><th>60거래일 뒤 오른 비율</th></tr><tr><td>CMF 0 위</td><td>+0.56%</td><td><b>+2.90%</b></td><td>61.7%</td></tr><tr><td>CMF 0 아래</td><td>+1.16%</td><td><b>+1.07%</b></td><td>53.7%</td></tr><tr><td>평소</td><td>+0.74%</td><td>+2.35%</td><td>59.3%</td></tr></table>
+<p>한 달과 석 달의 답이 다릅니다. 한 달 뒤에는 마이너스였던 쪽이 나았고(많이 밀린 뒤의 반등), 석 달 뒤에는 플러스였던 쪽이 나았어요. <b>짧게는 반등, 길게는 사는 힘.</b> 둘 다 말이 되는 이야기라서 더 조심해야 합니다. 어느 쪽이 나와도 그럴듯하게 설명할 수 있거든요. 날짜들이 붙어 있어서 진짜 독립된 횟수는 훨씬 적기도 하고요.</p>
+<p>차이킨 오실레이터도 세어봤어요. 0을 위로 넘은 날 371번의 20거래일 뒤 평균은 +0.53%, 아래로 간 날 370번은 +0.57%. <b>똑같았습니다.</b> 1년에 14번씩 신호를 주는데 신호가 아니었던 거예요.</p>
+<h3>내렸는데 산 쪽이 이긴 날</h3>
+<p>이 지표만의 재주를 하나 세어봤습니다. 지수는 내렸는데 하루의 제일 위쪽(점수 0.8 이상)에서 끝난 날. 26년 동안 <b>121번</b> 있었어요. 1년에 네다섯 번입니다. OBV는 이런 날을 '팔았다'고 적고, 차이킨은 '샀다'고 적습니다. 두 지표가 다른 말을 하면 이런 날이 섞여 있는지 찾아보세요.</p>
+<h2>큰 구멍 하나: 밤사이 점프</h2>
+<p>차이킨의 점수에는 <b>어제 가격이 안 들어갑니다.</b> 오늘의 고가, 저가, 종가만 봐요.</p>
+<p>그래서 이런 일이 생깁니다. 어제 10,000원에 끝난 종목이 악재로 오늘 7,000원에 출발해서 7,200원에 끝났다고 해볼게요. 하루 안에서는 위쪽에서 끝났으니 점수는 +1에 가깝습니다. 28%를 맞았는데 지표는 "돈이 들어왔다"고 해요. 16편 ATR이 일부러 어제 종가를 넣었던 이유가 이겁니다. 차이킨에는 그게 없어요.</p>
+<p>우리나라 시장은 밤사이 미국 시장을 보고 아침에 뛰는 일이 많아서 이 구멍이 더 큽니다.</p>
+<h2>2026년 코스피로 읽어보기</h2>
+<p><b>1월 말, +0.43.</b> 한 달 내내 하루의 위쪽에서 문을 닫았습니다. 센 장의 모습이에요.</p>
+<p><b>6월 22일 꼭대기, +0.25.</b> 여전히 플러스입니다. 꼭대기라는 티를 전혀 안 냈어요. 다음 날 점수가 −1이었고요.</p>
+<p><b>7월 10일(7,476), 드디어 마이너스.</b> 꼭대기에서 18% 내려온 뒤였습니다.</p>
+<p><b>12월 29일, −0.04.</b> 거의 0입니다. 9일(5,261), 18일(5,150), 22일(5,173)에 새로 마이너스로 내려갔다 올라왔다를 반복했어요. 17편 ADX, 18편 CCI와 똑같이 "방향 없음"이라고 말하고 있습니다.</p>
+<h2>쓸 만한 자리: 오르는데 자꾸 밀리며 끝날 때</h2>
+<p>가격은 올라가는데 CMF가 내려가는 구간을 보세요. 매일 오르긴 하는데 장 끝으로 갈수록 밀린다는 뜻입니다. 아침에 사는 사람은 많은데 오후에 파는 사람도 많은 거예요. 하루 종일 차트를 볼 수 없는 직장인에게는 <b>내가 못 본 오후</b>를 요약해주는 지표라고 생각하면 됩니다.</p>
+<h2>따라 해보기: 같은 −1%, 다른 점수</h2>
+<p>처음에 말한 두 하루를 숫자로 만들어볼게요. 둘 다 어제 종가는 10,000원, 오늘 종가는 9,900원, 거래량은 100만 주입니다.</p>
+<table><tr><th></th><th>기어올라온 날</th><th>줄줄 샌 날</th></tr><tr><td>고가</td><td>9,920원</td><td>10,200원</td></tr><tr><td>저가</td><td>9,600원</td><td>9,880원</td></tr><tr><td>종가</td><td>9,900원</td><td>9,900원</td></tr><tr><td>점수</td><td>(300 − 20) ÷ 320 = <b>+0.88</b></td><td>(20 − 300) ÷ 320 = <b>−0.88</b></td></tr><tr><td>점수 × 거래량</td><td>+88만 주</td><td>−88만 주</td></tr></table>
+<p>뉴스는 똑같이 '1% 하락'인데 차이킨에는 176만 주만큼 벌어집니다. OBV라면 둘 다 −100만 주로 적었을 거예요.</p>
+<p>기어올라온 날은 아침에 던진 물량을 누가 하루 종일 받았다는 이야기고, 샌 날은 아침에 산 사람들이 오후에 전부 물렸다는 이야기입니다. 이런 날이 하루면 우연인데 <b>일주일 내내 한쪽이면</b> 볼 만합니다. CMF가 21일을 모으는 이유예요.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 'Money Flow'면 MFI랑 같은 건가요?</b></p>
+<p>다릅니다. MFI는 어제보다 올랐는지로 편을 가르고, CMF는 오늘 하루 중 어디서 끝났는지로 가릅니다. 이름이 비슷해서 정말 많이 헷갈려요.</p>
+<p><b>Q. 정말 돈이 들어온 건가요?</b></p>
+<p>아니요. 모든 거래에는 산 사람과 판 사람이 같이 있습니다. '들어왔다'는 비유이고, 실제로 아는 건 종가의 자리와 거래량뿐이에요.</p>
+<p><b>Q. 상한가나 하한가인 날은요?</b></p>
+<p>하루 종일 한 가격이면 고가와 저가가 같아서 나눌 수가 없습니다. 대부분의 앱이 0으로 처리해요. 제일 뜨거운 날이 0점이 되는 셈입니다.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>0 위라고 안심하는 것.</b> 코스피는 원래 열 날 중 일곱 날이 0 위입니다.</li><li><b>악재로 크게 벌어져 출발한 날의 플러스를 믿는 것.</b> 어제 가격을 모르는 지표예요.</li><li><b>오실레이터가 0을 넘을 때마다 사고파는 것.</b> 위로 넘으나 아래로 가나 결과가 같았습니다.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내 종목의 최근 10일 봉을 하나씩 보면서 종가가 위쪽, 가운데, 아래쪽 중 어디였는지만 적어보세요. 숫자는 필요 없습니다. 아래쪽이 일곱 번을 넘는데 가격은 그대로라면, 매일 오후에 누가 팔고 있는 겁니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Marc Chaikin (Wikipedia) <a href="https://en.wikipedia.org/wiki/Marc_Chaikin" rel="nofollow">https://en.wikipedia.org/wiki/Marc_Chaikin</a></li><li>Chaikin Money Flow (Fidelity) <a href="https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/cmf" rel="nofollow">https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/cmf</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 28편 VR <a href="https://kimbusae.com/blog/indicator-28-volume-ratio/" rel="nofollow">https://kimbusae.com/blog/indicator-28-volume-ratio/</a></li><li>다음 편: 30편 슈퍼트렌드 <a href="https://kimbusae.com/blog/indicator-30-supertrend/" rel="nofollow">https://kimbusae.com/blog/indicator-30-supertrend/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

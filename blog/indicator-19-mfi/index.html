@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFI, RSI에 거래량을 섞었더니 반대로 읽어야 했다 [보조지표 19편] | 김부새 · 검수지표</title>
+<meta name="description" content="MFI는 거래량을 섞은 RSI다. 많이 거래된 날의 오르내림을 더 크게 친다. 80과 20이 기준선이다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-19-mfi/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MFI, RSI에 거래량을 섞었더니 반대로 읽어야 했다 [보조지표 19편]">
+<meta property="og:description" content="MFI는 거래량을 섞은 RSI다. 많이 거래된 날의 오르내림을 더 크게 친다. 80과 20이 기준선이다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-19-mfi/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-19-mfi/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "MFI, RSI에 거래량을 섞었더니 반대로 읽어야 했다 [보조지표 19편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-19-mfi/",
+  "description": "MFI는 거래량을 섞은 RSI다. 많이 거래된 날의 오르내림을 더 크게 친다. 80과 20이 기준선이다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-19-mfi/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>MFI, RSI에 거래량을 섞었더니 반대로 읽어야 했다 [보조지표 19편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. MFI는 거래량을 섞은 RSI다. 많이 거래된 날의 오르내림을 더 크게 친다. 80과 20이 기준선이다.<br>2. 코스피에서 MFI가 80을 처음 넘은 84번, 20거래일 뒤 평균은 +2.51%였다. 평소는 +0.74%다.<br>3. RSI만 과열이면 평범했고, MFI까지 같이 과열이면 오히려 더 올랐다. 과열 표시가 힘 표시였던 셈이다.</blockquote>
+<p>4편에서 RSI를 까면서 이런 생각이 들 수 있습니다. "RSI는 거래량을 안 보잖아. 거래량까지 보면 진짜 과열을 잡아내지 않을까?" 똑같은 생각을 한 사람들이 37년 전에 있었습니다. 그래서 나온 게 MFI예요.</p>
+<h2>유래: "거래량을 섞은 RSI"</h2>
+<p><b>진 퀑과 애브럼 수닥</b>이 1989년 3월 『Technical Analysis of Stocks &amp; Commodities』에 발표했습니다. 글 제목부터 솔직해요. '거래량 가중 RSI: 머니 플로우'. 숨길 것도 없이 RSI를 개조한 겁니다.</p>
+<p>Money Flow Index, 우리말로는 자금 흐름 지수라고 옮깁니다. 이름만 들으면 누가 돈을 넣고 뺐는지 알려줄 것 같죠. 그건 아닙니다. 뒤에서 다시 얘기할게요.</p>
+<h2>원리: 많이 산 날에 표를 더 준다</h2>
+<p>RSI는 14일 동안 오른 폭과 내린 폭을 비교합니다. 하루가 한 표예요. MFI는 <b>거래가 많은 날에 표를 더 많이</b> 줍니다.</p>
+<p>1. 하루 대표 가격 = (고가 + 저가 + 종가) ÷ 3</p>
+<p>2. 그날의 돈 = 대표 가격 × 거래량</p>
+<p>3. 대표 가격이 어제보다 올랐으면 '들어온 돈', 내렸으면 '나간 돈'</p>
+<p>4. 14일 동안 들어온 돈과 나간 돈을 각각 더한다</p>
+<p>5. MFI = 들어온 돈 ÷ (들어온 돈 + 나간 돈) × 100</p>
+<p>사흘짜리로 줄여서 해볼게요.</p>
+<table><tr><th>날</th><th>대표 가격</th><th>거래량</th><th>그날의 돈</th></tr><tr><td>월</td><td>10,000원</td><td>기준일</td><td></td></tr><tr><td>화</td><td>10,100원 (올랐다)</td><td>300주</td><td>303만 원 → 들어온 돈</td></tr><tr><td>수</td><td>10,000원 (내렸다)</td><td>100주</td><td>100만 원 → 나간 돈</td></tr></table>
+<p>MFI = 303 ÷ 403 × 100 = <b>75.2</b></p>
+<p>월요일과 수요일의 가격은 똑같습니다. RSI처럼 가격만 보면 100원 오르고 100원 내렸으니 50이에요. 그런데 MFI는 75입니다. 오른 날에 사람이 세 배 많았으니까요. <b>제자리인데도 속은 다르다</b>는 걸 보여주는 거죠.</p>
+<h2>이름에 속지 않기</h2>
+<p>'들어온 돈'이라고 불렀지만, 주식 거래에는 언제나 산 사람과 판 사람이 같이 있습니다. 303만 원어치를 누가 샀으면 303만 원어치를 누가 팔았어요. 그러니까 돈이 들어온 게 아니라 <b>오른 날에 거래가 많았다</b>는 뜻입니다.</p>
+<p>"세력 자금이 들어왔다"를 MFI로 말하는 글이 있으면 한 번 의심하세요. 이 지표 어디에도 누가 샀는지는 안 들어 있습니다.</p>
+<h2>켜는 법</h2>
+<p>'MFI'나 '자금흐름지수'를 추가하고 기간은 14 그대로 둡니다. 0에서 100 사이를 움직이고, 기준선은 RSI의 70과 30보다 바깥인 <b>80과 20</b>이에요. 거래량이 섞이면 값이 더 크게 출렁이기 때문입니다.</p>
+<h2>실제로 재봤습니다: 정반대</h2>
+<img src="01.jpg" alt="2026년 코스피 MFI" loading="lazy">
+<p>2000년 이후 코스피에서 MFI가 80을 넘은 날은 5.0%, 20 아래는 1.4%뿐이었습니다. CCI의 100과는 다르게 진짜로 드문 일이에요. 그래서 뜨면 무섭습니다. 그런데 그 뒤를 보면요.</p>
+<table><tr><th>신호</th><th>횟수</th><th>20거래일 뒤 평균</th><th>오른 비율</th></tr><tr><td>MFI가 80을 처음 넘은 날</td><td>84번</td><td><b>+2.51%</b></td><td>67.9%</td></tr><tr><td>MFI가 20을 처음 깬 날</td><td>30번</td><td>+0.80%</td><td>60.0%</td></tr><tr><td>평소</td><td></td><td>+0.74%</td><td>56.5%</td></tr></table>
+<p>과매수라고 부르는 자리에서 셋 중 둘은 한 달 뒤에 더 올라 있었습니다. 과매도라고 부르는 자리는 평소와 비슷했고요.</p>
+<h3>RSI와 같이 떴을 때</h3>
+<p>제일 궁금했던 걸 세어봤어요. RSI가 70을 처음 넘은 날을 둘로 나눴습니다. 그날 MFI도 80을 넘었는지, 아닌지.</p>
+<table><tr><th>RSI가 70을 넘은 날</th><th>횟수</th><th>20거래일 뒤 평균</th><th>오른 비율</th></tr><tr><td>MFI는 80 아래</td><td>100번</td><td>+1.27%</td><td>52.0%</td></tr><tr><td><b>MFI도 80 위</b></td><td>31번</td><td><b>+3.10%</b></td><td><b>71.0%</b></td></tr></table>
+<p>둘 다 과열이라고 외치면 더 위험할 것 같잖아요. 반대였습니다. 가격만 오른 게 아니라 <b>사람까지 몰려서 오른 것</b>이라 힘이 더 셌던 거예요. 31번이라 많은 숫자는 아니고, 지난해와 올해의 폭등이 섞여 있다는 것도 같이 말해둡니다.</p>
+<h2>2026년 코스피로 읽어보기</h2>
+<p><b>1월 19일, MFI 94.3.</b> 올해 최고입니다. 이날 놀라서 내린 사람은 반년 뒤 9,115를 못 봤어요. 1월 8일(4,552)에 80을 넘은 뒤 올해 80 위에 있던 날이 32일이나 됩니다.</p>
+<p><b>5월 11일 94.2, 6월 22일 63.0.</b> 이게 볼 만합니다. 5월 11일에 지수는 7,822였고 6월 22일엔 9,115였어요. 지수는 훨씬 높은데 MFI는 확 낮습니다. 4편 RSI에서도 같은 날짜로 같은 모양이 나왔죠(83.9 → 66.6). 거래량을 섞으니 차이가 더 크게 벌어졌습니다. 7편에서 본 것처럼 꼭대기로 갈수록 거래량이 줄고 있었거든요.</p>
+<p>그런데 여기서도 똑같이 조심해야 합니다. 이건 <b>끝나고 나서</b> 6월 22일이 꼭대기였다는 걸 알기 때문에 예뻐 보이는 거예요. 5월 말에도 이미 MFI는 낮아지고 있었고, 그때 내렸다면 9,115까지 한 번 더 구경해야 했습니다.</p>
+<p><b>10월 23일(5,550), 올해 처음으로 20 아래.</b> 드디어 공포의 바닥인가 싶지만, 한 달 뒤 4,698이었습니다.</p>
+<h2>쓸 만한 자리: 신고가의 속 확인</h2>
+<p>신고가가 났을 때 MFI가 같이 높은지 보는 것. 이게 제일 쓸모 있습니다.</p>
+<ul><li>신고가 + MFI도 높음: 사람이 같이 오르고 있다</li><li>신고가 + MFI는 낮아짐: 오르긴 하는데 몰려드는 사람이 줄고 있다</li></ul>
+<p>뒤쪽이라고 바로 떨어지는 건 아니에요. <b>"왜 줄었지?"를 한번 찾아볼 이유</b>가 생긴 정도입니다.</p>
+<h2>따라 해보기: 신고가 두 개의 속</h2>
+<p>어떤 종목이 한 달 간격으로 신고가를 두 번 냈다고 해볼게요. 최근 14일을 줄여서 봅니다.</p>
+<table><tr><th></th><th>첫 번째 신고가</th><th>두 번째 신고가</th></tr><tr><td>가격</td><td>12,000원</td><td>13,000원</td></tr><tr><td>오른 날의 돈 합계</td><td>80억 원</td><td>45억 원</td></tr><tr><td>내린 날의 돈 합계</td><td>20억 원</td><td>30억 원</td></tr><tr><td>MFI</td><td>80</td><td>60</td></tr></table>
+<p>가격만 보면 두 번째가 더 좋아 보입니다. 그런데 속을 보면 오른 날에 오간 돈이 거의 반으로 줄었고, 내린 날에 오간 돈은 늘었어요. <b>더 비싼 값에, 더 적은 사람이</b> 올려놓은 신고가입니다.</p>
+<p>그렇다고 바로 판다? 아니요. 올해 5월에 이미 비슷한 그림이 나왔고 지수는 한 달 넘게 더 갔습니다. 할 일은 이 정도예요. 새로 더 사지는 않기, 틀렸다고 인정할 가격을 하나 정해두기. 의심은 행동을 줄이는 데 쓰면 값이 쌉니다.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. RSI 대신 MFI를 쓰면 되나요?</b></p>
+<p>둘은 많이 닮았습니다. 코스피에서 상관관계가 0.76이었어요. 둘 다 켤 필요는 없고, 거래량을 이미 따로 보고 있다면 RSI로 충분합니다.</p>
+<p><b>Q. 거래량이 아주 적은 종목에도 되나요?</b></p>
+<p>권하지 않습니다. 하루에 몇 번 거래되는 종목은 큰 주문 하나에 값이 휙 움직입니다.</p>
+<p><b>Q. OBV랑은 뭐가 달라요?</b></p>
+<p>11편 OBV는 처음부터 지금까지 계속 쌓고, MFI는 최근 14일만 봅니다. OBV는 긴 이야기, MFI는 이번 달 이야기예요.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>80을 매도로 외우는 것.</b> 코스피에서는 반대 결과였습니다.</li><li><b>'자금 유입'이라는 말을 그대로 믿는 것.</b> 누가 샀는지는 모르는 지표입니다.</li><li><b>다이버전스를 날짜까지 믿는 것.</b> 힘이 줄어드는 건 보이지만 언제 꺾이는지는 안 보입니다.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>내 종목에서 RSI가 70을 넘었던 날을 세 번만 찾아보세요. 그날 MFI가 80을 넘었는지 안 넘었는지 적고, 한 달 뒤 가격을 옆에 쓰세요. 사람이 같이 몰렸던 때와 가격만 올랐던 때가 다르게 흘러갔는지 보입니다.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Money Flow Index (TA-Lib) <a href="https://ta-lib.org/functions/mfi" rel="nofollow">https://ta-lib.org/functions/mfi</a></li><li>Money Flow Index (StockCharts) <a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/money-flow-index-mfi" rel="nofollow">https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/money-flow-index-mfi</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 18편 CCI <a href="https://kimbusae.com/blog/indicator-18-cci/" rel="nofollow">https://kimbusae.com/blog/indicator-18-cci/</a></li><li>다음 편: 20편 파라볼릭 SAR <a href="https://kimbusae.com/blog/indicator-20-parabolic-sar/" rel="nofollow">https://kimbusae.com/blog/indicator-20-parabolic-sar/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

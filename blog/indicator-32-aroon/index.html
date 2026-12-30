@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아룬, 신고가를 본 지 며칠 됐는지 세는 지표 [보조지표 32편] | 김부새 · 검수지표</title>
+<meta name="description" content="아룬은 가격이 아니라 날짜를 본다. 최고가가 며칠 전이었는지, 최저가가 며칠 전이었는지만 센다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-32-aroon/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="아룬, 신고가를 본 지 며칠 됐는지 세는 지표 [보조지표 32편]">
+<meta property="og:description" content="아룬은 가격이 아니라 날짜를 본다. 최고가가 며칠 전이었는지, 최저가가 며칠 전이었는지만 센다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-32-aroon/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-32-aroon/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "아룬, 신고가를 본 지 며칠 됐는지 세는 지표 [보조지표 32편]",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-32-aroon/",
+  "description": "아룬은 가격이 아니라 날짜를 본다. 최고가가 며칠 전이었는지, 최저가가 며칠 전이었는지만 센다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/indicator-32-aroon/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>아룬, 신고가를 본 지 며칠 됐는지 세는 지표 [보조지표 32편]</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 아룬은 가격이 아니라 날짜를 본다. 최고가가 며칠 전이었는지, 최저가가 며칠 전이었는지만 센다.<br>2. 아룬 업이 70 위, 다운이 30 아래일 때 60거래일 뒤 평균은 +3.80%로 평소의 +2.35%보다 높았다.<br>3. 둘 다 50 아래면 아무 일도 없는 시장이다. 그 뒤 한 달은 평균 −0.37%로 제일 지루했다.</blockquote>
+<p>헤어진 사람을 얼마나 잊었는지 알고 싶으면 얼마나 좋아했는지를 물을 게 아니라 <b>마지막으로 생각난 게 며칠 전인지</b>를 물으면 됩니다. 어제면 아직이고, 한 달 전이면 이제 괜찮은 거죠.</p>
+<p>아룬이 딱 이렇습니다. 얼마나 올랐는지는 안 물어요. <b>마지막 신고가가 며칠 전이었냐</b>고 묻습니다.</p>
+<h2>유래: 새벽빛</h2>
+<p><b>투샤르 찬드</b>가 1995년에 만들었습니다. 이름 '아룬(Aroon)'은 산스크리트어로 <b>새벽의 첫 빛</b>이라는 뜻이라고 해요. 추세가 시작되는 순간, 해가 뜨기 직전의 빛을 잡고 싶었던 겁니다. 이 시리즈에서 이름이 제일 예쁜 지표예요.</p>
+<p>발상도 새롭습니다. 다른 지표들은 거의 다 가격의 높이로 계산하는데, 아룬은 <b>시간</b>으로 계산합니다. 재료가 다르니 다른 이야기를 할 가능성이 있어요.</p>
+<h2>원리: 달력만 있으면 된다</h2>
+<p>25일을 본다고 하면,</p>
+<ul><li><b>아룬 업</b> = (25 − 최고가가 나온 지 며칠) ÷ 25 × 100</li><li><b>아룬 다운</b> = (25 − 최저가가 나온 지 며칠) ÷ 25 × 100</li></ul>
+<p>오늘이 최고가면 100, 25일 전이 최고가였으면 0입니다. 매일 신고가가 나오면 100에 붙어 있고, 신고가가 끊기면 <b>하루에 4씩</b> 떨어져요. 냉장고 속 우유 같습니다. 새 우유를 안 사면 날짜는 저절로 지나가요.</p>
+<p>12월 29일 코스피를 볼게요.</p>
+<ul><li>최근 최고가는 12월 4일의 5,682.55. 16거래일 전 → (25 − 16) ÷ 25 × 100 = <b>36</b></li><li>최근 최저가는 11월 23일의 4,586.80(장중). 25거래일 전 → <b>0</b></li></ul>
+<p>업도 36, 다운도 0. 신고가를 본 지도 꽤 됐고, 신저가를 본 지는 더 오래됐습니다. <b>오르지도 내리지도 않은 한 달</b>이라는 뜻이에요.</p>
+<p>(최저 종가는 11월 25일인데 장중 최저가는 11월 23일이라 날짜가 다릅니다. 아룬은 보통 장중 고가와 저가를 씁니다.)</p>
+<h2>켜는 법</h2>
+<p>'아룬', 'Aroon'을 추가합니다. 기간은 25나 14예요. 선이 두 개 나옵니다. 둘의 차이를 하나로 그린 '아룬 오실레이터'도 있어요.</p>
+<ul><li><b>업 70 위, 다운 30 아래</b>: 오르는 추세</li><li><b>다운 70 위, 업 30 아래</b>: 내리는 추세</li><li><b>둘 다 50 아래</b>: 추세 없음</li><li><b>두 선이 교차</b>: 분위기가 바뀌는 중일 수 있다</li></ul>
+<h2>실제로 재봤습니다</h2>
+<img src="01.jpg" alt="2026년 코스피 아룬" loading="lazy">
+<table><tr><th>상태</th><th>전체에서 차지하는 비율</th><th>20거래일 뒤 평균</th><th>60거래일 뒤 평균</th></tr><tr><td>오르는 추세 (업 70↑, 다운 30↓)</td><td>32.2%</td><td>+1.24%</td><td><b>+3.80%</b></td></tr><tr><td>내리는 추세 (다운 70↑, 업 30↓)</td><td>17.3%</td><td>+0.79%</td><td>+1.37%</td></tr><tr><td>추세 없음 (둘 다 50↓)</td><td>11.8%</td><td><b>−0.37%</b></td><td>+2.14%</td></tr><tr><td>평소</td><td></td><td>+0.74%</td><td>+2.35%</td></tr></table>
+<p>이름값을 어느 정도 했습니다. 신고가를 최근에 봤고 신저가는 본 지 오래된 상태의 뒤가 제일 좋았어요. 60거래일 뒤 오른 비율도 64.3%로 평소(59.3%)보다 높았고요.</p>
+<p>23편 돈치안에서 본 것과 같은 이야기입니다. <b>신고가 근처가 무서운 자리가 아니라 평소보다 나은 자리였다.</b> 두 지표가 다른 길로 같은 곳에 왔어요. 다만 17편 ADX에서도 말했듯 며칠씩 붙어 있는 날들을 센 거라, 2,138일이 2,138번의 실험은 아닙니다.</p>
+<p>'둘 다 50 아래'의 한 달이 마이너스인 것도 눈에 띕니다. 17편에서 ADX가 20 아래일 때도 −0.12%로 제일 나빴죠. 코스피에서는 <b>재미없는 자리가 정말로 재미없었습니다.</b></p>
+<h3>교차 신호는?</h3>
+<table><tr><th>신호</th><th>횟수</th><th>20거래일 뒤 평균</th><th>오른 비율</th></tr><tr><td>업이 다운을 위로</td><td>122번</td><td>+1.02%</td><td>59.8%</td></tr><tr><td>다운이 업을 위로</td><td>123번</td><td>−0.67%</td><td>50.4%</td></tr></table>
+<p>방향은 맞았습니다. 이 시리즈에서 본 교차 신호 중에는 나은 편이에요. 그래도 위로 교차한 뒤 열 번 중 네 번은 틀렸습니다. 업이 위에 있는 동안만 들고 있었다면 122번 중 47.5%를 벌었고 한 번에 평균 +2.36%, 가운데 값은 −0.43%. 추세 지표들의 익숙한 얼굴이 또 나옵니다.</p>
+<h2>2026년 코스피로 읽어보기</h2>
+<p><b>1월과 2월</b>: 업이 거의 100에 붙어 있었습니다. 매일이 신고가였으니까요.</p>
+<p><b>7월 3일(8,088), 다운이 업을 넘었다.</b> 꼭대기에서 9거래일 뒤예요. 꼭대기 값에서 11% 내려온 자리입니다. 20편 SAR(7월 1일), 26편 TRIX(7월 8일)와 비교하면 중간쯤 됩니다. 이미 아팠지만, 그 뒤로 4,698까지 간 걸 생각하면 빠른 편이었어요.</p>
+<p><b>8월과 9월</b>: 두 선이 엉켰습니다. 8월 24일 위로, 9월 17일 아래로, 9월 23일 다시 위로. 9월 17일에서 23일까지는 <b>나흘 만에</b> 말을 바꿨어요. 박스권에서는 이 지표도 똑같이 흔들립니다.</p>
+<p><b>10월 12일(6,384), 다시 아래로.</b> 두 달 가까이 그 상태였습니다.</p>
+<p><b>12월 10일(5,351), 위로.</b> 그런데 그 뒤로 신고가가 안 나와서 업이 하루 4씩 녹는 중이에요. 12월 29일 36까지 왔습니다. 새벽빛인 줄 알았는데 가로등이었을 수도 있습니다. 아직은 몰라요.</p>
+<h2>쓸 만한 자리: 관심 종목 정리</h2>
+<p>아룬은 <b>종목을 거르는 데</b> 잘 맞습니다. 관심 종목이 서른 개인데 매일 다 볼 수는 없잖아요. 아룬 업이 70 위인 것과, 둘 다 50 아래인 것으로 나눠보세요. 뒤쪽은 당분간 안 봐도 되는 종목입니다. 신고가도 신저가도 없는, 아무 일도 안 일어나는 애들이에요.</p>
+<p>안 볼 것을 정해주는 지표는 귀합니다. 다들 볼 것을 늘려주거든요.</p>
+<h2>따라 해보기: 우유가 상해가는 25일</h2>
+<p>오늘 신고가가 났습니다. 그 뒤로 새 신고가가 없다고 해볼게요.</p>
+<table><tr><th>며칠 뒤</th><th>아룬 업</th><th>읽는 법</th></tr><tr><td>오늘</td><td>100</td><td>갓 나온 신고가</td></tr><tr><td>5거래일 뒤</td><td>80</td><td>아직 싱싱하다</td></tr><tr><td>8거래일 뒤</td><td>68</td><td>70 아래. '오르는 추세' 자격을 잃는다</td></tr><tr><td>13거래일 뒤</td><td>48</td><td>50 아래. 다운도 낮으면 '추세 없음'</td></tr><tr><td>25거래일 뒤</td><td>0</td><td>다 상했다</td></tr></table>
+<p>가격이 1원도 안 빠졌어도 이렇게 됩니다. 신고가에서 딱 멈춰서 한 달을 가만히 있어도 아룬 업은 0이에요. <b>오르지 않는 것도 정보다</b>, 이게 아룬의 생각입니다.</p>
+<p>여덟 거래일이라는 숫자를 기억해두면 편해요. 신고가를 낸 뒤 한 주 반이 지나도록 새 신고가가 없으면 아룬은 추세가 쉬는 중이라고 봅니다. 앱 없이 달력만으로도 할 수 있는 계산이에요.</p>
+<h2>자주 나오는 질문</h2>
+<p><b>Q. 14와 25 중 뭐가 나아요?</b></p>
+<p>14는 3주, 25는 5주를 봅니다. 짧게 사고팔면 14, 몇 달 들고 가면 25가 어울려요.</p>
+<p><b>Q. 아룬 업이 100이면 꼭대기 아닌가요?</b></p>
+<p>오늘이 25일 중 제일 높다는 뜻일 뿐입니다. 올해 1월에는 거의 한 달 내내 100 근처였어요.</p>
+<p><b>Q. 갑자기 아룬이 0에서 100으로 튀었어요.</b></p>
+<p>정상입니다. 신저가나 신고가가 새로 나오면 한 번에 100이 돼요. 내려갈 때는 하루에 4씩 천천히, 올라갈 때는 한 번에 갑니다.</p>
+<h2>잘 틀리는 자리</h2>
+<ul><li><b>100을 과열로 읽는 것.</b> 과열이 아니라 신선도입니다.</li><li><b>폭을 잊는 것.</b> 1원 높은 신고가도 100, 20% 뛴 신고가도 100이에요. 크기는 ATR(16편)이 알려줍니다.</li><li><b>박스권에서 교차마다 따라가는 것.</b> 올해 9월에는 나흘 만에 말을 바꿨습니다.</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>가진 종목마다 "마지막 신고가가 며칠 전이었지?"를 적어보세요. 지표를 안 켜도 됩니다. 차트에서 손가락으로 짚어보면 돼요. 숫자가 60을 넘는 종목이 있다면, 나는 지금 추세를 타고 있는 게 아니라 기다리고 있는 겁니다. 무엇을 기다리는지 한 줄로 적어보세요.</p>
+<hr>
+<h2>계산 기준과 출처</h2>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Aroon, Zerodha Varsity <a href="https://zerodha.com/varsity?p=3091" rel="nofollow">https://zerodha.com/varsity?p=3091</a></li></ul>
+<h2>이어서 보기</h2>
+<ul><li>이전 편: 31편 피보나치 <a href="https://kimbusae.com/blog/indicator-31-fibonacci/" rel="nofollow">https://kimbusae.com/blog/indicator-31-fibonacci/</a></li><li>다음 편: 33편 하이킨아시 <a href="https://kimbusae.com/blog/indicator-33-heikin-ashi/" rel="nofollow">https://kimbusae.com/blog/indicator-33-heikin-ashi/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
+<p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>
