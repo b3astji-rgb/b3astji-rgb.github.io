@@ -101,7 +101,7 @@ function ticks(a,b,n){const r=(b-a)/n,p=10**Math.floor(Math.log10(r)),s=[1,2,2.5
 function chart(){
  const w=Math.max(300,$("cv").clientWidth),wide=w>600,H=wide?360:270,PH=wide?130:108,GAP=26,pr=46,pl=6,F=foc();
  const n=v[1]-v[0]+1,bw=(w-pl-pr)/n,X=i=>pl+(i-v[0]+.5)*bw;geo={w,bw,pl,X};
- const src=F&&F.ha?L.ha:L,cand=n<=80||(F&&F.ha);
+ const HA=on.some(k=>by[k].ha),src=HA?L.ha:L,cand=n<=80||HA;
  let lo=1e9,hi=-1e9;const up=x=>{if(x!=null){lo=Math.min(lo,x);hi=Math.max(hi,x)}};
  for(let i=v[0];i<=v[1];i++){up(src.l[i]);up(src.h[i])}
  on.forEach(k=>(by[k].over||[]).forEach(s=>{for(let i=v[0];i<=v[1];i++)if(s.d[i]!=null&&s.d[i]>lo*.8&&s.d[i]<hi*1.2)up(s.d[i])}));
@@ -137,14 +137,14 @@ function chart(){
  $("cv").innerHTML=`<svg viewBox="0 0 ${w} ${HT}" height="${HT}" role="img" aria-label="2026년 코스피${F?"와 "+F.name:""}">${s}</svg>`;
  const sv=$("cv").firstChild;sv.onpointermove=sv.onpointerdown=e=>{const b=sv.getBoundingClientRect(),i=Math.round((e.clientX-b.left)*w/b.width/bw-pl/bw-.5)+v[0];hov=Math.min(v[1],Math.max(v[0],i));const h=$("hl");h.setAttribute("x1",X(hov));h.setAttribute("x2",X(hov));h.setAttribute("opacity",".35");read()};
  sv.onpointerleave=()=>{hov=null;$("hl").setAttribute("opacity",0);read()};
- sv.querySelectorAll(".ev").forEach(g=>g.onclick=()=>goEv(+g.dataset.k));
+ sv.onclick=e=>{if(!F)return;const b=sv.getBoundingClientRect(),q=w/b.width,x=(e.clientX-b.left)*q,y=(e.clientY-b.top)*q;let m=26,h=-1;F.ev.forEach((z,k)=>{if(z.i<v[0]||z.i>v[1])return;const r=Math.hypot(X(z.i)-x,Yp(src.c[z.i])-y);if(r<m){m=r;h=k}});if(h>=0)goEv(h)};
 }
 function read(){const i=hov??(cur!=null&&foc()?foc().ev[cur].i:v[1]),p=i?(L.c[i]/L.c[i-1]-1)*100:null;let s=`<b>${md(i)} 코스피 ${f0(L.c[i])}</b>${p==null?"":` (${p>=0?"+":"−"}${Math.abs(p).toFixed(2)}%)`}<br>`;
  on.slice().reverse().forEach(k=>{const I=by[k];[...(I.over||[]),...(I.panel?I.panel.ser:[])].forEach(o=>{if(!o.l&&o.t!=="area")return;const c=o.dir?(o.dir[i]==1?RED:BLU):o.t==="bar"||o.t==="updn"||o.t==="area"?"#8b857d":o.c;s+=`<span class="it"><i class="sw" style="background:${c}"></i>${o.l||I.name} ${f0(o.d[i],dgt(o))}</span>`})});$("read").innerHTML=s}
 function draw(){
  const F=foc();document.title=(F?F.name+" · ":"")+"코스피에 보조지표 켜보기 | 김부새 · 검수지표";
  const z=v[0]===0&&v[1]===N-1;$("bar").innerHTML=`<button data-a="all" aria-pressed="${z}">올해 전체</button>`+(z?"":`<button data-a="l" aria-label="앞으로 이동">◀</button><button data-a="r" aria-label="뒤로 이동">▶</button>`)+on.map(k=>`<button data-x="${k}" aria-label="${by[k].name} 끄기">${by[k].name} ✕</button>`).join("");
- $("bar").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.x)return toggle(+b.dataset.x);const n=v[1]-v[0],m=Math.round(n/2);if(b.dataset.a==="all"){v=[0,N-1];cur=null}else if(b.dataset.a==="l"){const a=Math.max(0,v[0]-m);v=[a,a+n]}else{const q=Math.min(N-1,v[1]+m);v=[q-n,q]}draw()};
+ $("bar").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.x)return toggle(+b.dataset.x);const n=v[1]-v[0],m=Math.round(n/2);if(b.dataset.a==="all"){v=[0,N-1];cur=null}else if(b.dataset.a==="l"){cur=null;const a=Math.max(0,v[0]-m);v=[a,a+n]}else{cur=null;const q=Math.min(N-1,v[1]+m);v=[q-n,q]}draw()};
  $("tabs").innerHTML=Object.keys(GR).map(g=>`<button role="tab" aria-selected="${g===tab}" data-g="${g}">${g}</button>`).join("");
  $("chips").innerHTML=GR[tab].map(k=>`<button data-k="${k}" ${by[k].soon?"disabled":""} aria-pressed="${on.includes(k)}">${by[k].name}${by[k].soon?" · 준비 중":""}</button>`).join("");
  chart();read();
@@ -152,7 +152,7 @@ function draw(){
  const ic=ok=>`<svg width="26" height="26" viewBox="0 0 26 26" style="width:26px" aria-hidden="true">${ok?'<circle cx="13" cy="13" r="9" fill="none" stroke="#5cc98b" stroke-width="3"/>':'<path d="M6 6L20 20M20 6L6 20" stroke="#F0EFEC" stroke-width="3" stroke-linecap="round"/>'}</svg>`;
  $("info").innerHTML=`<h2>${F.name}</h2><p class="plain">${F.plain}</p><div class="look"><small>여기를 보세요</small>${F.look}</div>`+F.ev.map((e,k)=>`<button class="case ${cur===k?"on":""}" data-k="${k}">${ic(e.ok)}<span><small>${e.ok?"이때 맞았어요":"이때 속았어요"}</small>${e.t} <span class="go">${cur===k?"보는 중":"그 자리 보기 →"}</span></span></button>`).join("")+`<div class="foot"><a href="/blog/${F.slug}/">${F.name} 글로 더 읽기</a><button id="nx">다음 지표 →</button></div>`;
  $("info").querySelectorAll(".case").forEach(b=>b.onclick=()=>{goEv(+b.dataset.k);const r=document.querySelector(".chart").getBoundingClientRect();if(r.top<0||r.top>innerHeight*.5)document.querySelector(".chart").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
- $("nx").onclick=()=>{let a=GR[tab].filter(k=>!by[k].soon),i=a.indexOf(F.no),nx=a[i+1];if(i<0||nx==null){const g=Object.keys(GR),q=g[(g.indexOf(tab)+1)%g.length];tab=q;nx=GR[tab].find(k=>!by[k].soon)}on=[];setOn(nx);document.querySelector(".chart").scrollIntoView({block:"start"})};
+ $("nx").onclick=()=>{let a=GR[tab].filter(k=>!by[k].soon),i=a.indexOf(F.no),nx=a[i+1];if(nx==null){const g=Object.keys(GR),q=g[(g.indexOf(tab)+1)%g.length];tab=q;nx=GR[tab].find(k=>!by[k].soon)}on=[];setOn(nx);document.querySelector(".chart").scrollIntoView({block:"start"})};
 }
 $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const x=$("tabs").scrollLeft;tab=b.dataset.g;draw();$("tabs").scrollLeft=x};
 $("chips").onclick=e=>{const b=e.target.closest("button");if(b&&!b.disabled)toggle(+b.dataset.k)};
