@@ -85,7 +85,8 @@
       "post-20261021-01",
       "post-20261105-08",
       "post-20261106-04",
-      "kospi-rollercoaster-20261209"
+      "kospi-rollercoaster-20261209",
+      "kospi-december-20261230"
      ]
     },
     {
@@ -119,10 +120,11 @@
    "name": "AI",
    "groups": [
     {
-     "name": "클로드 써보기",
+     "name": "AI 써보기",
      "posts": [
       "claude-fork-gemini-20261204",
-      "claude-code-fork-howto-20261207"
+      "claude-code-fork-howto-20261207",
+      "chatgpt-skydive-20261221"
      ]
     },
     {

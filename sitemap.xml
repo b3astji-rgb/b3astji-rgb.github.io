@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kimbusae.com/</loc></url>
+  <url><loc>https://kimbusae.com/blog/kospi-december-20261230/</loc></url>
+  <url><loc>https://kimbusae.com/blog/chatgpt-skydive-20261221/</loc></url>
   <url><loc>https://kimbusae.com/blog/trump-nvidia-stake-20261209/</loc></url>
   <url><loc>https://kimbusae.com/blog/kospi-rollercoaster-20261209/</loc></url>
   <url><loc>https://kimbusae.com/blog/claude-code-fork-howto-20261207/</loc></url>
@@ -132,5 +134,4 @@
   <url><loc>https://kimbusae.com/threads/082/</loc></url>
   <url><loc>https://kimbusae.com/threads/085/</loc></url>
   <url><loc>https://kimbusae.com/threads/094/</loc></url>
-  <url><loc>https://kimbusae.com/blog/chatgpt-skydive-20261221/</loc></url>
 </urlset>
