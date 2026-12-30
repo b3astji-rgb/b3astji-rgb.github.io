@@ -56,12 +56,31 @@
                   letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
   .hero-copy h1 em { font-style:normal; color:var(--red); }
   .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
-  .hero-cta { position:absolute; z-index:3; right:24px; bottom:64px; color:var(--fg); text-decoration:none;
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
               font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
   .hero-cta:hover { background:var(--accent); }
   .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
                  padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
                  color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
   /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
   .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
   .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
@@ -85,7 +104,7 @@
     .hero-nav li.opt { display:none; }
     .wordmark { top:64px; font-size:17vw; }
     .hero-copy { bottom:120px; }
-    .hero-cta { left:24px; right:auto; bottom:60px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
     .hero-ticker span.opt { display:none; }
   }
   * { box-sizing:border-box; }
@@ -129,13 +148,40 @@
     <h1>AI시대가 <em>두려워</em><br>브랜딩 시작한 현직 PD</h1>
     <p>낮에는 방송 PD, 퇴근하면 검수지표</p>
   </div>
-  <a class="hero-cta" href="#cats">기록 보기 ↓</a>
+  <div class="hero-ctas"><a class="hero-cta main" href="#indicators">보조지표 15편 ↓</a><a class="hero-cta" href="#cats">기록 보기 ↓</a></div>
   <div class="hero-ticker">
     <span>Seoul · 2026</span>
     <span class="opt">현직 PD · 검수지표 · 물린 개미</span>
     <span>@pd_inspection</span>
   </div>
 </section>
+
+<!-- FEATURED: 맨 앞에 세우는 시리즈. 다른 걸 세우려면 이 구역만 바꾸면 됨 -->
+<section class="feat" id="indicators" aria-label="보조지표 15편">
+  <div class="feat-box">
+    <h2>보조지표 15개, 진짜 맞는지 까봤습니다</h2>
+    <p>유래, 계산법, 켜는 법, 예시까지. ADR 빼고 14개는 코스피 26년 치로 직접 셌어요.</p>
+    <ol>
+      <li><a href="/blog/indicator-01-moving-average/"><i>1</i><b>이동평균선</b><span>뚫어도 63%는 도로 내려왔다</span></a></li>
+      <li><a href="/blog/indicator-02-ma-ribbon/"><i>2</i><b>그물망</b><span>모이면 폭등한다던데</span></a></li>
+      <li><a href="/blog/indicator-03-bollinger-bands/"><i>3</i><b>볼린저밴드</b><span>95%라더니 88.4%</span></a></li>
+      <li><a href="/blog/indicator-04-rsi/"><i>4</i><b>RSI</b><span>70이면 팔라더니</span></a></li>
+      <li><a href="/blog/indicator-05-macd/"><i>5</i><b>MACD</b><span>왜 늘 한 발 늦을까</span></a></li>
+      <li><a href="/blog/indicator-06-ichimoku/"><i>6</i><b>일목균형표</b><span>구름은 26일 전에 그려졌다</span></a></li>
+      <li><a href="/blog/indicator-07-volume/"><i>7</i><b>거래량</b><span>9천 찍을 때 이미 반토막</span></a></li>
+      <li><a href="/blog/indicator-08-volume-profile/"><i>8</i><b>매물대</b><span>날짜 바꾸면 벽이 이사 간다</span></a></li>
+      <li><a href="/blog/indicator-09-stochastic/"><i>9</i><b>스토캐스틱</b><span>1년에 스무 번 팔라고 한다</span></a></li>
+      <li><a href="/blog/indicator-10-disparity/"><i>10</i><b>이격도</b><span>최고 찍고도 더 갔다</span></a></li>
+      <li><a href="/blog/indicator-11-obv/"><i>11</i><b>OBV</b><span>지수는 42% 빠졌는데</span></a></li>
+      <li><a href="/blog/indicator-12-envelope/"><i>12</i><b>엔벨로프</b><span>99%였던 봉투가 45%로</span></a></li>
+      <li><a href="/blog/indicator-13-pivot/"><i>13</i><b>피봇</b><span>어제 숫자 3개로 그리는 지도</span></a></li>
+      <li><a href="/blog/indicator-14-adr/"><i>14</i><b>ADR</b><span>신고가인데 나만 파란 이유</span></a></li>
+      <li><a href="/blog/indicator-15-fear-greed/"><i>15</i><b>공포탐욕지수</b><span>탐욕일 때 도망갔으면</span></a></li>
+    </ol>
+    <a class="feat-all" href="/blog/indicator-guide-20261230/">뭐부터 볼지 모르겠으면 여기부터 →</a>
+  </div>
+</section>
+<!-- /FEATURED -->
 
 <!-- CATEGORIES -->
 <section class="cats" id="cats" aria-label="카테고리">
@@ -193,26 +239,26 @@
 
   <section class="more" id="posts">
     <h2>글</h2>
-    <p><a href="/blog/indicator-13-pivot/">피봇, 어제 숫자 3개로 오늘의 지도를 그린다 [보조지표 13편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-06-ichimoku/">일목균형표, 차트에 낀 구름은 26일 전에 이미 그려졌다 [보조지표 6편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-01-moving-average/">이동평균선, 뚫었다고 좋아했는데 열에 여섯은 도로 내려왔다 [보조지표 1편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-10-disparity/">이격도 118.7, 26년 만의 최고였는데 1,300포인트 더 올랐다 [보조지표 10편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-12-envelope/">엔벨로프, 2017년엔 99%였던 봉투가 올해는 45%였다 [보조지표 12편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-09-stochastic/">스토캐스틱, 1년에 스무 번 팔라고 하는 지표 [보조지표 9편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-03-bollinger-bands/">볼린저밴드 95%, 진짜인지 6,646일을 세어봤습니다 [보조지표 3편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
     <p><a href="/blog/indicator-guide-20261230/">보조지표 15개, 뭐부터 봐야 하나 다 재보고 정리했다</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-08-volume-profile/">매물대, 날짜를 바꾸면 벽이 이사를 간다 [보조지표 8편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
+    <p><a href="/blog/indicator-01-moving-average/">이동평균선, 뚫었다고 좋아했는데 열에 여섯은 도로 내려왔다 [보조지표 1편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
     <p><a href="/blog/indicator-02-ma-ribbon/">그물망 차트, 선이 모이면 폭등한다던데 [보조지표 2편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-15-fear-greed/">공포탐욕지수, 탐욕일 때 도망갔으면 두 배를 놓쳤다 [보조지표 15편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-07-volume/">거래량, 코스피가 9천 찍을 때 이미 반토막이었다 [보조지표 7편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
+    <p><a href="/blog/indicator-03-bollinger-bands/">볼린저밴드 95%, 진짜인지 6,646일을 세어봤습니다 [보조지표 3편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
     <p><a href="/blog/indicator-04-rsi/">RSI 70이면 과매수라길래, 1월 5일에 팔았으면 어떻게 됐나 [보조지표 4편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-11-obv/">OBV, 지수는 42% 빠졌는데 이 선은 6월보다 높다 [보조지표 11편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
     <p><a href="/blog/indicator-05-macd/">MACD 골든크로스는 왜 늘 한 발 늦을까 [보조지표 5편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
+    <p><a href="/blog/indicator-06-ichimoku/">일목균형표, 차트에 낀 구름은 26일 전에 이미 그려졌다 [보조지표 6편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
+    <p><a href="/blog/indicator-07-volume/">거래량, 코스피가 9천 찍을 때 이미 반토막이었다 [보조지표 7편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
+    <p><a href="/blog/indicator-08-volume-profile/">매물대, 날짜를 바꾸면 벽이 이사를 간다 [보조지표 8편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
+    <p><a href="/blog/indicator-09-stochastic/">스토캐스틱, 1년에 스무 번 팔라고 하는 지표 [보조지표 9편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
+    <p><a href="/blog/indicator-10-disparity/">이격도 118.7, 26년 만의 최고였는데 1,300포인트 더 올랐다 [보조지표 10편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
+    <p><a href="/blog/indicator-11-obv/">OBV, 지수는 42% 빠졌는데 이 선은 6월보다 높다 [보조지표 11편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
+    <p><a href="/blog/indicator-12-envelope/">엔벨로프, 2017년엔 99%였던 봉투가 올해는 45%였다 [보조지표 12편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
+    <p><a href="/blog/indicator-13-pivot/">피봇, 어제 숫자 3개로 오늘의 지도를 그린다 [보조지표 13편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
     <p><a href="/blog/indicator-14-adr/">ADR, 지수는 신고가인데 내 계좌만 파란 이유 [보조지표 14편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
+    <p><a href="/blog/indicator-15-fear-greed/">공포탐욕지수, 탐욕일 때 도망갔으면 두 배를 놓쳤다 [보조지표 15편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
     <p><a href="/blog/kospi-december-20261230/">12월 내내 그 난리를 쳤는데, 코스피는 0.33% 올랐다</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
     <p><a href="/blog/chatgpt-skydive-20261221/">챗GPT가 제 컴퓨터를 지배했습니다 — 스카이다이브로 AI 셋을 한 줄에 굴려본 기록</a> <span style="color:var(--muted);font-size:13px;">2026-12-21</span></p>
-    <p><a href="/blog/trump-nvidia-stake-20261209/">트럼프가 엔비디아 주주가 되겠다고? 정부가 산 주식들, 평균 26% 빠졌다</a> <span style="color:var(--muted);font-size:13px;">2026-12-09</span></p>
     <p><a href="/blog/kospi-rollercoaster-20261209/">오를 땐 남의 종목만 오르더니, 빠질 땐 내 종목까지 다 빠졌다</a> <span style="color:var(--muted);font-size:13px;">2026-12-09</span></p>
+    <p><a href="/blog/trump-nvidia-stake-20261209/">트럼프가 엔비디아 주주가 되겠다고? 정부가 산 주식들, 평균 26% 빠졌다</a> <span style="color:var(--muted);font-size:13px;">2026-12-09</span></p>
     <p><a href="/blog/claude-code-fork-howto-20261207/">창 새로 파지 마세요 — 클로드 코드 &#x27;포크&#x27;, 알려달라셔서 처음부터 다 깝니다</a> <span style="color:var(--muted);font-size:13px;">2026-12-07</span></p>
     <p><a href="/blog/claude-fork-gemini-20261204/">제미나이가 지 입으로 인정하더라고요 — 클로드냐 제미나이냐, 월 3만 원 쓰기 전에 보세요</a> <span style="color:var(--muted);font-size:13px;">2026-12-04</span></p>
     <p><a href="/blog/buffett-casino-rate-hike-20261202/">전설은 카지노라고 경고하고 떠났고, 다음 주엔 금리가 오른다</a> <span style="color:var(--muted);font-size:13px;">2026-12-02</span></p>
@@ -224,67 +270,67 @@
     <p><a href="/blog/anthropic-ipo-20261119/">앤트로픽 주식을 기관이 산다고 하면, 개미 수익률이 작살나네</a> <span style="color:var(--muted);font-size:13px;">2026-11-19</span></p>
     <p><a href="/blog/ai-glasses-suneung-20261117/">수능 AI 안경, 저는 2등급이 더 무섭습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-17</span></p>
     <p><a href="/blog/post-20261117-01/">바쁘다는 핑계로 기획을 AI한테 맡겼습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-17</span></p>
-    <p><a href="/blog/post-20261117-04/">그래서 문서 70개를 창고로 보냈습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-17</span></p>
     <p><a href="/blog/post-20261117-02/">같은 AI인데 편집은 됐습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-17</span></p>
     <p><a href="/blog/post-20261117-03/">AI는 레버리지 같습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-17</span></p>
+    <p><a href="/blog/post-20261117-04/">그래서 문서 70개를 창고로 보냈습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-17</span></p>
+    <p><a href="/blog/post-20261112-01/">민주당이 생각보다 AI를 안 조지는데?</a> <span style="color:var(--muted);font-size:13px;">2026-11-12</span></p>
     <p><a href="/blog/post-20261112-02/">전력망을 풀어준 쪽도 민주당이었습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-12</span></p>
     <p><a href="/blog/post-20261112-03/">원전 켠 주지사도, 반도체법 만든 쪽도 여기였어요</a> <span style="color:var(--muted);font-size:13px;">2026-11-12</span></p>
     <p><a href="/blog/post-20261112-04/">안 조지는 이유와, 그래도 남아 있는 칸</a> <span style="color:var(--muted);font-size:13px;">2026-11-12</span></p>
-    <p><a href="/blog/post-20261112-01/">민주당이 생각보다 AI를 안 조지는데?</a> <span style="color:var(--muted);font-size:13px;">2026-11-12</span></p>
     <p><a href="/blog/post-20261111-01/">챗GPT가 나온 날, 나스닥은 딴 얘기로 올랐습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-11</span></p>
-    <p><a href="/blog/post-20261111-04/">아무 일 없던 날이 제일 솔직합니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-11</span></p>
-    <p><a href="/blog/post-20261111-03/">바닥은 지나고 나서야 바닥입니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-11</span></p>
     <p><a href="/blog/post-20261111-02/">GPT-4로 시작점을 옮기면, 가격은 그대로고 시계만 바뀝니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-11</span></p>
-    <p><a href="/blog/post-20261110-02/">닷컴버블 시작점 4개, 이렇게 골랐습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-10</span></p>
+    <p><a href="/blog/post-20261111-03/">바닥은 지나고 나서야 바닥입니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-11</span></p>
+    <p><a href="/blog/post-20261111-04/">아무 일 없던 날이 제일 솔직합니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-11</span></p>
     <p><a href="/blog/post-20261110-01/">기준일만 바꿨는데 결론이 뒤집혔습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-10</span></p>
+    <p><a href="/blog/post-20261110-02/">닷컴버블 시작점 4개, 이렇게 골랐습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-10</span></p>
     <p><a href="/blog/post-20261109-01/">닷컴버블 위에 AI를 겹친 차트, 직접 만들어서 공유합니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-09</span></p>
     <p><a href="/blog/post-20261109-02/">닮은 건 소름 돋게 닮았습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-09</span></p>
     <p><a href="/blog/post-20261109-03/">그때도 인터넷은 진짜였습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-09</span></p>
+    <p><a href="/blog/post-20261106-01/">둘 다 쳐맞았습니다 — 제 글이 하루 만에 틀렸어요</a> <span style="color:var(--muted);font-size:13px;">2026-11-06</span></p>
+    <p><a href="/blog/post-20261106-02/">법안은 없었습니다 — 진짜 뉴스는 건설 현장이었어요</a> <span style="color:var(--muted);font-size:13px;">2026-11-06</span></p>
     <p><a href="/blog/post-20261106-03/">폭락의 이유는 장 끝나고 붙습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-06</span></p>
     <p><a href="/blog/post-20261106-04/">코스피 5.28%, 그리고 제가 볼 것을 고칩니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-06</span></p>
-    <p><a href="/blog/post-20261106-02/">법안은 없었습니다 — 진짜 뉴스는 건설 현장이었어요</a> <span style="color:var(--muted);font-size:13px;">2026-11-06</span></p>
-    <p><a href="/blog/post-20261106-01/">둘 다 쳐맞았습니다 — 제 글이 하루 만에 틀렸어요</a> <span style="color:var(--muted);font-size:13px;">2026-11-06</span></p>
-    <p><a href="/blog/post-20261105-08/">코스피만 유독 아픈 이유 — 우린 그 가게가 절반입니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
-    <p><a href="/blog/post-20261105-09/">좌우는 정답이 아니라 계절입니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
-    <p><a href="/blog/post-20261105-03/">전기선은 남의 동네 위로 지나간다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
-    <p><a href="/blog/post-20261105-11/">우린 아직 쥔 게 아니라, 잡은 겁니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
-    <p><a href="/blog/post-20261105-07/">어제 오른 건 AI 얘기만이 아닙니다 — 그리고 소외주는 이미 올랐습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
-    <p><a href="/blog/post-20261105-04/">불부터 켜고 나누자? 나누는 순서는 두 개다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
-    <p><a href="/blog/post-20261105-05/">민주당이 이겼는데 왜 반도체만 빠졌나 — 손님은 살리고 가게는 때렸습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
-    <p><a href="/blog/post-20261105-10/">미국의 계절이 바뀌었습니다, 허락도 안 받고</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
-    <p><a href="/blog/post-20261105-06/">데이터센터가 다 망한 건 아닙니다 — 짓는 쪽과 가진 쪽</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
     <p><a href="/blog/post-20261105-01/">군비경쟁인데, 왜 브레이크를 밟을까</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
     <p><a href="/blog/post-20261105-02/">AI 군비경쟁의 탄약은 칩이 아니라 전기다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
+    <p><a href="/blog/post-20261105-03/">전기선은 남의 동네 위로 지나간다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
+    <p><a href="/blog/post-20261105-04/">불부터 켜고 나누자? 나누는 순서는 두 개다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
+    <p><a href="/blog/post-20261105-05/">민주당이 이겼는데 왜 반도체만 빠졌나 — 손님은 살리고 가게는 때렸습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
+    <p><a href="/blog/post-20261105-06/">데이터센터가 다 망한 건 아닙니다 — 짓는 쪽과 가진 쪽</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
+    <p><a href="/blog/post-20261105-07/">어제 오른 건 AI 얘기만이 아닙니다 — 그리고 소외주는 이미 올랐습니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
+    <p><a href="/blog/post-20261105-08/">코스피만 유독 아픈 이유 — 우린 그 가게가 절반입니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
+    <p><a href="/blog/post-20261105-09/">좌우는 정답이 아니라 계절입니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
+    <p><a href="/blog/post-20261105-10/">미국의 계절이 바뀌었습니다, 허락도 안 받고</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
+    <p><a href="/blog/post-20261105-11/">우린 아직 쥔 게 아니라, 잡은 겁니다</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
     <p><a href="/blog/post-20261105-12/">2, 3년 뒤를 누가 보증합니까</a> <span style="color:var(--muted);font-size:13px;">2026-11-05</span></p>
-    <p><a href="/blog/post-20261104-07/">인터넷은 살았는데, 주식은 78% 빠졌다</a> <span style="color:var(--muted);font-size:13px;">2026-11-04</span></p>
     <p><a href="/blog/post-20261104-01/">선거 때문에 반도체 던질까 고민될 때 (1~4번만 읽으셔도 됩니다)</a> <span style="color:var(--muted);font-size:13px;">2026-11-04</span></p>
+    <p><a href="/blog/post-20261104-02/">민주당이 이기면 AI는 끝날까? 막을 수 있는 칸, 못 막는 칸 [2026 중간선거]</a> <span style="color:var(--muted);font-size:13px;">2026-11-04</span></p>
     <p><a href="/blog/post-20261104-03/">선거 때문에 반도체 던질까 고민될 때 (1~4번만 읽어도 돼요)</a> <span style="color:var(--muted);font-size:13px;">2026-11-04</span></p>
     <p><a href="/blog/post-20261104-04/">민주당이 이기면, AI는 끝날까</a> <span style="color:var(--muted);font-size:13px;">2026-11-04</span></p>
-    <p><a href="/blog/post-20261104-02/">민주당이 이기면 AI는 끝날까? 막을 수 있는 칸, 못 막는 칸 [2026 중간선거]</a> <span style="color:var(--muted);font-size:13px;">2026-11-04</span></p>
-    <p><a href="/blog/post-20261104-06/">못 멈추는 건 강한 걸까, 갇힌 걸까</a> <span style="color:var(--muted);font-size:13px;">2026-11-04</span></p>
     <p><a href="/blog/post-20261104-05/">AI의 브레이크는 국회가 아니라 동네에 있다</a> <span style="color:var(--muted);font-size:13px;">2026-11-04</span></p>
+    <p><a href="/blog/post-20261104-06/">못 멈추는 건 강한 걸까, 갇힌 걸까</a> <span style="color:var(--muted);font-size:13px;">2026-11-04</span></p>
+    <p><a href="/blog/post-20261104-07/">인터넷은 살았는데, 주식은 78% 빠졌다</a> <span style="color:var(--muted);font-size:13px;">2026-11-04</span></p>
     <p><a href="/blog/post-20261103-01/">미국 중간선거 끝나면 주식 오른다고요? 평균대로 다 맞아도, 천만 원이 150만 원이에요 [2026 중간선거 정리]</a> <span style="color:var(--muted);font-size:13px;">2026-11-03</span></p>
-    <p><a href="/blog/post-20261031-05/">자막에 형광펜 세 개 칠하는 순간, 아무도 그 문장을 읽지 않는다</a> <span style="color:var(--muted);font-size:13px;">2026-10-31</span></p>
-    <p><a href="/blog/post-20261031-03/">어두운 방에서 색보정 2시간 하면 내 눈부터 의심해야 한다</a> <span style="color:var(--muted);font-size:13px;">2026-10-31</span></p>
+    <p><a href="/blog/post-20261031-01/">AI 영상편집 돌려보고 알았다, 진짜 아끼는 건 시간이 아니라는 걸</a> <span style="color:var(--muted);font-size:13px;">2026-10-31</span></p>
     <p><a href="/blog/post-20261031-02/">밤새 고생해서 찍은 장면일수록 편집할 때 가장 먼저 잘라야 한다</a> <span style="color:var(--muted);font-size:13px;">2026-10-31</span></p>
+    <p><a href="/blog/post-20261031-03/">어두운 방에서 색보정 2시간 하면 내 눈부터 의심해야 한다</a> <span style="color:var(--muted);font-size:13px;">2026-10-31</span></p>
     <p><a href="/blog/post-20261031-04/">목소리가 작게 들린다고 마이크 볼륨부터 올리면 벌어지는 일</a> <span style="color:var(--muted);font-size:13px;">2026-10-31</span></p>
+    <p><a href="/blog/post-20261031-05/">자막에 형광펜 세 개 칠하는 순간, 아무도 그 문장을 읽지 않는다</a> <span style="color:var(--muted);font-size:13px;">2026-10-31</span></p>
     <p><a href="/blog/post-20261031-06/">렌더링 버튼 눌렀으면 마우스에서 손 떼고 물 마시러 가야 한다</a> <span style="color:var(--muted);font-size:13px;">2026-10-31</span></p>
     <p><a href="/blog/post-20261031-07/">가편집 시사할 때 제일 무서운 건 욕먹는 게 아니라 아무 말 없는 거다</a> <span style="color:var(--muted);font-size:13px;">2026-10-31</span></p>
-    <p><a href="/blog/post-20261031-01/">AI 영상편집 돌려보고 알았다, 진짜 아끼는 건 시간이 아니라는 걸</a> <span style="color:var(--muted);font-size:13px;">2026-10-31</span></p>
     <p><a href="/blog/post-20261031-08/">40초짜리 영상 만들 때 앞부분 2초에 시간 절반을 쓰는 이유</a> <span style="color:var(--muted);font-size:13px;">2026-10-31</span></p>
     <p><a href="/blog/post-20261029-01/">AI로 퀀트 흉내 내다 접었습니다 — &quot;그걸 왜 안 해요?&quot;의 답 [퀀트 2편·마지막]</a> <span style="color:var(--muted);font-size:13px;">2026-10-29</span></p>
     <p><a href="/blog/post-20261021-01/">개미 실탄 줄었다는데, 다들 떠난 걸까</a> <span style="color:var(--muted);font-size:13px;">2026-10-21</span></p>
     <p><a href="/blog/post-20261016-01/">2,700억 반대매매인데, 왜 34조 빚투 비명일까</a> <span style="color:var(--muted);font-size:13px;">2026-10-16</span></p>
-    <p><a href="/blog/post-20260921-03/">퀀트가 가르쳐준 진짜 무기 — 현금, 그리고 분할매수 [퀀트 3편]</a> <span style="color:var(--muted);font-size:13px;">2026-09-21</span></p>
     <p><a href="/blog/post-20260921-01/">퀀트, 저도 사실 초보예요 (진짜 안 거창합니다) [퀀트 2편]</a> <span style="color:var(--muted);font-size:13px;">2026-09-21</span></p>
     <p><a href="/blog/post-20260921-02/">퀀트 시스템, 실제로 어떻게 굴러가나 — 5단계로 뜯어봤습니다 [퀀트 2편]</a> <span style="color:var(--muted);font-size:13px;">2026-09-21</span></p>
+    <p><a href="/blog/post-20260921-03/">퀀트가 가르쳐준 진짜 무기 — 현금, 그리고 분할매수 [퀀트 3편]</a> <span style="color:var(--muted);font-size:13px;">2026-09-21</span></p>
     <p><a href="/blog/post-20260921-04/">내 매매를 &#x27;퀀트 알고리즘&#x27;으로 바꾸는 법 — 직접 만들고 싶은 분만 [퀀트 4편·심화]</a> <span style="color:var(--muted);font-size:13px;">2026-09-21</span></p>
-    <p><a href="/blog/post-20260920-02/">퀀트 매매가 뭐길래? — 감으로 다 날려본 직장인의 솔직 정리</a> <span style="color:var(--muted);font-size:13px;">2026-09-20</span></p>
     <p><a href="/blog/post-20260920-01/">&quot;연 40%면 다 하지, 그걸 왜 안 해요?&quot; — 내가 퀀트를 시작한 이유 [퀀트 1편]</a> <span style="color:var(--muted);font-size:13px;">2026-09-20</span></p>
-    <p><a href="/blog/post-20260903-02/">존버 기간, 더 길어질 것 같습니다 — 코스피 삼각수렴과 &#x27;자사주 방파제&#x27;</a> <span style="color:var(--muted);font-size:13px;">2026-09-03</span></p>
+    <p><a href="/blog/post-20260920-02/">퀀트 매매가 뭐길래? — 감으로 다 날려본 직장인의 솔직 정리</a> <span style="color:var(--muted);font-size:13px;">2026-09-20</span></p>
     <p><a href="/blog/post-20260903-01/">물타기가 나쁜 게 아닙니다 — &#x27;기준 없는&#x27; 물타기가 나쁜 거예요</a> <span style="color:var(--muted);font-size:13px;">2026-09-03</span></p>
-    <p><a href="/blog/post-20260903-04/">[트럼프 타임라인 ②] &#x27;TACO&#x27;의 탄생 — 시장이 트럼프를 &#x27;겁쟁이&#x27;라 부른 날</a> <span style="color:var(--muted);font-size:13px;">2026-09-03</span></p>
+    <p><a href="/blog/post-20260903-02/">존버 기간, 더 길어질 것 같습니다 — 코스피 삼각수렴과 &#x27;자사주 방파제&#x27;</a> <span style="color:var(--muted);font-size:13px;">2026-09-03</span></p>
     <p><a href="/blog/post-20260903-03/">[트럼프 타임라인 ①] 욕하기 전에, 타임라인부터 봅시다</a> <span style="color:var(--muted);font-size:13px;">2026-09-03</span></p>
+    <p><a href="/blog/post-20260903-04/">[트럼프 타임라인 ②] &#x27;TACO&#x27;의 탄생 — 시장이 트럼프를 &#x27;겁쟁이&#x27;라 부른 날</a> <span style="color:var(--muted);font-size:13px;">2026-09-03</span></p>
     <p><a href="/blog/post-20260902-01/">지금 코스피, &#x27;자사주 방파제&#x27;가 떠받치고 있습니다 — 이게 끝나면?</a> <span style="color:var(--muted);font-size:13px;">2026-09-02</span></p>
     <p><a href="/blog/post-20260901-01/">횡보장이 견디기 힘든 건, 시장 때문이 아니라 &#x27;심리&#x27; 때문입니다</a> <span style="color:var(--muted);font-size:13px;">2026-09-01</span></p>
     <p><a href="/blog/post-20260831-01/">반도체 실적 좋은데 왜 안 오를까 — 모든 건 &#x27;금리&#x27;에 걸려 있습니다</a> <span style="color:var(--muted);font-size:13px;">2026-08-31</span></p>

@@ -59,12 +59,31 @@
                   letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
   .hero-copy h1 em { font-style:normal; color:var(--red); }
   .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
-  .hero-cta { position:absolute; z-index:3; right:24px; bottom:64px; color:var(--fg); text-decoration:none;
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
               font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
   .hero-cta:hover { background:var(--accent); }
   .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
                  padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
                  color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
   /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
   .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
   .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
@@ -88,7 +107,7 @@
     .hero-nav li.opt { display:none; }
     .wordmark { top:64px; font-size:17vw; }
     .hero-copy { bottom:120px; }
-    .hero-cta { left:24px; right:auto; bottom:60px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
     .hero-ticker span.opt { display:none; }
   }
   * { box-sizing:border-box; }
@@ -193,7 +212,7 @@
 <p>오늘 장이 끝나면 시황 기사 하나를 열고 상승 종목 수와 하락 종목 수를 찾아 나눠보세요. 그리고 지수 등락률 옆에 나란히 적으세요. 일주일만 하면 "지수는 올랐는데 다들 내린 날"이 생각보다 자주 있다는 걸 알게 됩니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<p>12월 1일과 4일의 상승·하락 종목 수는 시황 기사에 나온 숫자로 계산했고, 봄의 ADR 수치는 아래 분석 글에서 옮겼습니다. 매일의 종목 수 자료가 없어서 26년 치를 직접 세지는 못했어요. 코스피 지수는 일봉 종가 기준입니다.</p>
 <ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>騰落レシオ (OANDA Japan) <a href="https://www.oanda.jp/lab-education/dictionary/updown_ratio/" rel="nofollow">https://www.oanda.jp/lab-education/dictionary/updown_ratio/</a></li><li>한국 유가증권시장의 시장 폭 분석 (브런치) <a href="https://brunch.co.kr/@kid008/982" rel="nofollow">https://brunch.co.kr/@kid008/982</a></li><li>ADR 연중 최저치 경신 (Investing.com) <a href="https://kr.investing.com/analysis/article-200457509" rel="nofollow">https://kr.investing.com/analysis/article-200457509</a></li><li>코스피 상장사 60% 하락 전환 (Investing.com) <a href="https://kr.investing.com/analysis/article-200457553" rel="nofollow">https://kr.investing.com/analysis/article-200457553</a></li><li>코스피 10종목 중 7종목 올랐다 (이투데이) <a href="https://www.etoday.co.kr/news/view/2665329" rel="nofollow">https://www.etoday.co.kr/news/view/2665329</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 13편 피봇 <a href="https://kimbusae.com/blog/indicator-13-pivot/" rel="nofollow">https://kimbusae.com/blog/indicator-13-pivot/</a></li><li>다음 편: 15편 공포탐욕지수 <a href="https://kimbusae.com/blog/indicator-15-fear-greed/" rel="nofollow">https://kimbusae.com/blog/indicator-15-fear-greed/</a></li><li>15편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
