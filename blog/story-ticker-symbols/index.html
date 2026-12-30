@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주식 코드로 농담하는 회사들 | 김부새 · 검수지표</title>
+<meta name="description" content="미국 회사들은 거래소 약자인 티커를 직접 고를 수 있다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-30">
+<link rel="canonical" href="https://kimbusae.com/blog/story-ticker-symbols/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="주식 코드로 농담하는 회사들">
+<meta property="og:description" content="미국 회사들은 거래소 약자인 티커를 직접 고를 수 있다.">
+<meta property="og:url" content="https://kimbusae.com/blog/story-ticker-symbols/">
+
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "주식 코드로 농담하는 회사들",
+  "datePublished": "2026-12-30",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/story-ticker-symbols/",
+  "description": "미국 회사들은 거래소 약자인 티커를 직접 고를 수 있다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  }
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+</head>
+<body>
+<main>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>주식 코드로 농담하는 회사들</h1>
+  <p class="date">2026-12-30 · 김부새</p>
+<blockquote>3줄 요약<br>1. 미국 회사들은 거래소 약자인 티커를 직접 고를 수 있다.<br>2. 사우스웨스트 항공은 LUV, 할리데이비슨은 HOG를 쓴다.<br>3. 한 글자 티커는 인기가 많아 자랑거리다.</blockquote>
+<hr>
+<p>한국 주식 코드는 여섯 자리 숫자입니다. 005930 하면 아는 사람만 알죠. 미국은 알파벳이라서 회사들이 <b>여기에 농담을</b> 넣습니다.</p>
+<h2>센스 자랑</h2>
+<ul><li><b>LUV</b> 사우스웨스트 항공. 사랑(love)이라는 뜻이고 본사 근처 공항 이름이 러브필드예요.</li><li><b>HOG</b> 할리데이비슨. 크고 시끄러운 오토바이의 별명입니다.</li><li><b>CAKE</b> 치즈케이크 팩토리. 설명이 필요 없네요.</li><li><b>FUN</b> 놀이공원 회사 시더페어가 오래 썼습니다.</li><li><b>BABA</b> 알리바바. 뒤만 땄어요.</li></ul>
+<p>포드는 그냥 <b>F</b> 한 글자입니다. 한 글자 티커는 몇 개 없어서 명예로 쳐요. 옛날 종이띠에 찍던 시절, 많이 거래되는 회사일수록 짧게 줄인 데서 온 전통입니다. 첫 티커는 1867년 유니언퍼시픽 철도 것이었대요.</p>
+<h2>착각해서 산 사람들</h2>
+<p>웃긴 일도 생깁니다. 화상회의 앱 줌이 뜨자 사람들이 <b>ZOOM이라는 티커</b>를 샀어요. 그런데 그건 전혀 다른 작은 회사였습니다. 진짜 줌은 ZM이었고요. 엉뚱한 회사 주가가 몇 배로 뛰어서 2020년에 감독당국이 거래를 멈췄어요. 트위터가 상장한다는 소식에 이름이 비슷한 파산한 전자제품 가게 주식이 폭등한 적도 있습니다.</p>
+<p>남의 일 같지만 한국에서도 이름 비슷한 회사나 우선주를 잘못 사는 일은 흔해요.</p>
+<h2>이름값</h2>
+<p>재밌는 티커를 쓰는 회사들이 성적이 좋았다는 연구도 있습니다. 기억하기 쉬우니 한 번 더 보게 된다는 설명이에요. 물론 슈퍼볼 지표 편을 읽으셨다면 <b>웃고 넘어가실</b> 수 있을 겁니다.</p>
+<p>사기 전에 확인할 건 하나예요. 내가 사려는 그 회사가 맞나. 의외로 이게 첫 번째 관문입니다.</p>
+<hr>
+<p><b>다음 이야기</b> 튤립 한 뿌리가 연봉 10년 치였던 겨울 <a href="https://kimbusae.com/blog/story-tulip-mania/" rel="nofollow">https://kimbusae.com/blog/story-tulip-mania/</a></p>
+<p><b>출처</b></p>
+<ul><li>Ticker symbol (Wikipedia) <a href="https://en.wikipedia.org/wiki/Ticker_symbol" rel="nofollow">https://en.wikipedia.org/wiki/Ticker_symbol</a></li></ul>
+<p><i>과거 사건을 정리한 개인 기록이에요. 나오는 회사와 상품은 예시일 뿐이고, 종목 추천이나 매매 권유가 아닙니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+</body>
+</html>

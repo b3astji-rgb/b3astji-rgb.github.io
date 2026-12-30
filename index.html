@@ -76,6 +76,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -208,8 +214,8 @@
   <div class="cats-grid">
     <a class="cat" href="/stock/">
       <span class="cat-name">주식</span>
-      <span class="cat-count">104편</span>
-      <ul><li>보조지표 35편 <b>36</b></li><li>2026 중간선거 <b>25</b></li><li>닷컴버블 검수 <b>12</b></li><li>시장 흐름 — 금리·물가·환율·섹터 <b>7</b></li><li>퀀트 <b>7</b></li><li>코스피·개미 <b>8</b></li><li>존버 멘탈 <b>4</b></li><li>트럼프 타임라인 <b>2</b></li><li>AI 대장주 뉴스 <b>3</b></li></ul>
+      <span class="cat-count">225편</span>
+      <ul><li>보조지표 35편 <b>36</b></li><li>2026 중간선거 <b>25</b></li><li>닷컴버블 검수 <b>12</b></li><li>시장 흐름 — 금리·물가·환율·섹터 <b>7</b></li><li>퀀트 <b>7</b></li><li>코스피·개미 <b>8</b></li><li>존버 멘탈 <b>4</b></li><li>트럼프 타임라인 <b>2</b></li><li>AI 대장주 뉴스 <b>3</b></li><li>주식 이야기 — 거품과 폭락 <b>25</b></li><li>주식 이야기 — 한국 증시 사건 <b>16</b></li><li>주식 이야기 — 사기와 가짜 <b>17</b></li><li>주식 이야기 — 주식에 미친 사람들 <b>20</b></li><li>주식 이야기 — 재밌는 주식 책 <b>17</b></li><li>주식 이야기 — 알아두면 웃긴 지식 <b>26</b></li></ul>
       <span class="cat-new">최근 · 보조지표 35개, 뭐부터 봐야 하나 다 재보고 정리했다</span>
     </a>
     <a class="cat" href="/ai/">
@@ -233,6 +239,154 @@
   </div>
 </section>
 <!-- /CATEGORIES -->
+
+<!-- STORIES -->
+<section class="feat story" id="stories" aria-label="주식 이야기">
+  <div class="feat-box">
+    <h2>주식 이야기 121편</h2>
+    <p>거품, 폭락, 사기꾼, 책, 쓸데없는데 재밌는 지식까지. 아무거나 눌러도 됩니다.</p>
+    <details open><summary>거품과 폭락 <b>25</b><span>튤립부터 아케고스까지</span></summary>
+    <ol>
+      <li><a href="/blog/story-tulip-mania/"><b>튤립 파동</b><span>꽃 한 송이가 연봉 열 배</span></a></li>
+      <li><a href="/blog/story-south-sea-bubble/"><b>남해회사</b><span>뉴턴도 물린 회사</span></a></li>
+      <li><a href="/blog/story-mississippi-bubble/"><b>미시시피 회사</b><span>종이돈으로 만든 부자들</span></a></li>
+      <li><a href="/blog/story-first-stock-voc/"><b>최초의 주식</b><span>1602년, 하녀도 주주였다</span></a></li>
+      <li><a href="/blog/story-railway-mania/"><b>철도 광풍</b><span>진짜 기술도 거품이 된다</span></a></li>
+      <li><a href="/blog/story-black-friday-1869/"><b>금 사재기 작전</b><span>대통령의 매제를 매수하라</span></a></li>
+      <li><a href="/blog/story-panic-of-1873/"><b>1873년 공황</b><span>철도왕의 은행이 무너진 날</span></a></li>
+      <li><a href="/blog/story-panic-of-1907/"><b>1907년 공황</b><span>서재에 갇힌 은행장들</span></a></li>
+      <li><a href="/blog/story-crash-of-1929/"><b>1929 대폭락</b><span>본전까지 25년</span></a></li>
+      <li><a href="/blog/story-nifty-fifty/"><b>니프티 피프티</b><span>한 번 사면 안 파는 주식</span></a></li>
+      <li><a href="/blog/story-silver-thursday/"><b>은 파동</b><span>은을 다 사버린 형제</span></a></li>
+      <li><a href="/blog/story-black-monday-1987/"><b>블랙 먼데이</b><span>하루에 22.6%</span></a></li>
+      <li><a href="/blog/story-japan-bubble/"><b>일본 버블</b><span>34년 걸린 본전</span></a></li>
+      <li><a href="/blog/story-black-wednesday/"><b>검은 수요일</b><span>한 나라를 이긴 펀드</span></a></li>
+      <li><a href="/blog/story-ltcm/"><b>LTCM</b><span>노벨상 둘이 만든 펀드</span></a></li>
+      <li><a href="/blog/story-dotcom-bubble/"><b>닷컴 버블</b><span>이름에 닷컴만 붙이면</span></a></li>
+      <li><a href="/blog/story-lehman-brothers/"><b>리먼 브라더스</b><span>158년 된 은행의 월요일</span></a></li>
+      <li><a href="/blog/story-volkswagen-squeeze/"><b>폭스바겐 숏스퀴즈</b><span>이틀 동안 세계 1위</span></a></li>
+      <li><a href="/blog/story-flash-crash-2010/"><b>플래시 크래시</b><span>36분 동안 사라진 돈</span></a></li>
+      <li><a href="/blog/story-covid-crash-2020/"><b>코로나 폭락</b><span>제일 빠른 폭락, 제일 빠른 회복</span></a></li>
+      <li><a href="/blog/story-negative-oil/"><b>마이너스 유가</b><span>돈 줄 테니 가져가라</span></a></li>
+      <li><a href="/blog/story-gamestop/"><b>게임스톱</b><span>개미가 헤지펀드를 이긴 날</span></a></li>
+      <li><a href="/blog/story-silicon-valley-bank/"><b>실리콘밸리은행</b><span>스마트폰 뱅크런</span></a></li>
+      <li><a href="/blog/story-beanie-babies/"><b>비니 베이비</b><span>인형으로 은퇴하려던 사람들</span></a></li>
+      <li><a href="/blog/story-archegos/"><b>아케고스</b><span>이틀에 200억 달러</span></a></li>
+    </ol></details>
+    <details><summary>한국 증시 사건 <b>16</b><span>1896년 미두장부터 유령주식까지</span></summary>
+    <ol>
+      <li><a href="/blog/story-incheon-rice-futures/"><b>인천 미두장</b><span>1896년에도 선물 하다 망했다</span></a></li>
+      <li><a href="/blog/story-korea-exchange-1956/"><b>한국 증시 첫날</b><span>상장사 12개로 시작했다</span></a></li>
+      <li><a href="/blog/story-stock-scandal-1962/"><b>1962년 증권파동</b><span>나라 기관이 작전을 했다</span></a></li>
+      <li><a href="/blog/story-kospi-history/"><b>코스피의 일생</b><span>100에서 9,000까지</span></a></li>
+      <li><a href="/blog/story-imf-1997/"><b>1997 외환위기</b><span>코스피 280</span></a></li>
+      <li><a href="/blog/story-saerom/"><b>새롬기술</b><span>다섯 달에 150배</span></a></li>
+      <li><a href="/blog/story-buy-korea/"><b>바이코리아 열풍</b><span>애국심으로 산 펀드</span></a></li>
+      <li><a href="/blog/story-kosdaq-history/"><b>코스닥</b><span>아직도 2000년을 못 넘었다</span></a></li>
+      <li><a href="/blog/story-credit-card-crisis/"><b>카드대란</b><span>고등학생에게도 카드를 줬다</span></a></li>
+      <li><a href="/blog/story-donghak-ants/"><b>동학개미운동</b><span>외국인이 던진 걸 다 받았다</span></a></li>
+      <li><a href="/blog/story-circuit-breaker/"><b>서킷브레이커</b><span>시장을 끄는 스위치</span></a></li>
+      <li><a href="/blog/story-samsung-securities-ghost-stock/"><b>유령주식 사건</b><span>1,000원 대신 1,000주</span></a></li>
+      <li><a href="/blog/story-hanmag-order-error/"><b>한맥투자증권</b><span>143초에 사라진 회사</span></a></li>
+      <li><a href="/blog/story-short-selling-korea/"><b>공매도 이야기</b><span>한국에서 제일 미움받는 매매</span></a></li>
+      <li><a href="/blog/story-option-shock-2010/"><b>11·11 옵션쇼크</b><span>빼빼로데이의 마지막 10분</span></a></li>
+      <li><a href="/blog/story-empty-account-1990/"><b>깡통계좌</b><span>주식은 없고 빚만 남았다</span></a></li>
+    </ol></details>
+    <details><summary>사기와 가짜 <b>17</b><span>폰지, 엔론, 테라노스</span></summary>
+    <ol>
+      <li><a href="/blog/story-charles-ponzi/"><b>폰지 사기</b><span>우표 쿠폰으로 시작했다</span></a></li>
+      <li><a href="/blog/story-bernie-madoff/"><b>버나드 메이도프</b><span>제일 믿을 만한 사기꾼</span></a></li>
+      <li><a href="/blog/story-enron/"><b>엔론</b><span>미국에서 제일 혁신적인 회사</span></a></li>
+      <li><a href="/blog/story-worldcom/"><b>월드컴</b><span>비용을 재산으로 적은 회사</span></a></li>
+      <li><a href="/blog/story-theranos/"><b>테라노스</b><span>피 한 방울의 거짓말</span></a></li>
+      <li><a href="/blog/story-bre-x/"><b>브리엑스</b><span>금 없는 금광</span></a></li>
+      <li><a href="/blog/story-wirecard/"><b>와이어카드</b><span>사라진 19억 유로</span></a></li>
+      <li><a href="/blog/story-nick-leeson-barings/"><b>베어링스 은행</b><span>스물여덟이 무너뜨린 은행</span></a></li>
+      <li><a href="/blog/story-ftx-collapse/"><b>FTX</b><span>아흐레 만에 사라진 거래소</span></a></li>
+      <li><a href="/blog/story-salad-oil-scandal/"><b>샐러드유 사기</b><span>기름 탱크를 열었더니 물</span></a></li>
+      <li><a href="/blog/story-societe-generale-kerviel/"><b>소시에테 제네랄</b><span>신입 트레이더의 49억 유로</span></a></li>
+      <li><a href="/blog/story-stratton-oakmont/"><b>스트래튼 오크몬트</b><span>월가의 늑대 진짜 회사</span></a></li>
+      <li><a href="/blog/story-zzzz-best/"><b>지지지지 베스트</b><span>고등학생이 만든 1억 달러 사기</span></a></li>
+      <li><a href="/blog/story-match-king-kreuger/"><b>성냥왕</b><span>세계 성냥의 3분의 2를 가진 남자</span></a></li>
+      <li><a href="/blog/story-poyais-macgregor/"><b>포야이스</b><span>없는 나라의 국채를 판 남자</span></a></li>
+      <li><a href="/blog/story-luckin-coffee/"><b>루이싱커피</b><span>영수증 줍던 사람들</span></a></li>
+      <li><a href="/blog/story-stock-exchange-hoax-1814/"><b>1814년 가짜뉴스</b><span>나폴레옹이 죽었다</span></a></li>
+    </ol></details>
+    <details><summary>주식에 미친 사람들 <b>20</b><span>버핏, 리버모어, 혼마</span></summary>
+    <ol>
+      <li><a href="/blog/story-jesse-livermore/"><b>제시 리버모어</b><span>네 번 부자, 네 번 빈털터리</span></a></li>
+      <li><a href="/blog/story-hetty-green/"><b>헤티 그린</b><span>월가의 마녀</span></a></li>
+      <li><a href="/blog/story-warren-buffett/"><b>워런 버핏</b><span>열한 살에 첫 주식</span></a></li>
+      <li><a href="/blog/story-charlie-munger/"><b>찰리 멍거</b><span>거꾸로 생각하는 할아버지</span></a></li>
+      <li><a href="/blog/story-benjamin-graham/"><b>벤저민 그레이엄</b><span>미스터 마켓</span></a></li>
+      <li><a href="/blog/story-george-soros/"><b>조지 소로스</b><span>틀렸다는 걸 빨리 아는 사람</span></a></li>
+      <li><a href="/blog/story-peter-lynch/"><b>피터 린치</b><span>마트에서 종목 찾기</span></a></li>
+      <li><a href="/blog/story-john-bogle/"><b>존 보글</b><span>바보짓이라 불린 발명</span></a></li>
+      <li><a href="/blog/story-jim-simons/"><b>짐 사이먼스</b><span>암호 해독가의 펀드</span></a></li>
+      <li><a href="/blog/story-john-templeton/"><b>존 템플턴</b><span>전쟁 난 날 104개를 샀다</span></a></li>
+      <li><a href="/blog/story-nathan-rothschild/"><b>로스차일드 전설</b><span>워털루의 비둘기는 없었다</span></a></li>
+      <li><a href="/blog/story-jp-morgan/"><b>J. P. 모건</b><span>타이타닉을 안 탄 은행가</span></a></li>
+      <li><a href="/blog/story-keynes-investor/"><b>투자자 케인스</b><span>경제학자도 깡통을 찼다</span></a></li>
+      <li><a href="/blog/story-edward-thorp/"><b>에드워드 소프</b><span>카지노를 이긴 수학 교수</span></a></li>
+      <li><a href="/blog/story-michael-burry/"><b>마이클 버리</b><span>혼자 맞았던 사람</span></a></li>
+      <li><a href="/blog/story-charles-dow/"><b>찰스 다우</b><span>다우지수의 다우 씨</span></a></li>
+      <li><a href="/blog/story-jay-gould/"><b>제이 굴드</b><span>월가에서 제일 미움받은 남자</span></a></li>
+      <li><a href="/blog/story-homma-munehisa/"><b>혼마 무네히사</b><span>캔들차트의 전설</span></a></li>
+      <li><a href="/blog/story-muriel-siebert/"><b>뮤리얼 시버트</b><span>1,365명 중 한 명</span></a></li>
+      <li><a href="/blog/story-ronald-wayne/"><b>로널드 웨인</b><span>애플 10%를 800달러에</span></a></li>
+    </ol></details>
+    <details><summary>재밌는 주식 책 <b>17</b><span>사기 전에 읽는 한 편</span></summary>
+    <ol>
+      <li><a href="/blog/story-book-stock-operator/"><b>어느 주식투자자의 회상</b><span>100년 된 트레이더의 고백</span></a></li>
+      <li><a href="/blog/story-book-intelligent-investor/"><b>현명한 투자자</b><span>버핏이 스무 살에 읽은 책</span></a></li>
+      <li><a href="/blog/story-book-madness-of-crowds/"><b>대중의 미망과 광기</b><span>1841년의 거품 보고서</span></a></li>
+      <li><a href="/blog/story-book-random-walk/"><b>랜덤워크</b><span>원숭이와 펀드매니저</span></a></li>
+      <li><a href="/blog/story-book-one-up/"><b>전설로 떠나는 월가의 영웅</b><span>마트에서 시작하는 투자 책</span></a></li>
+      <li><a href="/blog/story-book-liars-poker/"><b>라이어스 포커</b><span>신입사원이 본 월가</span></a></li>
+      <li><a href="/blog/story-book-big-short/"><b>빅쇼트</b><span>아무도 안 믿어준 사람들</span></a></li>
+      <li><a href="/blog/story-book-genius-failed/"><b>천재들의 실패</b><span>천재들의 머니게임</span></a></li>
+      <li><a href="/blog/story-book-flash-boys/"><b>플래시 보이스</b><span>0.004초를 산 사람들</span></a></li>
+      <li><a href="/blog/story-book-thinking-fast-slow/"><b>생각에 관한 생각</b><span>왜 손해가 두 배로 아플까</span></a></li>
+      <li><a href="/blog/story-book-black-swan/"><b>블랙 스완</b><span>1,000일 동안 행복했던 칠면조</span></a></li>
+      <li><a href="/blog/story-book-common-stocks/"><b>위대한 기업에 투자하라</b><span>수소문의 기술</span></a></li>
+      <li><a href="/blog/story-book-irrational-exuberance/"><b>비이성적 과열</b><span>출간한 달에 거품이 터졌다</span></a></li>
+      <li><a href="/blog/story-book-confusion/"><b>혼돈 속의 혼돈</b><span>1688년에 나온 첫 주식 책</span></a></li>
+      <li><a href="/blog/story-book-barbarians/"><b>문 앞의 야만인들</b><span>과자 회사 쟁탈전</span></a></li>
+      <li><a href="/blog/story-book-market-wizards/"><b>시장의 마법사들</b><span>고수들은 다 말이 다르다</span></a></li>
+      <li><a href="/blog/story-book-customers-yachts/"><b>고객의 요트는 어디에</b><span>제일 웃긴 투자 책</span></a></li>
+    </ol></details>
+    <details><summary>알아두면 웃긴 지식 <b>26</b><span>황소, 산타, 빅맥</span></summary>
+    <ol>
+      <li><a href="/blog/story-bull-and-bear/"><b>황소와 곰</b><span>왜 하필 황소와 곰일까</span></a></li>
+      <li><a href="/blog/story-wall-street-name/"><b>월스트리트</b><span>진짜 벽이 있었다</span></a></li>
+      <li><a href="/blog/story-buttonwood-agreement/"><b>버튼우드 협약</b><span>나무 아래 24명</span></a></li>
+      <li><a href="/blog/story-dow-jones-history/"><b>다우지수</b><span>30개로 세상을 보는 법</span></a></li>
+      <li><a href="/blog/story-spy-first-etf/"><b>첫 ETF</b><span>창고 영수증에서 온 아이디어</span></a></li>
+      <li><a href="/blog/story-ticker-tape/"><b>티커테이프</b><span>종이띠로 보던 주가</span></a></li>
+      <li><a href="/blog/story-first-short-seller/"><b>최초의 공매도</b><span>회사에 화난 최대 주주</span></a></li>
+      <li><a href="/blog/story-sell-in-may/"><b>5월에 팔아라</b><span>코스피로 직접 세봤다</span></a></li>
+      <li><a href="/blog/story-january-effect/"><b>1월 효과</b><span>코스피 1월은 진짜 셌나</span></a></li>
+      <li><a href="/blog/story-super-bowl-indicator/"><b>슈퍼볼 지표</b><span>미식축구로 주가 맞히기</span></a></li>
+      <li><a href="/blog/story-hemline-index/"><b>치마길이 지수</b><span>치마가 짧아지면 주가가 오른다</span></a></li>
+      <li><a href="/blog/story-charging-bull/"><b>돌진하는 황소</b><span>불법 주차된 동상</span></a></li>
+      <li><a href="/blog/story-black-scholes/"><b>블랙숄즈</b><span>우산값을 계산하는 공식</span></a></li>
+      <li><a href="/blog/story-witching-day/"><b>네 마녀의 날</b><span>마녀가 오는 목요일</span></a></li>
+      <li><a href="/blog/story-big-mac-index/"><b>빅맥지수</b><span>햄버거로 재는 환율</span></a></li>
+      <li><a href="/blog/story-dojima-rice-exchange/"><b>도지마 쌀거래소</b><span>세계 최초의 선물시장</span></a></li>
+      <li><a href="/blog/story-berkshire-mistake/"><b>버크셔 해서웨이</b><span>버핏이 화나서 산 회사</span></a></li>
+      <li><a href="/blog/story-nasdaq-history/"><b>나스닥</b><span>건물 없는 거래소</span></a></li>
+      <li><a href="/blog/story-skyscraper-curse/"><b>마천루의 저주</b><span>제일 높은 빌딩이 서면</span></a></li>
+      <li><a href="/blog/story-santa-rally/"><b>산타랠리</b><span>코스피에 산타는 왔을까</span></a></li>
+      <li><a href="/blog/story-lipstick-effect/"><b>립스틱 효과</b><span>불황에 잘 팔리는 것</span></a></li>
+      <li><a href="/blog/story-dogs-of-the-dow/"><b>다우의 개</b><span>제일 못난 열 개 사기</span></a></li>
+      <li><a href="/blog/story-credit-default-swap/"><b>CDS</b><span>남의 집에 드는 화재보험</span></a></li>
+      <li><a href="/blog/story-nixon-shock/"><b>닉슨 쇼크</b><span>달러가 종이가 된 날</span></a></li>
+      <li><a href="/blog/story-apple-near-death/"><b>애플 파산 직전</b><span>90일 남았던 회사</span></a></li>
+      <li><a href="/blog/story-ticker-symbols/"><b>재밌는 티커</b><span>주식 코드로 장난치기</span></a></li>
+    </ol></details>
+  </div>
+</section>
+<!-- /STORIES -->
 
 <main>
   <article id="story">
