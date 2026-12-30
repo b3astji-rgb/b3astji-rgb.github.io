@@ -8,19 +8,28 @@ window.PL_LIST=[["indicator-guide-20261230", "보조지표 35개"], ["indicator-
   var css = document.createElement("style");
   css.textContent = '.pl-bg{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:12px;animation:pl-in .25s}' +
     '@keyframes pl-in{from{opacity:0}}.pl-box{--w:min(92vw,400px,calc((100dvh - 84px)*9/16));width:var(--w);border-radius:18px;overflow:hidden;background:#141312;box-shadow:0 24px 70px rgba(0,0,0,.6);font-family:Pretendard,-apple-system,sans-serif}' +
-    '.pl-v{position:relative;aspect-ratio:9/16;background:#141312}.pl-v video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}' +
-    '.pl-box button,.pl-box a.pl-n,.pl-open{font:inherit;border:0;cursor:pointer;text-decoration:none}' +
+    '.pl-top video{cursor:pointer}.pl-v{position:relative;aspect-ratio:9/16;background:#141312}.pl-v video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}' +
+    '.pl-top button,.pl-box button,.pl-box a.pl-n,.pl-open{font:inherit;border:0;cursor:pointer;text-decoration:none}' +
     '.pl-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.5);color:#fff;font-size:20px!important;line-height:40px;padding:0}' +
     '.pl-s{position:absolute;top:8px;left:8px;height:40px;padding:0 14px;border-radius:20px;background:#28649E;color:#fff;font-size:14px!important;font-weight:700!important}.pl-s.on{background:rgba(0,0,0,.5)}' +
     '.pl-b{display:flex;height:48px;border-top:1px solid #2c2a28}.pl-b>*{flex:1;display:flex;align-items:center;justify-content:center;background:none;color:#b9b2a9;font-size:14px!important;white-space:nowrap;padding:0 4px}.pl-b>*+*{border-left:1px solid #2c2a28!important}.pl-b .pl-n{color:#fff;font-weight:700}' +
     '.pl-box :focus-visible{outline:2px solid #7fb4e6;outline-offset:-3px}.pl-open{display:inline-block;margin:0 0 1.4em;padding:10px 16px;border-radius:20px;background:#28649E;color:#fff;font-size:14px;font-weight:700}';
   document.head.appendChild(css);
-  var bg = null, last = null;
+  var bg = null, last = null, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // 글 맨 위에 붙은 영상
+  var tv = document.querySelector(".pl-top video"), tb = null;
+  function topPlay() { if (tv && !calm && !bg) { var p = tv.play(); if (p) p.catch(function () {}); } }
+  if (tv) {
+    tb = document.createElement("button"); tb.className = "pl-s"; tb.type = "button"; tv.parentNode.appendChild(tb);
+    tv.onvolumechange = function () { tb.textContent = tv.muted ? "🔊 소리 켜기" : "🔇 끄기"; tb.classList.toggle("on", !tv.muted); }; tv.muted = true; tv.onvolumechange();
+    tb.onclick = function () { tv.muted = !tv.muted; if (!tv.muted) { tv.currentTime = 0; tv.play(); } };
+    tv.onclick = function () { tv.paused ? tv.play() : tv.pause(); };
+  }
   function close(save) {
     if (!bg) return;
     if (save) try { localStorage.setItem(KEY, today); } catch (e) {}
     bg.querySelector("video").pause(); bg.remove(); bg = null; document.documentElement.style.overflow = "";
-    document.removeEventListener("keydown", key); if (last && last.focus) last.focus();
+    document.removeEventListener("keydown", key); topPlay(); if (last && last.focus) last.focus();
   }
   function key(e) {
     if (e.key === "Escape") return close();
@@ -31,6 +40,7 @@ window.PL_LIST=[["indicator-guide-20261230", "보조지표 35개"], ["indicator-
   }
   function open(sound) {
     if (bg) return;
+    if (tv) { tv.pause(); tv.muted = true; }
     last = document.activeElement; bg = document.createElement("div"); bg.className = "pl-bg";
     bg.innerHTML = '<div class="pl-box" role="dialog" aria-modal="true" aria-label="이 글의 플레이리스트 영상"><div class="pl-v"><video src="pl.mp4" poster="pl.jpg" loop playsinline preload="auto"></video><button class="pl-s" type="button"></button><button class="pl-x" type="button" aria-label="닫기">✕</button></div>' +
       '<div class="pl-b"><button class="pl-t" type="button">오늘 하루 안 보기</button>' + (next ? '<a class="pl-n" href="/blog/' + next[0] + '/#pl">다음 곡 ▶</a>' : "") + '<button class="pl-c" type="button">글 읽기</button></div></div>';
@@ -51,5 +61,5 @@ window.PL_LIST=[["indicator-guide-20261230", "보조지표 35개"], ["indicator-
   var d = document.querySelector("article .date"), o = document.createElement("button");
   o.className = "pl-open"; o.type = "button"; o.textContent = "♪ 이 글, 플리로 듣기"; o.onclick = function () { open(true); };
   if (d) d.after(o);
-  if (location.hash === "#pl") open(true); else if (!hidden) open(false);
+  if (location.hash === "#pl") open(true); else if (!hidden) open(false); else topPlay();
 })();
