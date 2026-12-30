@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -178,7 +184,7 @@
 <h2>실제로 재봤습니다</h2>
 <img src="01.jpg" alt="2026년 코스피 삼선전환도" loading="lazy">
 <p>양전환한 날 종가에 사고 음전환한 날 종가에 팔았습니다. 비용은 뺐어요.</p>
-<table><tr><th></th><th>결과</th></tr><tr><td>26년 동안</td><td>230번 (1년에 8.5번)</td></tr><tr><td>번 비율</td><td>46.1%</td></tr><tr><td>벌 때 평균</td><td>+4.14%</td></tr><tr><td>잃을 때 평균</td><td>−3.04%</td></tr><tr><td>한 번에 평균</td><td><b>+0.27%</b></td></tr></table>
+<table><tr><th></th><th>결과</th></tr><tr><td>27년 동안</td><td>230번 (1년에 8.5번)</td></tr><tr><td>번 비율</td><td>46.1%</td></tr><tr><td>벌 때 평균</td><td>+4.14%</td></tr><tr><td>잃을 때 평균</td><td>−3.04%</td></tr><tr><td>한 번에 평균</td><td><b>+0.27%</b></td></tr></table>
 <p>기대보다 못했습니다. 추세 지표들과 비교하면 이래요.</p>
 <table><tr><th>지표</th><th>한 번에 평균</th><th>벌 때 ÷ 잃을 때</th></tr><tr><td>돈치안 20/10 (23편)</td><td>+2.19%</td><td>2.6배</td></tr><tr><td>슈퍼트렌드 (30편)</td><td>+2.06%</td><td>2.1배</td></tr><tr><td>파라볼릭 SAR (20편)</td><td>+0.53%</td><td>1.8배</td></tr><tr><td><b>삼선전환도</b></td><td><b>+0.27%</b></td><td><b>1.4배</b></td></tr></table>
 <p>승률은 비슷한데 벌 때 덜 벌었어요. 세 개를 뒤집어야 하니 <b>꺾인 걸 늦게 알아차리고, 다시 오르는 것도 늦게 알아차립니다.</b> 양쪽에서 조금씩 손해를 봐요.</p>
@@ -190,7 +196,7 @@
 <h3>지금은 어디에</h3>
 <p>12월 11일(5,064)에 음전환한 뒤로 그대로입니다. 최근 막대 세 개는 이래요.</p>
 <ul><li>5,349 → 5,518 (빨강)</li><li>5,349 → 5,064 (파랑)</li><li>5,064 → 5,010 (파랑)</li></ul>
-<p>다시 양전환하려면 세 막대의 제일 높은 곳, <b>5,518을 넘어서 끝나야</b> 합니다. 12월 29일 종가가 5,238이니 280포인트가 남았어요. 거꾸로 파란 막대가 하나 더 생기려면 5,010 아래에서 끝나야 하고요. 12월 15일 뒤로 두 주 동안 막대가 하나도 안 생겼습니다. <b>삼선전환도의 눈에는 이번 두 주가 없었던 시간이에요.</b></p>
+<p>다시 양전환하려면 세 막대의 제일 높은 곳, <b>5,518.27을 넘어서 끝나야</b> 합니다. 파란 막대가 하나 더 생기면 이 기준도 바뀌고요. 12월 29일 종가가 5,238이니 280포인트가 남았어요. 거꾸로 파란 막대가 하나 더 생기려면 5,010 아래에서 끝나야 하고요. 12월 15일 뒤로 두 주 동안 막대가 하나도 안 생겼습니다. <b>삼선전환도의 눈에는 이번 두 주가 없었던 시간이에요.</b></p>
 <p>이게 이 차트의 제일 좋은 점이라고 생각합니다. 매일 뉴스가 쏟아졌는데 "아무 일도 없었다"고 말해주거든요.</p>
 <h2>쓸 만한 자리: 기준 가격 두 개 뽑기</h2>
 <p>위에서 한 것처럼 <b>지금 방향이 바뀌는 가격과 이어지는 가격</b>을 뽑는 데 쓰면 좋습니다. 5,518과 5,010. 이 사이에서 일어나는 일은 소음으로 치자고 정하는 거예요. 매일 흔들리는 사람에게 울타리를 쳐줍니다.</p>
@@ -206,15 +212,15 @@
 <p><b>Q. 거래량은 어떻게 봐요?</b></p>
 <p>이 차트에는 날짜가 없어서 거래량을 붙이기 어렵습니다. 보통 봉으로 돌아가서 보세요.</p>
 <p><b>Q. 하이킨아시랑 뭐가 달라요?</b></p>
-<p>하이킨아시는 매일 그리되 가격을 섞고, 삼선전환도는 진짜 종가를 쓰되 날을 건너뜁니다. 그래서 <b>삼선전환도의 가격은 진짜예요.</b> 손절선을 잡는 데 써도 어긋나지 않습니다.</p>
+<p>하이킨아시는 매일 그리되 가격을 섞고, 삼선전환도는 진짜 종가를 쓰되 날을 건너뜁니다. 그래서 <b>삼선전환도의 가격은 진짜예요.</b> 다만 그 가격에 꼭 팔 수 있다는 뜻은 아니에요.</p>
 <h2>잘 틀리는 자리</h2>
 <ul><li><b>막대 개수를 날짜로 착각하는 것.</b> 막대 열 개가 열흘일 수도, 석 달일 수도 있습니다.</li><li><b>빠르게 오른 뒤의 음전환을 기다리는 것.</b> 이미 많이 빠진 다음에 옵니다.</li><li><b>막대가 안 생기면 안전하다고 느끼는 것.</b> 세 개를 뒤집기 직전까지 빠져도 화면은 조용합니다.</li></ul>
 <h2>직접 해볼 것 하나</h2>
-<p>내 종목을 삼선전환도로 켜고, 마지막 막대 세 개의 제일 높은 가격과 제일 낮은 가격을 적으세요. 그 두 숫자를 포스트잇에 써서 붙여두고, 둘 중 하나를 넘을 때까지 차트를 안 열어보세요. 며칠이나 참았는지가 이 실험의 진짜 결과입니다.</p>
+<p>내 종목을 삼선전환도로 켜고, 마지막 막대 세 개의 제일 높은 가격과 제일 낮은 가격을 적으세요. 그 두 숫자를 포스트잇에 써서 붙여두고, 둘 중 하나를 넘을 때까지 내가 차트를 몇 번 열어보는지 세어보세요. 막대가 안 생긴 동안 실제 가격이 얼마나 움직였는지도 같이요. 그 두 숫자가 이 실험의 진짜 결과입니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>新値足の見方 (라쿠텐증권) <a href="https://www.rakuten-sec.co.jp/MarketSpeed/onLineHelp/msman2_5_2_12.html" rel="nofollow">https://www.rakuten-sec.co.jp/MarketSpeed/onLineHelp/msman2_5_2_12.html</a></li><li>Line break chart (TradingView) <a href="https://jp.tradingview.com/support/solutions/43000502273/" rel="nofollow">https://jp.tradingview.com/support/solutions/43000502273/</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>新値足の見方 (라쿠텐증권) <a href="https://www.rakuten-sec.co.jp/MarketSpeed/onLineHelp/msman2_5_2_12.html" rel="nofollow">https://www.rakuten-sec.co.jp/MarketSpeed/onLineHelp/msman2_5_2_12.html</a></li><li>Line break chart (TradingView) <a href="https://jp.tradingview.com/support/solutions/43000502273/" rel="nofollow">https://jp.tradingview.com/support/solutions/43000502273/</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 33편 하이킨아시 <a href="https://kimbusae.com/blog/indicator-33-heikin-ashi/" rel="nofollow">https://kimbusae.com/blog/indicator-33-heikin-ashi/</a></li><li>다음 편: 35편 VIX <a href="https://kimbusae.com/blog/indicator-35-vix/" rel="nofollow">https://kimbusae.com/blog/indicator-35-vix/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

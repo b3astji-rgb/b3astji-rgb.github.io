@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -181,28 +187,28 @@
 <p>지표 추가에서 'ATR'을 찾으면 됩니다. 기간은 14가 기본이에요. 차트 아래에 선 하나가 생기는데, 0에서 100 사이 같은 정해진 범위가 없습니다. 그냥 원이나 포인트예요. 그래서 70 넘으면 과열 같은 기준선이 없습니다. 선이 올라가면 거칠어지는 중, 내려가면 잔잔해지는 중. 그게 전부입니다.</p>
 <h2>실제로 재봤습니다: 다른 시장이 된 코스피</h2>
 <img src="01.jpg" alt="2026년 코스피 ATR" loading="lazy">
-<p>ATR을 종가로 나눈 값으로 26년을 쭉 봤습니다.</p>
+<p>ATR을 종가로 나눈 값으로 27년을 쭉 봤습니다.</p>
 <table><tr><th>언제</th><th>하루 흔들림(중간값)</th></tr><tr><td>2000년 이후 전체</td><td>1.43%</td></tr><tr><td>2017년</td><td>0.77%</td></tr><tr><td>2026년</td><td><b>4.31%</b></td></tr></table>
-<p>2026년 7월 29일에는 9.18%까지 갔습니다. 2000년 이후 제일 높은 값이에요. 금융위기였던 2008년의 최고가 8.22%였습니다.</p>
+<p>2026년 7월 29일에는 9.29%까지 갔습니다. 2000년 이후 제일 높은 값이에요. 금융위기였던 2008년의 최고가 8.22%였습니다.</p>
 <p>이 숫자를 보고 나면 올해 손절이 왜 그렇게 자주 걸렸는지 짐작이 됩니다. 하루에 4%씩 흔들리는 장에서 5% 손절선은 방 안에서 팔 벌리고 서 있는 것과 같아요. 가만히 있어도 어딘가 닿습니다.</p>
 <h3>ATR이 높으면 떨어질까?</h3>
 <p>많이 하는 오해라 세어봤습니다. ATR이 제일 높았던 10%의 날(3.12% 이상)과 제일 낮았던 10%의 날(0.90% 이하)을 골라 20거래일 뒤를 봤어요.</p>
-<table><tr><th></th><th>20거래일 뒤 오른 비율</th><th>20거래일 동안 움직인 크기</th></tr><tr><td>아주 거친 날</td><td>52.4%</td><td>평균 8.77%</td></tr><tr><td>아주 잔잔한 날</td><td>55.3%</td><td>평균 2.36%</td></tr><tr><td>평소</td><td>56.5%</td><td>평균 4.89%</td></tr></table>
+<table><tr><th></th><th>20거래일 뒤 오른 비율</th><th>20거래일 뒤 처음 자리에서 멀어진 크기</th></tr><tr><td>아주 거친 날</td><td>52.4%</td><td>평균 8.77%</td></tr><tr><td>아주 잔잔한 날</td><td>55.3%</td><td>평균 2.36%</td></tr><tr><td>평소</td><td>56.5%</td><td>평균 4.89%</td></tr></table>
 <p>오른 비율은 크게 다르지 않습니다. 그런데 <b>움직인 크기는 네 배 가까이</b> 차이가 나요. ATR은 약속을 지켰습니다. 방향은 모른다고 했고, 크기는 안다고 했으니까요. 거친 날 다음에는 거친 날이 옵니다.</p>
 <h2>쓸 만한 자리 하나: 손절선을 종목에 맞추기</h2>
 <p>ATR의 제일 유명한 쓰임새입니다. "최근 고점에서 ATR의 몇 배만큼 내려오면 그만 본다"로 정하는 거예요. 척 르보라는 사람이 만든 방법으로 알려져 있고, 샹들리에처럼 천장에서 매달아 내린다고 해서 '샹들리에 청산'이라고 부릅니다. 보통 22일 최고가에서 ATR 3배를 뺍니다.</p>
-<p>올여름 코스피에 대봤어요.</p>
-<ul><li><b>3배</b>: 6월 8일(7,484)에 한 번 걸리고, 7월 2일(7,648)에 또 걸렸습니다.</li><li><b>2배</b>: 6월 5일(8,161), 6월 23일(8,204), 6월 26일(8,411)에 걸렸습니다.</li></ul>
+<p>올여름 코스피에 대봤어요. 22일 최고가와 ATR(14)을 쓰고, 종가가 선을 새로 깬 날만 셌습니다.</p>
+<ul><li><b>3배</b>: 6월 8일(7,484)에 한 번 걸리고, 7월 2일(7,648)과 7일(7,656)에 또 걸렸습니다.</li><li><b>2배</b>: 6월 5일(8,161), 6월 23일(8,204), 6월 26일(8,411), 7월 1일(8,303)에 걸렸습니다.</li></ul>
 <p>6월 8일에 걸린 사람은 약이 올랐을 겁니다. 2주 뒤에 지수가 9,115까지 갔으니까요. 7월 2일에 걸린 사람은 지금 생각하면 잘 나온 거고요. 배수를 줄이면 빨리 나오는 대신 자주 속고, 늘리면 덜 속는 대신 늦게 나옵니다. 공짜는 없어요. ATR이 해주는 건 <b>배수라는 하나의 자로 모든 종목을 같이 재게 해주는 것</b>까지입니다.</p>
 <h2>쓸 만한 자리 둘: 얼마나 담을지 정하기</h2>
 <p>이건 정말 쓸모가 있습니다. 하루에 흔들려도 괜찮은 돈을 먼저 정하는 거예요.</p>
 <p>하루에 1만 원까지는 출렁여도 잠이 온다고 해볼게요.</p>
-<ul><li>A종목: 하루 흔들림 1% → 100만 원어치까지</li><li>B종목: 하루 흔들림 5% → 20만 원어치까지</li></ul>
-<p>둘 다 하루에 1만 원쯤 움직입니다. 그런데 보통은 반대로 하죠. 더 화끈한 B를 더 많이 삽니다. 그래서 계좌 전체가 B의 기분을 따라가요. ATR은 뭘 살지는 모르지만, <b>내가 지금 얼마나 큰 놀이기구에 타고 있는지</b>는 알려줍니다.</p>
+<ul><li>A종목: 하루 흔들림 1%, 100만 원어치 → 하루에 1만 원쯤</li><li>B종목: 하루 흔들림 5%, 20만 원어치 → 하루에 1만 원쯤</li></ul>
+<p>넣은 돈은 다섯 배 차이인데 하루에 움직이는 돈은 비슷합니다. 평균이 그렇다는 거지 최대로 잃는 돈이 1만 원이라는 말은 아니에요. 그런데 보통은 반대로 하죠. 더 화끈한 B를 더 많이 삽니다. 그래서 계좌 전체가 B의 기분을 따라가요. ATR은 뭘 살지는 모르지만, <b>내가 지금 얼마나 큰 놀이기구에 타고 있는지</b>는 알려줍니다.</p>
 <h2>따라 해보기: 같은 50만 원, 다른 손절선</h2>
 <p>숫자를 넣어서 끝까지 한번 가볼게요. 두 종목이 다 지금 10,000원이고, 나는 각각 50만 원어치(50주)를 갖고 있습니다.</p>
 <table><tr><th></th><th>얌전한 종목</th><th>거친 종목</th></tr><tr><td>ATR(14)</td><td>100원 (1%)</td><td>500원 (5%)</td></tr><tr><td>ATR 2배</td><td>200원</td><td>1,000원</td></tr><tr><td>그만 볼 가격</td><td>9,800원</td><td>9,000원</td></tr><tr><td>거기까지 가면 잃는 돈</td><td>10,000원</td><td>50,000원</td></tr></table>
-<p>거리를 종목에 맞췄더니 이번엔 <b>잃는 돈이 다섯 배</b> 차이 납니다. 손절선만 바꾸고 산 양을 안 바꾸면 이렇게 돼요. 둘 다 만 원만 잃고 싶다면 거친 종목은 10주만 있어야 합니다. 10주 × 1,000원 = 10,000원.</p>
+<p>거리를 종목에 맞췄더니 이번엔 <b>잃는 돈이 다섯 배</b> 차이 납니다. 손절선만 바꾸고 산 양을 안 바꾸면 이렇게 돼요. 거친 종목이 10주였다면 10주 × 1,000원 = 10,000원으로 비슷해져요. 단, 딱 그 선에서 팔렸을 때 얘기입니다. 아침에 선보다 한참 아래에서 시작하면 더 잃어요. 앞에서 본 그 <b>밤사이 점프</b> 때문에요.</p>
 <p>순서가 이겁니다. <b>잃어도 되는 돈을 정한다 → ATR로 거리를 정한다 → 나눠서 몇 주인지 나온다.</b> 보통은 몇 주 살지부터 정하고 나머지를 끼워 맞추죠. 순서만 뒤집어도 같은 종목이 다르게 느껴집니다.</p>
 <h2>자주 나오는 질문</h2>
 <p><b>Q. ATR이 갑자기 확 올라가면 무슨 뜻인가요?</b></p>
@@ -217,8 +223,8 @@
 <p>내가 가진 종목마다 ATR을 현재 가격으로 나눠서 한 줄로 세워보세요. 그다음 그 옆에 내가 넣은 돈을 적으세요. 제일 거친 종목에 제일 많은 돈이 들어 있다면, 그게 요즘 잠을 설친 이유일 수 있습니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>J. Welles Wilder Jr. (Wikipedia) <a href="https://en.wikipedia.org/wiki/J._Welles_Wilder_Jr." rel="nofollow">https://en.wikipedia.org/wiki/J._Welles_Wilder_Jr.</a></li><li>New Concepts in Technical Trading Systems (Macroption) <a href="https://www.macroption.com/new-concepts-in-technical-trading-systems/" rel="nofollow">https://www.macroption.com/new-concepts-in-technical-trading-systems/</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>J. Welles Wilder Jr. (Wikipedia) <a href="https://en.wikipedia.org/wiki/J._Welles_Wilder_Jr." rel="nofollow">https://en.wikipedia.org/wiki/J._Welles_Wilder_Jr.</a></li><li>New Concepts in Technical Trading Systems (Macroption) <a href="https://www.macroption.com/new-concepts-in-technical-trading-systems/" rel="nofollow">https://www.macroption.com/new-concepts-in-technical-trading-systems/</a></li><li>Chandelier Exit (StockCharts) <a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/chandelier-exit" rel="nofollow">https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/chandelier-exit</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 15편 공포탐욕지수 <a href="https://kimbusae.com/blog/indicator-15-fear-greed/" rel="nofollow">https://kimbusae.com/blog/indicator-15-fear-greed/</a></li><li>다음 편: 17편 DMI·ADX <a href="https://kimbusae.com/blog/indicator-17-adx/" rel="nofollow">https://kimbusae.com/blog/indicator-17-adx/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

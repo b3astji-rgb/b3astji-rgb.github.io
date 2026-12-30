@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -163,7 +169,7 @@
 <p><b>진 퀑과 애브럼 수닥</b>이 1989년 3월 『Technical Analysis of Stocks &amp; Commodities』에 발표했습니다. 글 제목부터 솔직해요. '거래량 가중 RSI: 머니 플로우'. 숨길 것도 없이 RSI를 개조한 겁니다.</p>
 <p>Money Flow Index, 우리말로는 자금 흐름 지수라고 옮깁니다. 이름만 들으면 누가 돈을 넣고 뺐는지 알려줄 것 같죠. 그건 아닙니다. 뒤에서 다시 얘기할게요.</p>
 <h2>원리: 많이 산 날에 표를 더 준다</h2>
-<p>RSI는 14일 동안 오른 폭과 내린 폭을 비교합니다. 하루가 한 표예요. MFI는 <b>거래가 많은 날에 표를 더 많이</b> 줍니다.</p>
+<p>RSI는 14일 동안 오른 폭과 내린 폭을 비교합니다. 얼마나 거래됐는지는 안 봐요. MFI는 <b>거래가 많은 날에 표를 더 많이</b> 줍니다.</p>
 <p>1. 하루 대표 가격 = (고가 + 저가 + 종가) ÷ 3</p>
 <p>2. 그날의 돈 = 대표 가격 × 거래량</p>
 <p>3. 대표 가격이 어제보다 올랐으면 '들어온 돈', 내렸으면 '나간 돈'</p>
@@ -172,7 +178,7 @@
 <p>사흘짜리로 줄여서 해볼게요.</p>
 <table><tr><th>날</th><th>대표 가격</th><th>거래량</th><th>그날의 돈</th></tr><tr><td>월</td><td>10,000원</td><td>기준일</td><td></td></tr><tr><td>화</td><td>10,100원 (올랐다)</td><td>300주</td><td>303만 원 → 들어온 돈</td></tr><tr><td>수</td><td>10,000원 (내렸다)</td><td>100주</td><td>100만 원 → 나간 돈</td></tr></table>
 <p>MFI = 303 ÷ 403 × 100 = <b>75.2</b></p>
-<p>월요일과 수요일의 가격은 똑같습니다. RSI처럼 가격만 보면 100원 오르고 100원 내렸으니 50이에요. 그런데 MFI는 75입니다. 오른 날에 사람이 세 배 많았으니까요. <b>제자리인데도 속은 다르다</b>는 걸 보여주는 거죠.</p>
+<p>월요일과 수요일의 가격은 똑같습니다. RSI처럼 가격만 보면 100원 오르고 100원 내렸으니 50이에요. 그런데 MFI는 75입니다. 오른 날 거래된 주식이 세 배였으니까요. <b>제자리인데도 속은 다르다</b>는 걸 보여주는 거죠.</p>
 <h2>이름에 속지 않기</h2>
 <p>'들어온 돈'이라고 불렀지만, 주식 거래에는 언제나 산 사람과 판 사람이 같이 있습니다. 303만 원어치를 누가 샀으면 303만 원어치를 누가 팔았어요. 그러니까 돈이 들어온 게 아니라 <b>오른 날에 거래가 많았다</b>는 뜻입니다.</p>
 <p>"세력 자금이 들어왔다"를 MFI로 말하는 글이 있으면 한 번 의심하세요. 이 지표 어디에도 누가 샀는지는 안 들어 있습니다.</p>
@@ -189,7 +195,7 @@
 <p>둘 다 과열이라고 외치면 더 위험할 것 같잖아요. 반대였습니다. 가격만 오른 게 아니라 <b>사람까지 몰려서 오른 것</b>이라 힘이 더 셌던 거예요. 31번이라 많은 숫자는 아니고, 지난해와 올해의 폭등이 섞여 있다는 것도 같이 말해둡니다.</p>
 <h2>2026년 코스피로 읽어보기</h2>
 <p><b>1월 19일, MFI 94.3.</b> 올해 최고입니다. 이날 놀라서 내린 사람은 반년 뒤 9,115를 못 봤어요. 1월 8일(4,552)에 80을 넘은 뒤 올해 80 위에 있던 날이 32일이나 됩니다.</p>
-<p><b>5월 11일 94.2, 6월 22일 63.0.</b> 이게 볼 만합니다. 5월 11일에 지수는 7,822였고 6월 22일엔 9,115였어요. 지수는 훨씬 높은데 MFI는 확 낮습니다. 4편 RSI에서도 같은 날짜로 같은 모양이 나왔죠(83.9 → 66.6). 거래량을 섞으니 차이가 더 크게 벌어졌습니다. 7편에서 본 것처럼 꼭대기로 갈수록 거래량이 줄고 있었거든요.</p>
+<p><b>5월 11일 94.2, 6월 22일 63.0.</b> 이게 볼 만합니다. 5월 11일에 지수는 7,822였고 6월 22일엔 9,115였어요. 지수는 훨씬 높은데 MFI는 확 낮습니다. 4편 RSI에서도 같은 날짜로 같은 모양이 나왔죠(83.9 → 66.6). MFI 쪽 차이가 더 크죠. 7편에서 본 것처럼 거래량도 줄고 있었지만, 더 큰 이유는 따로 있었어요. 직전 14일 중 오른 날이 <b>13일에서 8일로</b> 줄어 있었습니다.</p>
 <p>그런데 여기서도 똑같이 조심해야 합니다. 이건 <b>끝나고 나서</b> 6월 22일이 꼭대기였다는 걸 알기 때문에 예뻐 보이는 거예요. 5월 말에도 이미 MFI는 낮아지고 있었고, 그때 내렸다면 9,115까지 한 번 더 구경해야 했습니다.</p>
 <p><b>10월 23일(5,550), 올해 처음으로 20 아래.</b> 드디어 공포의 바닥인가 싶지만, 한 달 뒤 4,698이었습니다.</p>
 <h2>쓸 만한 자리: 신고가의 속 확인</h2>
@@ -199,8 +205,8 @@
 <h2>따라 해보기: 신고가 두 개의 속</h2>
 <p>어떤 종목이 한 달 간격으로 신고가를 두 번 냈다고 해볼게요. 최근 14일을 줄여서 봅니다.</p>
 <table><tr><th></th><th>첫 번째 신고가</th><th>두 번째 신고가</th></tr><tr><td>가격</td><td>12,000원</td><td>13,000원</td></tr><tr><td>오른 날의 돈 합계</td><td>80억 원</td><td>45억 원</td></tr><tr><td>내린 날의 돈 합계</td><td>20억 원</td><td>30억 원</td></tr><tr><td>MFI</td><td>80</td><td>60</td></tr></table>
-<p>가격만 보면 두 번째가 더 좋아 보입니다. 그런데 속을 보면 오른 날에 오간 돈이 거의 반으로 줄었고, 내린 날에 오간 돈은 늘었어요. <b>더 비싼 값에, 더 적은 사람이</b> 올려놓은 신고가입니다.</p>
-<p>그렇다고 바로 판다? 아니요. 올해 5월에 이미 비슷한 그림이 나왔고 지수는 한 달 넘게 더 갔습니다. 할 일은 이 정도예요. 새로 더 사지는 않기, 틀렸다고 인정할 가격을 하나 정해두기. 의심은 행동을 줄이는 데 쓰면 값이 쌉니다.</p>
+<p>가격만 보면 두 번째가 더 좋아 보입니다. 그런데 속을 보면 오른 날에 오간 돈이 거의 반으로 줄었고, 내린 날에 오간 돈은 늘었어요. <b>더 비싼 값에, 더 적은 돈이 오가며</b> 만든 신고가입니다.</p>
+<p>그렇다고 바로 판다? 아니요. 올해 5월에 이미 비슷한 그림이 나왔고 지수는 한 달 넘게 더 갔습니다. 저라면 여기서 더 사고 싶어진 이유부터 적어볼 것 같아요.</p>
 <h2>자주 나오는 질문</h2>
 <p><b>Q. RSI 대신 MFI를 쓰면 되나요?</b></p>
 <p>둘은 많이 닮았습니다. 코스피에서 상관관계가 0.76이었어요. 둘 다 켤 필요는 없고, 거래량을 이미 따로 보고 있다면 RSI로 충분합니다.</p>
@@ -214,8 +220,8 @@
 <p>내 종목에서 RSI가 70을 넘었던 날을 세 번만 찾아보세요. 그날 MFI가 80을 넘었는지 안 넘었는지 적고, 한 달 뒤 가격을 옆에 쓰세요. 사람이 같이 몰렸던 때와 가격만 올랐던 때가 다르게 흘러갔는지 보입니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Money Flow Index (TA-Lib) <a href="https://ta-lib.org/functions/mfi" rel="nofollow">https://ta-lib.org/functions/mfi</a></li><li>Money Flow Index (StockCharts) <a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/money-flow-index-mfi" rel="nofollow">https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/money-flow-index-mfi</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>Money Flow Index (TA-Lib) <a href="https://ta-lib.org/functions/mfi" rel="nofollow">https://ta-lib.org/functions/mfi</a></li><li>Money Flow Index (StockCharts) <a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/money-flow-index-mfi" rel="nofollow">https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/money-flow-index-mfi</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 18편 CCI <a href="https://kimbusae.com/blog/indicator-18-cci/" rel="nofollow">https://kimbusae.com/blog/indicator-18-cci/</a></li><li>다음 편: 20편 파라볼릭 SAR <a href="https://kimbusae.com/blog/indicator-20-parabolic-sar/" rel="nofollow">https://kimbusae.com/blog/indicator-20-parabolic-sar/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

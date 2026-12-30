@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -159,7 +165,7 @@
   <p class="date">2026-12-30 · 김부새</p>
 <blockquote>3줄 요약<br>1. 이동평균선은 최근 며칠 동안 산 사람들의 평균 가격에 가까운 선이다. 예언이 아니라 요약이다.<br>2. 코스피가 120일선을 뚫고 올라간 131번 중 63.4%는 10거래일 안에 다시 선 아래로 내려왔다.<br>3. 골든크로스 뒤 60거래일 평균은 +0.96%였다. 아무 날이나 샀을 때(+2.35%)보다 낮았다.</blockquote>
 <p>차트를 처음 켜면 캔들 위로 색색의 선이 지나갑니다. 그게 이동평균선, 줄여서 이평선이에요. 보조지표 중에 제일 먼저 만나고, 제일 오래 쓰는데, 이상하게 제대로 배운 적은 없는 지표예요. "20일선 지지"라는 말은 다들 하는데, 그 선이 어떻게 그려지는지 물어보면 의외로 멈칫합니다.</p>
-<p>이 시리즈의 나머지 14편이 대부분 이 선 위에 서 있습니다. 볼린저밴드도, MACD도, 이격도도 이평선에서 갈라져 나왔어요. 그래서 1편입니다.</p>
+<p>앞으로 만날 지표 중 상당수가 이 선에서 출발합니다. 볼린저밴드도, MACD도, 이격도도 이평선에서 갈라져 나왔어요. 그래서 1편입니다.</p>
 <h2>유래: 누가 만들었나</h2>
 <p>이평선은 딱 한 사람이 발명했다고 말하기 어렵습니다. 들쭉날쭉한 숫자를 평균 내서 부드럽게 보는 건 통계에서 원래 하던 일이고, 그걸 주가에 가져온 거예요.</p>
 <p>매매 규칙으로 유명하게 만든 사람은 몇 명 꼽을 수 있습니다. 한 명은 <b>리처드 돈치안</b>이에요. 추세를 따라가는 매매의 선구자로 불리는 사람인데, 5일 평균과 20일 평균이 만나는 지점을 쓰는 방법으로 알려져 있습니다. 지금 우리가 골든크로스라고 부르는 것과 뼈대가 같아요.</p>
@@ -176,15 +182,15 @@
 <p>증권사 앱에서 차트를 열고 지표 설정, 주가이동평균으로 들어가면 숫자와 색을 바꿀 수 있습니다. 저는 짧은 선은 붉은 계열, 긴 선은 푸른 계열로 두고 20일선만 두껍게 합니다. 색이 온도처럼 보여서 설명 없이도 읽혀요.</p>
 <p>주봉에서 20 이평선을 켜면 20일이 아니라 20주, 거래일로 100일쯤 됩니다. 일봉과 주봉을 오갈 때 제일 많이 헷갈리는 자리예요.</p>
 <h2>읽는 법 네 가지</h2>
-<p><b>1. 위에 있나, 아래에 있나.</b> 가격이 선 위면 그 기간에 산 사람들이 평균적으로 웃고 있는 거고, 아래면 울고 있는 겁니다.</p>
+<p><b>1. 위에 있나, 아래에 있나.</b> 가격이 선 위면 최근 종가들의 평균보다 비싼 거고, 아래면 싼 겁니다. 그동안 산 사람들이 진짜로 벌고 있는지는 거래량까지 봐야 알아요.</p>
 <p><b>2. 선이 어느 쪽을 보고 있나.</b> 가격이 120일선 위에 있어도 선 자체가 내려가는 중이면 이야기가 달라요. 위치보다 기울기가 더 느리게, 더 무겁게 바뀝니다.</p>
-<p><b>3. 순서가 어떤가.</b> 위에서부터 5, 20, 60, 120 순으로 서 있으면 정배열, 거꾸로면 역배열이에요. 정배열은 최근에 산 사람일수록 비싸게 샀다는 뜻, 즉 계속 올랐다는 뜻입니다.</p>
+<p><b>3. 순서가 어떤가.</b> 위에서부터 5, 20, 60, 120 순으로 서 있으면 정배열, 거꾸로면 역배열이에요. 정배열은 짧은 기간의 평균이 긴 기간의 평균보다 높다는 뜻이에요. 어제오늘 빠졌어도 정배열일 수 있습니다.</p>
 <p><b>4. 어디서 만나나.</b> 짧은 선이 긴 선을 뚫고 올라가면 골든크로스, 내려가면 데드크로스입니다.</p>
 <h2>실제로 재봤습니다</h2>
 <p>말은 이렇게 쉬운데 진짜 맞을까요. 2000년부터 2026년 12월 29일까지 코스피로 세어봤습니다.</p>
 <img src="01.jpg" alt="이평선 돌파 뒤 10거래일 안에 되돌아온 비율" loading="lazy">
-<p>코스피가 이평선을 아래에서 위로 뚫은 다음, 10거래일 안에 다시 선 아래로 내려간 비율이에요. 20일선은 376번 중 68.1%, 60일선은 195번 중 63.1%, 120일선은 131번 중 63.4%였습니다. <b>뚫은 그날의 흥분은 셋 중 둘꼴로 2주를 못 갔습니다.</b></p>
-<p>그럼 이평선 위에 있는 게 의미가 없나 하면, 그건 또 아니에요. 120일선 위에 있던 날들의 20거래일 뒤 평균은 +1.05%, 아래에 있던 날들은 +0.30%였습니다. 다만 오른 비율은 57.0%와 55.8%로 거의 같았어요. 확률이 크게 달라지는 게 아니라, 오를 때 크게 오르는 날이 위쪽에 더 모여 있는 정도입니다.</p>
+<p>코스피가 이평선을 아래에서 위로 뚫은 다음, 10거래일 안에 다시 선 아래로 내려간 비율이에요. 20일선은 374번 중 68.4%, 60일선은 195번 중 63.1%, 120일선은 131번 중 63.4%였습니다. <b>뚫은 그날의 흥분은 셋 중 둘꼴로 2주를 못 갔습니다.</b></p>
+<p>그럼 이평선 위에 있는 게 의미가 없나 하면, 그건 또 아니에요. 120일선 위에 있던 날들의 20거래일 뒤 평균은 +1.05%, 아래에 있던 날들은 +0.30%였습니다. 다만 오른 비율은 57.0%와 55.8%로 거의 같았어요. 오를 때는 위나 아래나 평균 5%쯤으로 비슷했어요. 차이는 깨질 때였습니다. 위에서는 평균 4.16%, 아래에서는 5.65% 빠졌어요. <b>선 아래에서 깨지면 더 크게 깨졌습니다.</b></p>
 <p>골든크로스는 더 짠합니다. 20일선이 60일선을 뚫은 게 57번인데, 60거래일 뒤 평균이 +0.96%였어요. 같은 기간 아무 날이나 샀을 때 평균이 +2.35%입니다. 데드크로스 뒤는 +1.23%였고요. 57번이면 많은 표본이 아니라 '골든크로스는 나쁘다'고 말할 정도는 못 되지만, 적어도 <b>황금이라는 이름값은 못 했습니다.</b></p>
 <h2>올해 코스피로 보는 예시</h2>
 <img src="02.jpg" alt="2026년 코스피 이동평균선과 골든크로스" loading="lazy">
@@ -209,11 +215,11 @@
 <h2>잘 틀리는 자리</h2>
 <ul><li><b>선을 벽으로 보는 것.</b> 120일선에서 튕긴 차트만 모으면 벽처럼 보입니다. 그냥 통과한 차트는 아무도 캡처를 안 해요.</li><li><b>맞을 때까지 숫자를 바꾸는 것.</b> 20일이 안 맞으면 21일, 23일로 바꿔보게 됩니다. 과거에 딱 맞는 숫자를 찾은 거지 앞으로 맞을 숫자를 찾은 게 아니에요.</li><li><b>크로스를 출발 신호로 읽는 것.</b> 크로스는 이미 움직인 다음에 찍히는 도장입니다. 이 얘기는 5편 MACD에서 더 길게 합니다.</li></ul>
 <h2>직접 해볼 것 하나</h2>
-<p>지금 보는 차트에서 이평선을 다 끄고 120일선 하나만 켜보세요. 그리고 최근 2년 동안 가격이 그 선을 뚫고 올라간 자리를 전부 세고, 그중 2주 안에 다시 내려온 게 몇 번인지 적어보세요. 코스피는 131번 중 83번이었습니다. 내 종목의 숫자를 알고 나면 "120일선 돌파"라는 말이 다르게 들릴 거예요.</p>
+<p>지금 보는 차트에서 이평선을 다 끄고 120일선 하나만 켜보세요. 그리고 최근 2년 동안 가격이 그 선을 뚫고 올라간 자리를 전부 세고, 그중 2주 안에 다시 내려온 게 몇 번인지 적어보세요. 최근 2년 코스피는 10번 중 7번이었고, 2000년부터 세면 131번 중 83번이었습니다. 내 종목의 숫자를 알고 나면 "120일선 돌파"라는 말이 다르게 들릴 거예요.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Donchian Trading Guidelines (StockCharts) <a href="https://chartschool.stockcharts.com/table-of-contents/overview/donchian-trading-guidelines" rel="nofollow">https://chartschool.stockcharts.com/table-of-contents/overview/donchian-trading-guidelines</a></li><li>Granville's Rules (OANDA) <a href="https://www.oanda.com/sg-en/trade-tap-blog/analysis/technical/granville-rules-moving-average-trading-rules-signal1-signal5" rel="nofollow">https://www.oanda.com/sg-en/trade-tap-blog/analysis/technical/granville-rules-moving-average-trading-rules-signal1-signal5</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>Donchian Trading Guidelines (StockCharts) <a href="https://chartschool.stockcharts.com/table-of-contents/overview/donchian-trading-guidelines" rel="nofollow">https://chartschool.stockcharts.com/table-of-contents/overview/donchian-trading-guidelines</a></li><li>Granville's Rules (OANDA) <a href="https://www.oanda.com/sg-en/trade-tap-blog/analysis/technical/granville-rules-moving-average-trading-rules-signal1-signal5" rel="nofollow">https://www.oanda.com/sg-en/trade-tap-blog/analysis/technical/granville-rules-moving-average-trading-rules-signal1-signal5</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>다음 편: 2편 그물망 <a href="https://kimbusae.com/blog/indicator-02-ma-ribbon/" rel="nofollow">https://kimbusae.com/blog/indicator-02-ma-ribbon/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

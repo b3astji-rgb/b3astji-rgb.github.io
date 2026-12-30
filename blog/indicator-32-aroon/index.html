@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -157,7 +163,7 @@
 <article>
   <h1>아룬, 신고가를 본 지 며칠 됐는지 세는 지표 [보조지표 32편]</h1>
   <p class="date">2026-12-30 · 김부새</p>
-<blockquote>3줄 요약<br>1. 아룬은 가격이 아니라 날짜를 본다. 최고가가 며칠 전이었는지, 최저가가 며칠 전이었는지만 센다.<br>2. 아룬 업이 70 위, 다운이 30 아래일 때 60거래일 뒤 평균은 +3.80%로 평소의 +2.35%보다 높았다.<br>3. 둘 다 50 아래면 아무 일도 없는 시장이다. 그 뒤 한 달은 평균 −0.37%로 제일 지루했다.</blockquote>
+<blockquote>3줄 요약<br>1. 아룬은 가격이 아니라 날짜를 본다. 최고가가 며칠 전이었는지, 최저가가 며칠 전이었는지만 센다.<br>2. 아룬 업이 70 위, 다운이 30 아래일 때 60거래일 뒤 평균은 +3.80%로 평소의 +2.35%보다 높았다.<br>3. 둘 다 50 아래면 한동안 새 기록이 없는 시장이다. 그 뒤 한 달은 평균 −0.37%로 셋 중 제일 나빴다.</blockquote>
 <p>헤어진 사람을 얼마나 잊었는지 알고 싶으면 얼마나 좋아했는지를 물을 게 아니라 <b>마지막으로 생각난 게 며칠 전인지</b>를 물으면 됩니다. 어제면 아직이고, 한 달 전이면 이제 괜찮은 거죠.</p>
 <p>아룬이 딱 이렇습니다. 얼마나 올랐는지는 안 물어요. <b>마지막 신고가가 며칠 전이었냐</b>고 묻습니다.</p>
 <h2>유래: 새벽빛</h2>
@@ -169,7 +175,7 @@
 <p>오늘이 최고가면 100, 25일 전이 최고가였으면 0입니다. 매일 신고가가 나오면 100에 붙어 있고, 신고가가 끊기면 <b>하루에 4씩</b> 떨어져요. 냉장고 속 우유 같습니다. 새 우유를 안 사면 날짜는 저절로 지나가요.</p>
 <p>12월 29일 코스피를 볼게요.</p>
 <ul><li>최근 최고가는 12월 4일의 5,682.55. 16거래일 전 → (25 − 16) ÷ 25 × 100 = <b>36</b></li><li>최근 최저가는 11월 23일의 4,586.80(장중). 25거래일 전 → <b>0</b></li></ul>
-<p>업도 36, 다운도 0. 신고가를 본 지도 꽤 됐고, 신저가를 본 지는 더 오래됐습니다. <b>오르지도 내리지도 않은 한 달</b>이라는 뜻이에요.</p>
+<p>업도 36, 다운도 0. 신고가를 본 지도 꽤 됐고, 신저가를 본 지는 더 오래됐습니다. <b>최근에 새 기록이 없는 한 달</b>이라는 뜻이에요. 그런데 이 한 달 동안 코스피는 11%나 올랐습니다. 기록이 없다고 안 움직인 건 아니에요.</p>
 <p>(최저 종가는 11월 25일인데 장중 최저가는 11월 23일이라 날짜가 다릅니다. 아룬은 보통 장중 고가와 저가를 씁니다.)</p>
 <h2>켜는 법</h2>
 <p>'아룬', 'Aroon'을 추가합니다. 기간은 25나 14예요. 선이 두 개 나옵니다. 둘의 차이를 하나로 그린 '아룬 오실레이터'도 있어요.</p>
@@ -190,12 +196,12 @@
 <p><b>10월 12일(6,384), 다시 아래로.</b> 두 달 가까이 그 상태였습니다.</p>
 <p><b>12월 10일(5,351), 위로.</b> 그런데 그 뒤로 신고가가 안 나와서 업이 하루 4씩 녹는 중이에요. 12월 29일 36까지 왔습니다. 새벽빛인 줄 알았는데 가로등이었을 수도 있습니다. 아직은 몰라요.</p>
 <h2>쓸 만한 자리: 관심 종목 정리</h2>
-<p>아룬은 <b>종목을 거르는 데</b> 잘 맞습니다. 관심 종목이 서른 개인데 매일 다 볼 수는 없잖아요. 아룬 업이 70 위인 것과, 둘 다 50 아래인 것으로 나눠보세요. 뒤쪽은 당분간 안 봐도 되는 종목입니다. 신고가도 신저가도 없는, 아무 일도 안 일어나는 애들이에요.</p>
+<p>아룬은 <b>종목을 거르는 데</b> 잘 맞습니다. 관심 종목이 서른 개인데 매일 다 볼 수는 없잖아요. 아룬 업이 70 위인 것과, 둘 다 50 아래인 것으로 나눠보세요. 저라면 관심 종목을 훑어볼 순서를 정하는 정도로 쓰겠습니다. 뒤쪽은 신고가도 신저가도 없는 애들이에요. 그렇다고 안 움직인다는 뜻은 아니고요.</p>
 <p>안 볼 것을 정해주는 지표는 귀합니다. 다들 볼 것을 늘려주거든요.</p>
 <h2>따라 해보기: 우유가 상해가는 25일</h2>
 <p>오늘 신고가가 났습니다. 그 뒤로 새 신고가가 없다고 해볼게요.</p>
 <table><tr><th>며칠 뒤</th><th>아룬 업</th><th>읽는 법</th></tr><tr><td>오늘</td><td>100</td><td>갓 나온 신고가</td></tr><tr><td>5거래일 뒤</td><td>80</td><td>아직 싱싱하다</td></tr><tr><td>8거래일 뒤</td><td>68</td><td>70 아래. '오르는 추세' 자격을 잃는다</td></tr><tr><td>13거래일 뒤</td><td>48</td><td>50 아래. 다운도 낮으면 '추세 없음'</td></tr><tr><td>25거래일 뒤</td><td>0</td><td>다 상했다</td></tr></table>
-<p>가격이 1원도 안 빠졌어도 이렇게 됩니다. 신고가에서 딱 멈춰서 한 달을 가만히 있어도 아룬 업은 0이에요. <b>오르지 않는 것도 정보다</b>, 이게 아룬의 생각입니다.</p>
+<p>가격이 거의 안 빠졌어도 이렇게 됩니다. 신고가를 찍고 1원 아래에서 한 달을 가만히 있어도 아룬 업은 0이에요. <b>오르지 않는 것도 정보다</b>, 이게 아룬의 생각입니다.</p>
 <p>여덟 거래일이라는 숫자를 기억해두면 편해요. 신고가를 낸 뒤 한 주 반이 지나도록 새 신고가가 없으면 아룬은 추세가 쉬는 중이라고 봅니다. 앱 없이 달력만으로도 할 수 있는 계산이에요.</p>
 <h2>자주 나오는 질문</h2>
 <p><b>Q. 14와 25 중 뭐가 나아요?</b></p>
@@ -210,8 +216,8 @@
 <p>가진 종목마다 "마지막 신고가가 며칠 전이었지?"를 적어보세요. 지표를 안 켜도 됩니다. 차트에서 손가락으로 짚어보면 돼요. 숫자가 60을 넘는 종목이 있다면, 나는 지금 추세를 타고 있는 게 아니라 기다리고 있는 겁니다. 무엇을 기다리는지 한 줄로 적어보세요.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Aroon, Zerodha Varsity <a href="https://zerodha.com/varsity?p=3091" rel="nofollow">https://zerodha.com/varsity?p=3091</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>Aroon, Zerodha Varsity <a href="https://zerodha.com/varsity?p=3091" rel="nofollow">https://zerodha.com/varsity?p=3091</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 31편 피보나치 <a href="https://kimbusae.com/blog/indicator-31-fibonacci/" rel="nofollow">https://kimbusae.com/blog/indicator-31-fibonacci/</a></li><li>다음 편: 33편 하이킨아시 <a href="https://kimbusae.com/blog/indicator-33-heikin-ashi/" rel="nofollow">https://kimbusae.com/blog/indicator-33-heikin-ashi/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

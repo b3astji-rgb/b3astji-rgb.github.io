@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -176,12 +182,12 @@
 <h2>실제로 재봤습니다: 벽이 세 군데</h2>
 <img src="01.jpg" alt="시작 날짜별 코스피 매물대" loading="lazy">
 <p>12월 29일 코스피 종가는 5,238입니다. 250포인트씩 칸을 나누고, 시작 날짜만 바꿔서 세 번 쌓아봤어요. (하루 거래량을 그날 고가·저가·종가의 평균 가격 한 칸에 몰아넣은 간단한 계산입니다.)</p>
-<ul><li><b>1월 1일부터</b>: 제일 두꺼운 곳은 5,500~5,750(13.3%). 바로 머리 위예요.</li><li><b>6월 22일 꼭대기부터</b>: 제일 두꺼운 곳은 6,750~7,000(19.4%). 벽이 아주 멀리 있습니다.</li><li><b>11월 25일 저점부터</b>: 제일 두꺼운 곳은 5,000~5,250(43.8%). 지금 서 있는 바로 이 자리예요.</li></ul>
+<ul><li><b>1월 1일부터</b>: 제일 두꺼운 곳은 5,500~5,750(13.3%). 바로 머리 위예요.</li><li><b>6월 22일 꼭대기부터</b>: 제일 두꺼운 곳은 6,750~7,000(19.3%). 벽이 아주 멀리 있습니다.</li><li><b>11월 25일 저점부터</b>: 제일 두꺼운 곳은 5,000~5,250(43.8%). 지금 서 있는 바로 이 자리예요.</li></ul>
 <p>지수도 같고 날짜도 같은데 벽이 세 군데입니다. 셋 다 틀린 게 아니에요. <b>물어본 질문이 달라서</b> 답이 다른 겁니다.</p>
 <ul><li>"올해 산 사람들은 어디 많이 있나?" → 1월부터</li><li>"꼭대기에서 물린 사람들은 어디 많이 있나?" → 6월부터</li><li>"바닥에서 들어온 사람들은 어디 많이 있나?" → 11월부터</li></ul>
 <p>시작 날짜는 아무 데나 잡는 게 아니라 <b>사건이 있던 날</b>로 잡는 게 좋습니다. 꼭대기, 바닥, 큰 뉴스가 난 날, 거래량이 폭발한 날. 거기서부터 새 이야기가 시작되니까요.</p>
 <h3>두꺼움보다 더 중요한 것</h3>
-<p>비중도 보세요. 1월부터 쌓으면 지금 가격보다 위쪽(5,250 이상)에 82.8%가 있습니다. 6월 꼭대기부터면 86.3%예요. 어느 쪽으로 세도 올해 거래의 대부분은 지금보다 비싼 가격에서 일어났습니다. 이런 상태를 '위에 매물이 쌓여 있다'고 말해요.</p>
+<p>비중도 보세요. 1월부터 쌓으면 지금 가격보다 위쪽(5,250 이상)에 82.9%가 있습니다. 6월 꼭대기부터면 86.4%예요. 어느 쪽으로 세도 올해 거래의 대부분은 지수가 지금보다 높던 날에 몰렸습니다. 그날 거래량을 그날의 평균 지수 한 칸에 넣은 거라 실제 체결 가격까지 센 건 아니에요. 이런 상태를 '위에 매물이 쌓여 있다'고 말해요.</p>
 <p>반대로 11월 25일 이후만 보면 위쪽은 40.6%입니다. 최근 한 달 사람들은 그렇게 무겁지 않아요. <b>짧은 이야기와 긴 이야기가 다른 말을 하고 있는 겁니다.</b></p>
 <h2>쓸 만한 자리: 다른 선과 겹치는 곳</h2>
 <p>매물대 하나만으로 결정하기엔 기간에 따라 너무 달라집니다. 그래서 다른 도구와 겹치는지 봅니다.</p>
@@ -207,11 +213,11 @@
 <h2>잘 틀리는 자리</h2>
 <ul><li><b>화면을 늘렸다 줄였다 하다가 마음에 드는 벽을 고르는 것.</b> 이미 내린 결정에 근거를 붙이는 일이 됩니다. 기간을 먼저 정하고 나서 막대를 보세요.</li><li><b>두꺼우면 무조건 못 뚫는다고 보는 것.</b> 두꺼운 자리를 거래량과 함께 넘으면, 거기 있던 사람들이 전부 버는 쪽으로 바뀝니다. 벽이 바닥이 되는 순간이에요.</li><li><b>아주 오래된 매물을 믿는 것.</b> 3년 전에 산 사람들은 이미 많이 떠났습니다. 앱은 그걸 모르고 계속 쌓아둬요.</li></ul>
 <h2>직접 해볼 것 하나</h2>
-<p>내 종목 차트를 1년으로 맞추고 제일 두꺼운 매물대 가격을 적으세요. 그다음 석 달로 줄이고 다시 적으세요. 두 숫자가 같으면 꽤 믿을 만한 자리고, 다르면 지금 그 종목에는 두 무리의 사람이 다른 생각을 하고 있는 겁니다.</p>
+<p>내 종목 차트를 1년으로 맞추고 제일 두꺼운 매물대 가격을 적으세요. 그다음 석 달로 줄이고 다시 적으세요. 두 숫자가 같으면 최근 석 달에 거래가 몰렸다는 뜻일 수 있고, 다르면 오래전에 쌓인 벽이 따로 있다는 뜻이에요. 그 거래가 언제 몰렸는지 한 번 더 보세요.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Market profile (Wikipedia) <a href="https://en.wikipedia.org/wiki/Market_profile" rel="nofollow">https://en.wikipedia.org/wiki/Market_profile</a></li><li>Market Profile Part 1 (CQG) <a href="https://news.cqg.com/blogs/commentary/2026/04/market-profile-part-1" rel="nofollow">https://news.cqg.com/blogs/commentary/2026/04/market-profile-part-1</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>Market profile (Wikipedia) <a href="https://en.wikipedia.org/wiki/Market_profile" rel="nofollow">https://en.wikipedia.org/wiki/Market_profile</a></li><li>Market Profile Part 1 (CQG) <a href="https://news.cqg.com/blogs/commentary/2026/04/market-profile-part-1" rel="nofollow">https://news.cqg.com/blogs/commentary/2026/04/market-profile-part-1</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 7편 거래량 <a href="https://kimbusae.com/blog/indicator-07-volume/" rel="nofollow">https://kimbusae.com/blog/indicator-07-volume/</a></li><li>다음 편: 9편 스토캐스틱 <a href="https://kimbusae.com/blog/indicator-09-stochastic/" rel="nofollow">https://kimbusae.com/blog/indicator-09-stochastic/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

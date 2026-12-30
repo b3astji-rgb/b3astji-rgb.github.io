@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -157,7 +163,7 @@
 <article>
   <h1>켈트너 채널, 2017년에도 2026년에도 안 찢어진 봉투 [보조지표 22편]</h1>
   <p class="date">2026-12-30 · 김부새</p>
-<blockquote>3줄 요약<br>1. 켈트너 채널은 하루 흔들림(ATR)만큼 폭을 벌리는 봉투다. 시장이 거칠어지면 저절로 넓어진다.<br>2. 5% 고정 엔벨로프는 2017년에 99.2%를 담다가 2026년엔 44.9%만 담았다. 켈트너는 69.7%와 67.9%로 거의 그대로였다.<br>3. 볼린저밴드가 켈트너 안으로 쏙 들어가면 '스퀴즈'라고 부른다. 폭발한다는 말이 많지만 코스피에서는 반반이었다.</blockquote>
+<blockquote>3줄 요약<br>1. 켈트너 채널은 하루 흔들림(ATR)만큼 폭을 벌리는 봉투다. 시장이 거칠어지면 저절로 넓어진다.<br>2. 5% 고정 엔벨로프는 2017년에 99.2%를 담다가 2026년엔 44.9%만 담았다. 켈트너는 69.7%와 67.9%로 거의 그대로였다.<br>3. 볼린저밴드가 켈트너 안으로 쏙 들어가면 '스퀴즈'라고 부른다. 폭발한다는 말이 많지만 코스피에서 오른 건 반반, 움직인 크기도 평소와 비슷했다.</blockquote>
 <p>12편 엔벨로프에서 봉투가 찢어지는 걸 봤습니다. 20일선 위아래 5%라는 봉투가 2017년에는 거의 모든 날을 담았는데, 올해는 절반도 못 담았어요. 봉투가 나빠진 게 아니라 시장이 커졌는데 봉투 크기가 그대로였던 게 문제였죠.</p>
 <p>그럼 <b>시장이 커지면 봉투도 알아서 커지게</b> 만들면 되잖아요. 그 생각이 켈트너 채널입니다.</p>
 <h2>유래: 곡물 트레이더의 열흘짜리 규칙</h2>
@@ -179,16 +185,16 @@
 <img src="01.jpg" alt="2026년 코스피 켈트너채널" loading="lazy">
 <table><tr><th></th><th>엔벨로프 5% 안에서 끝난 날</th><th>켈트너 안에서 끝난 날</th></tr><tr><td>2017년</td><td>99.2%</td><td>69.7%</td></tr><tr><td>2026년</td><td>44.9%</td><td><b>67.9%</b></td></tr></table>
 <p>2017년의 하루 흔들림은 0.77%, 2026년은 4.31%였습니다(16편). 시장이 다섯 배 넘게 거칠어졌는데 켈트너가 담은 비율은 거의 그대로예요. 폭이 어떻게 변했는지 보면 이유가 나옵니다. 위아래 폭이 2017년에는 가운데 선의 3.2%였는데, 2026년에는 17.4%까지 벌어졌어요. <b>봉투가 시장을 따라 컸습니다.</b></p>
-<p>26년 전체로는 77.6%가 안에서 끝났고, 위로 나간 날이 14.9%, 아래로 나간 날이 7.5%였습니다. 위로 나간 날이 두 배쯤 많아요. 코스피가 26년 동안 길게 보면 올랐기 때문입니다.</p>
+<p>27년 전체로는 77.6%가 안에서 끝났고, 위로 나간 날이 14.9%, 아래로 나간 날이 7.5%였습니다. 위로 나간 날이 두 배쯤 많아요. 코스피가 27년 동안 길게 보면 올랐기 때문입니다.</p>
 <h3>밖으로 나가면 어떻게 됐을까</h3>
 <table><tr><th>신호</th><th>횟수</th><th>20거래일 뒤 평균</th><th>오른 비율</th></tr><tr><td>위쪽 선을 처음 넘은 날</td><td>241번</td><td>+1.45%</td><td>61.0%</td></tr><tr><td>아래쪽 선을 처음 깬 날</td><td>181번</td><td>+1.56%</td><td>65.7%</td></tr><tr><td>평소</td><td></td><td>+0.74%</td><td>56.5%</td></tr></table>
 <p>재밌는 결과입니다. 위로 나가도 평소보다 좋았고, 아래로 나가도 평소보다 좋았어요. 크게 움직인 뒤에는 한 달 뒤가 조금 나았다는 정도로 읽으면 됩니다. 평균이 평소의 두 배라고 해도 열 번 중 서너 번은 틀렸고요.</p>
 <p>그리고 올해 10월을 보면 이 평균이 얼마나 믿을 게 못 되는지 나옵니다. <b>10월 12일부터 26일까지 코스피는 11거래일 내내 아래쪽 선 밖에서 끝났어요.</b> 첫날 "아래로 나갔으니 반등"이라고 샀다면 6,384에 산 거고, 한 달 반 뒤 지수는 4,698이었습니다.</p>
 <h2>스퀴즈: 봉투 안에 봉투가 들어갈 때</h2>
-<p>켈트너가 요즘 유명한 건 이것 때문입니다. 트레이더 <b>존 카터</b>가 널리 알린 방법으로, 볼린저밴드와 켈트너 채널을 같이 켜요. (이때는 켈트너 배수를 1.5로 줄입니다.)</p>
+<p>켈트너가 요즘 유명한 건 이것 때문입니다. 트레이더 <b>존 카터</b>가 널리 알린 방법으로, 볼린저밴드와 켈트너 채널을 같이 켜요. (여기서는 앞에서 쓰던 EMA 20일과 ATR 10일을 그대로 두고 배수만 1.5로 줄였어요. 카터의 원래 설정과 똑같지는 않습니다.)</p>
 <p>볼린저밴드는 확확 변하고 켈트너는 천천히 변한다고 했죠. 그래서 시장이 아주 조용해지면 볼린저밴드가 켈트너 <b>안으로</b> 쏙 들어갑니다. 이걸 스퀴즈, 쥐어짜였다고 불러요. 그러다 볼린저밴드가 다시 밖으로 나오면 "용수철이 튕겼다"고 합니다.</p>
 <p>그럴듯하죠. 세어봤습니다.</p>
-<ul><li>스퀴즈였던 날은 전체의 2.5%. 정말 드뭅니다.</li><li>풀린 횟수는 26년 동안 48번</li><li>풀린 뒤 20거래일 뒤 오른 비율 <b>50.0%</b>, 평균 −0.62%</li><li>풀릴 때 가격이 가운데 선 위였던 20번만 골라도 오른 비율 50.0%</li></ul>
+<ul><li>스퀴즈였던 날은 전체의 2.5%. 정말 드뭅니다.</li><li>풀린 횟수는 27년 동안 48번</li><li>풀린 뒤 20거래일 뒤 오른 비율 <b>50.0%</b>, 평균 −0.62%</li><li>풀릴 때 가격이 가운데 선 위였던 20번만 골라도 오른 비율 50.0%</li></ul>
 <p><b>동전 던지기였습니다.</b> 코스피에는 그렇게 조용한 날 자체가 드물어서 48번이라는 숫자도 적어요. 개별 종목이나 분봉에서는 다를 수 있습니다. 그래도 '스퀴즈 = 폭등 직전'이라는 말을 코스피에 갖다 대면 안 맞는다는 건 분명해요.</p>
 <p>올해 딱 한 번 있었습니다. 9월 22일, 7,018에서 풀렸고 방향도 위쪽이었어요. 석 주 뒤부터 무너졌습니다.</p>
 <h2>쓸 만한 자리: 추세의 온도계</h2>
@@ -211,8 +217,8 @@
 <p>내 종목에 5% 엔벨로프와 켈트너 채널을 같이 켜고 1년 치를 보세요. 엔벨로프 밖으로 나간 날과 켈트너 밖으로 나간 날을 비교해보세요. 엔벨로프는 자주 찢어지는데 켈트너는 멀쩡하다면, 놀란 건 시장이 아니라 내가 정한 5%였던 겁니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Keltner Channels (StockCharts) <a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/keltner-channels" rel="nofollow">https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/keltner-channels</a></li><li>TTM Squeeze (Barchart) <a href="https://www.barchart.com/education/technical-indicators/ttm_squeeze" rel="nofollow">https://www.barchart.com/education/technical-indicators/ttm_squeeze</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>Keltner Channels (StockCharts) <a href="https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/keltner-channels" rel="nofollow">https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/keltner-channels</a></li><li>TTM Squeeze (Barchart) <a href="https://www.barchart.com/education/technical-indicators/ttm_squeeze" rel="nofollow">https://www.barchart.com/education/technical-indicators/ttm_squeeze</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 21편 VWAP <a href="https://kimbusae.com/blog/indicator-21-vwap/" rel="nofollow">https://kimbusae.com/blog/indicator-21-vwap/</a></li><li>다음 편: 23편 돈치안 채널 <a href="https://kimbusae.com/blog/indicator-23-donchian/" rel="nofollow">https://kimbusae.com/blog/indicator-23-donchian/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

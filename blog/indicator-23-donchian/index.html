@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -168,17 +174,17 @@
 <h2>원리: 계산기가 필요 없다</h2>
 <ul><li>위쪽 줄 = 지난 20일 중 제일 높았던 가격</li><li>아래쪽 줄 = 지난 20일 중 제일 낮았던 가격</li><li>가운데 줄 = 둘의 중간</li></ul>
 <p>끝입니다. 평균도, 제곱도 없어요. 12월 29일 코스피로 해보면 지난 20일 최고가는 12월 4일의 5,682.55, 최저가는 4,862.12입니다. 이 두 숫자가 그대로 줄이에요.</p>
-<p>이 단순함에 생각이 하나 숨어 있습니다. <b>신고가를 넘었다는 건, 그 기간에 산 사람이 전부 벌고 있다는 뜻입니다.</b> 물려서 본전만 기다리는 사람이 없어요. 위에 눌러앉은 매물이 없으니 가볍게 갈 수 있다는 겁니다.</p>
+<p>이 단순함에 생각이 하나 숨어 있습니다. <b>신고가를 넘었다는 건, 그 기간에 산 사람이 전부 본전 위에 있다는 뜻입니다.</b> 최근에 물린 사람이 없으니 가볍게 갈 수 있다는 거죠. 그 전에 더 비싸게 산 사람은 물론 따로 있고요.</p>
 <h2>거북이 규칙, 아주 짧게</h2>
 <p>알려진 규칙은 두 벌입니다.</p>
-<table><tr><th></th><th>사는 때</th><th>파는 때</th></tr><tr><td>1번 규칙</td><td>20일 최고가를 넘으면</td><td>10일 최저가를 깨면</td></tr><tr><td>2번 규칙</td><td>55일 최고가를 넘으면</td><td>20일 최저가를 깨면</td></tr></table>
-<p>여기에 16편에서 배운 ATR이 붙어요. 산 가격에서 ATR 2배만큼 내려가면 무조건 자릅니다. 그리고 하루 흔들림이 큰 종목은 적게, 작은 종목은 많이 샀습니다. 사실 거북이들의 진짜 무기는 채널이 아니라 <b>이 돈 조절</b>이었다고 말하는 사람이 많아요.</p>
+<table><tr><th></th><th>사는 때</th><th>파는 때</th></tr><tr><td>1번 규칙</td><td>20일 최고가를 넘으면(직전 돌파가 벌었으면 한 번 건너뜀)</td><td>10일 최저가를 깨면</td></tr><tr><td>2번 규칙</td><td>55일 최고가를 넘으면</td><td>20일 최저가를 깨면</td></tr></table>
+<p>여기에 16편에서 배운 ATR이 붙어요. 산 가격에서 20일짜리 ATR의 2배만큼 내려가면 자르는 게 기본이었어요. 그리고 하루 흔들림이 큰 종목은 적게, 작은 종목은 많이 샀습니다. 사실 거북이들의 진짜 무기는 채널이 아니라 <b>이 돈 조절</b>이었다고 말하는 사람이 많아요.</p>
 <h2>켜는 법</h2>
 <p>'돈치안 채널', '돈치안', 'Donchian Channels', 앱에 따라 '프라이스 채널'이라고도 나옵니다. 기간은 20이 기본이에요. 거북이 1번 규칙처럼 보고 싶으면 20짜리 하나, 10짜리 하나를 겹쳐 켜면 됩니다.</p>
 <h2>실제로 재봤습니다</h2>
 <img src="01.jpg" alt="2026년 코스피 돈치안채널" loading="lazy">
-<p>채널만 떼어서 코스피에 대봤습니다. 종가가 앞선 20일의 최고가를 넘으면 그날 종가에 사고, 앞선 10일의 최저가를 깨면 그날 종가에 판다. ATR 손절이나 추가 매수는 뺐고, 떨어지는 쪽에 거는 것도 뺐어요. 비용도 뺐습니다.</p>
-<table><tr><th></th><th>1번 규칙 (20/10)</th><th>2번 규칙 (55/20)</th></tr><tr><td>26년 동안</td><td>105번</td><td>57번</td></tr><tr><td>번 비율</td><td>50.5%</td><td>43.9%</td></tr><tr><td>벌 때 평균</td><td><b>+7.05%</b></td><td><b>+11.04%</b></td></tr><tr><td>잃을 때 평균</td><td>−2.76%</td><td>−3.62%</td></tr><tr><td>한 번에 평균</td><td>+2.19%</td><td>+2.81%</td></tr><tr><td>가운데 값</td><td>+0.02%</td><td>−1.87%</td></tr></table>
+<p>채널만 떼어서 코스피에 대봤습니다. 종가가 앞선 20일의 최고가를 넘으면 그날 종가에 사고, 앞선 10일의 최저가를 깨면 그날 종가에 판다. ATR 손절이나 추가 매수는 뺐고, 떨어지는 쪽에 거는 것도, 직전 돌파가 벌었으면 건너뛰는 조건도 뺐어요. 비용도 뺐습니다. 2000년 들어 채널이 새로 채워진 뒤부터 셌고요.</p>
+<table><tr><th></th><th>1번 규칙 (20/10)</th><th>2번 규칙 (55/20)</th></tr><tr><td>27년 동안</td><td>105번</td><td>57번</td></tr><tr><td>번 비율</td><td>50.5%</td><td>43.9%</td></tr><tr><td>벌 때 평균</td><td><b>+7.05%</b></td><td><b>+11.04%</b></td></tr><tr><td>잃을 때 평균</td><td>−2.76%</td><td>−3.62%</td></tr><tr><td>한 번에 평균</td><td>+2.19%</td><td>+2.81%</td></tr><tr><td>가운데 값</td><td>+0.02%</td><td>−1.87%</td></tr></table>
 <p>20편 파라볼릭 SAR과 성격이 같습니다. 반은 틀리는데 벌 때가 잃을 때의 두 배 반에서 세 배예요. 다만 SAR이 1년에 11번 사고팔 때 이쪽은 4번입니다. 덜 바쁘고 한 번에 더 크게 먹었어요.</p>
 <p>그런데 <b>가운데 값을 보세요.</b> 0.02%와 −1.87%입니다. 보통의 한 번은 본전이거나 손해라는 뜻이에요. 1번 규칙에서 제일 컸던 건 2001년 10월부터 2002년 4월까지의 +62.0%였습니다. 이 한 번을 놓친 사람에게 이 규칙은 완전히 다른 물건이 됩니다.</p>
 <h3>신고가에 사면 물린다?</h3>
@@ -188,7 +194,7 @@
 <h2>2026년: 천국과 지옥을 두 달 만에</h2>
 <p>1번 규칙으로 올해를 살았다면 이랬습니다. (작년에 산 것이 이어진 경우는 뺐어요.)</p>
 <ul><li><b>4월 14일 5,968에 산다 → 6월 8일 7,484에 판다: +25.4%</b></li><li><b>6월 18일 9,064에 산다 → 7월 2일 7,648에 판다: −15.6%</b></li></ul>
-<p>6월 18일은 신고가였습니다. 규칙대로 하면 무서워도 사야 해요. 그리고 나흘 뒤가 올해의 꼭대기였습니다. 규칙은 잘못한 게 없어요. 신고가는 진짜로 신고가였으니까요. <b>제일 비싼 신고가도 신고가입니다.</b> 그래서 거북이들에게 ATR 손절이 필요했던 거고요.</p>
+<p>6월 18일은 신고가였습니다. 규칙은 무섭든 말든 그날 매수로 찍혔어요. 그리고 나흘 뒤가 올해의 꼭대기였습니다. 규칙은 잘못한 게 없어요. 신고가는 진짜로 신고가였으니까요. <b>제일 비싼 신고가도 신고가입니다.</b> 그래서 거북이들에게 ATR 손절이 필요했던 거고요.</p>
 <p>2번 규칙은 이랬어요. 1월 2일 4,310에 사서 3월 31일 5,052에 팔고(+17.2%), 4월 21일 6,388에 사서 7월 8일 7,247에 팔았습니다(+13.4%). 느린 규칙이라 6월의 신고가 소동에 휘말리지 않았어요. 이미 4월부터 타고 있었거든요.</p>
 <p>그리고 7월 뒤로 둘 다 <b>한 번도 안 샀습니다.</b> 9,115에서 4,698까지 가는 하반기를 대부분 구경만 한 거예요. 이 지표의 제일 큰 재주는 신고가에 사는 게 아니라, <b>신고가가 안 나오면 아무것도 안 하는 것</b>일지도 모릅니다.</p>
 <h2>쓸 만한 자리: 지금 어디쯤인지 한눈에</h2>
@@ -207,13 +213,13 @@
 <p><b>Q. 거북이들처럼 하면 돈 버나요?</b></p>
 <p>거북이들은 수십 가지 상품에 나눠서, 오르는 쪽과 내리는 쪽 모두에 걸고, 손실을 정해두고 했습니다. 주식 한 종목에 줄 두 개만 켜는 건 이름만 같은 다른 놀이예요.</p>
 <h2>잘 틀리는 자리</h2>
-<ul><li><b>옆으로 기는 장에서 돌파마다 따라 사는 것.</b> 넘었다 돌아오고 넘었다 돌아옵니다. 반이 틀리는 이유예요.</li><li><b>세 번 틀리고 그만두는 것.</b> 전체 결과가 몇 번의 큰 추세에서 나옵니다.</li><li><b>손절 없이 신고가만 따라 하는 것.</b> 올해 6월 18일을 기억하세요.</li></ul>
+<ul><li><b>옆으로 기는 장에서 돌파마다 따라 사는 것.</b> 넘었다 돌아오고 넘었다 돌아옵니다. 반이 틀리는 이유예요.</li><li><b>평균만 보고 매번 벌 거라고 믿는 것.</b> 전체 결과가 몇 번의 큰 추세에서 나옵니다. 보통의 한 번은 본전 근처였어요.</li><li><b>손절 없이 신고가만 따라 하는 것.</b> 올해 6월 18일을 기억하세요.</li></ul>
 <h2>직접 해볼 것 하나</h2>
 <p>내 종목에 돈치안 20일을 켜고, 1년 동안 위쪽 줄을 뚫은 날을 전부 표시해보세요. 그날 내가 뭘 했는지 떠올려보세요. 팔았는지, 무서워서 구경했는지, 아니면 아래쪽 줄 근처에서만 샀는지. 신고가 앞에서 내가 어떤 사람인지 알게 됩니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Richard Dennis (Wikipedia) <a href="https://en.wikipedia.org/wiki/Richard_Dennis" rel="nofollow">https://en.wikipedia.org/wiki/Richard_Dennis</a></li><li>The Original Turtle Trading Rules <a href="https://www.turtletrader.com/rules" rel="nofollow">https://www.turtletrader.com/rules</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>Richard Dennis (Wikipedia) <a href="https://en.wikipedia.org/wiki/Richard_Dennis" rel="nofollow">https://en.wikipedia.org/wiki/Richard_Dennis</a></li><li>The Original Turtle Trading Rules <a href="https://www.turtletrader.com/rules" rel="nofollow">https://www.turtletrader.com/rules</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 22편 켈트너 채널 <a href="https://kimbusae.com/blog/indicator-22-keltner/" rel="nofollow">https://kimbusae.com/blog/indicator-22-keltner/</a></li><li>다음 편: 24편 윌리엄스 %R <a href="https://kimbusae.com/blog/indicator-24-williams-r/" rel="nofollow">https://kimbusae.com/blog/indicator-24-williams-r/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

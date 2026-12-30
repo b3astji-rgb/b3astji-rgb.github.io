@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -157,7 +163,7 @@
 <article>
   <h1>윌리엄스 %R, 스토캐스틱을 뒤집으면 이게 된다 [보조지표 24편]</h1>
   <p class="date">2026-12-30 · 김부새</p>
-<blockquote>3줄 요약<br>1. 윌리엄스 %R은 14일 최고가에서 얼마나 내려와 있는지를 0에서 −100으로 보여준다.<br>2. 스토캐스틱의 %K에서 100을 빼면 정확히 같은 숫자다. 둘을 같이 켜는 건 같은 지표를 두 번 켜는 것이다.<br>3. 코스피에서 과매수 신호는 509번 떴고, 20거래일 뒤 오른 비율은 56.1%였다. 평소 56.5%와 같다.</blockquote>
+<blockquote>3줄 요약<br>1. 윌리엄스 %R은 14일 최고가에서 얼마나 내려와 있는지를 0에서 −100으로 보여준다.<br>2. 스토캐스틱의 %K에서 100을 빼면 정확히 같은 숫자다. 둘을 같이 켜는 건 같은 지표를 두 번 켜는 것이다.<br>3. 코스피에서 과매수 신호는 509번 떴고, 결과가 나온 508번 중 20거래일 뒤 오른 비율은 56.1%였다. 평소 56.5%와 같다.</blockquote>
 <p>지표 목록에서 유난히 이상하게 생긴 이름이 있습니다. <b>%R</b>. 게다가 숫자가 전부 마이너스예요. 0이 제일 높고 −100이 제일 낮습니다. 뭔가 대단한 비밀이 있을 것 같은데, 까보면 우리가 이미 아는 얼굴입니다.</p>
 <h2>유래: 만 달러로 백만 달러를 만든 사람</h2>
 <p>만든 사람은 <b>래리 윌리엄스</b>예요. 원자재 트레이더이자 책을 여러 권 쓴 사람입니다. %R은 1970년대에 나온 『작년에 원자재 거래로 백만 달러를 번 방법』이라는 책으로 널리 알려졌다고 해요. 정확히 언제 처음 만들었는지는 자료마다 다릅니다.</p>
@@ -165,7 +171,7 @@
 <p>여기서 잠깐. 그 1년 중에 계좌가 200만 달러를 넘겼다가 75만 달러까지 줄어든 적이 있었다고 해요. 본인 인터뷰에 나오는 얘기입니다. <b>수익률 만 퍼센트의 뒷면에는 계좌의 절반이 넘게 사라진 구간이 들어 있었던 거예요.</b> 지표 이름에 전설이 붙어 있으면 숫자의 앞면만 보게 되니까 적어둡니다.</p>
 <h2>원리: 천장에서 몇 칸 내려왔나</h2>
 <p>%R = (14일 최고가 − 오늘 종가) ÷ (14일 최고가 − 14일 최저가) × (−100)</p>
-<p>2주짜리 엘리베이터를 생각하면 됩니다. 지난 14일 동안 제일 높이 간 층이 옥상, 제일 낮게 간 층이 지하예요. 지금 옥상에서 몇 % 내려와 있는지가 %R입니다. 옥상이면 0, 지하면 −100.</p>
+<p>14거래일짜리, 그러니까 거의 3주치 엘리베이터를 생각하면 됩니다. 지난 14일 동안 제일 높이 간 층이 옥상, 제일 낮게 간 층이 지하예요. 지금 옥상에서 몇 % 내려와 있는지가 %R입니다. 옥상이면 0, 지하면 −100.</p>
 <p>12월 29일 코스피로 해볼게요.</p>
 <ul><li>14일 최고가 5,445.97</li><li>14일 최저가 4,862.12</li><li>종가 5,238.44</li></ul>
 <p>(5,445.97 − 5,238.44) ÷ (5,445.97 − 4,862.12) = 207.53 ÷ 583.85 = 0.3555</p>
@@ -174,7 +180,7 @@
 <p>9편 스토캐스틱의 %K를 떠올려보세요. 그건 <b>지하에서 얼마나 올라왔는지</b>였습니다.</p>
 <p>%K = (오늘 종가 − 14일 최저가) ÷ (14일 최고가 − 14일 최저가) × 100</p>
 <p>같은 날 같은 기간으로 계산하면 (5,238.44 − 4,862.12) ÷ 583.85 = <b>64.45</b>입니다.</p>
-<p>64.45 − 100 = −35.55. 딱 맞죠. 한 명은 "옥상에서 35칸 아래"라고 하고, 다른 한 명은 "지하에서 64칸 위"라고 하는데 둘은 같은 층에 서 있습니다. 26년 치를 하루도 빠짐없이 비교해봤는데 전부 같았어요.</p>
+<p>64.45 − 100 = −35.55. 딱 맞죠. 한 명은 "옥상에서 35칸 아래"라고 하고, 다른 한 명은 "지하에서 64칸 위"라고 하는데 둘은 같은 층에 서 있습니다. 27년 치를 하루도 빠짐없이 비교해봤는데 전부 같았어요.</p>
 <p>차이는 하나 있습니다. 보통 스토캐스틱은 이 값을 두 번 부드럽게 다듬어서 쓰고, %R은 <b>다듬지 않은 날것</b>을 씁니다. 그래서 %R이 훨씬 빠르고, 훨씬 정신없어요.</p>
 <p>그러니까 화면에 스토캐스틱과 %R을 같이 켜고 "둘 다 과매수니까 확실해"라고 하는 건, 같은 사람에게 두 번 물어보고 만장일치라고 하는 것과 같습니다.</p>
 <h2>켜는 법</h2>
@@ -194,13 +200,13 @@
 <h2>쓸 만한 자리: 0에 못 닿을 때</h2>
 <p>%R을 오래 쓴 사람들이 보는 건 과매수가 아니라 <b>과매수에 못 가는 순간</b>입니다.</p>
 <p>잘 오르던 종목이 조금 빠졌다가 다시 오르는데, %R이 −20 위로 못 올라오고 꺾인다면? 2주 최고가 근처에도 못 갔다는 뜻이에요. 전에는 쉽게 가던 곳을 못 가기 시작한 겁니다. 힘이 빠졌는지 의심해볼 만한 자리예요.</p>
-<p>반대도 됩니다. 계속 빠지던 종목이 −80까지 안 내려가고 돌아선다면, 2주 최저가를 새로 안 만들고 있다는 뜻이에요.</p>
+<p>반대도 됩니다. 계속 빠지던 종목이 −80까지 안 내려가고 돌아선다면, 장중에 바닥을 깼더라도 종가가 그 근처에 주저앉지는 않았다는 뜻이에요.</p>
 <p>물론 이것도 의심까지만입니다. 의심이 들면 거래량(7편)과 추세(1편)를 같이 보세요. 재료가 다른 증인을 불러야 합니다.</p>
 <h2>따라 해보기: 가격은 올랐는데 %R이 내려갔다</h2>
 <p>이상해 보이지만 실제로 일어나는 일입니다.</p>
 <table><tr><th></th><th>14일 최고가</th><th>14일 최저가</th><th>종가</th><th>%R</th></tr><tr><td>어제</td><td>11,000원</td><td>9,000원</td><td>10,500원</td><td>−25</td></tr><tr><td>오늘</td><td>11,000원</td><td>10,000원</td><td>10,600원</td><td>−40</td></tr></table>
 <p>오늘 100원 올랐습니다. 그런데 %R은 −25에서 −40으로 나빠졌어요. 왜일까요. 오늘이 되면서 <b>14일 전에 있던 9,000원짜리 바닥이 계산에서 빠져나갔기</b> 때문입니다. 지하가 9,000원에서 10,000원으로 올라오니까, 같은 층에 서 있어도 바닥에 가까워진 거예요.</p>
-<p>그러니 %R이 갑자기 움직였는데 오늘 가격은 별일이 없었다면, 오늘 뉴스를 찾지 말고 <b>2주 전 차트를 보세요.</b> 답이 거기 있을 때가 많습니다. 이건 스토캐스틱, 돈치안, 아룬처럼 '며칠 중 최고, 최저'를 쓰는 지표 전부에 해당하는 이야기예요.</p>
+<p>그러니 %R이 갑자기 움직였는데 오늘 가격은 별일이 없었다면, 오늘 뉴스를 찾지 말고 <b>14거래일 전 차트를 보세요.</b> 답이 거기 있을 때가 많습니다. 이건 스토캐스틱, 돈치안, 아룬처럼 '며칠 중 최고, 최저'를 쓰는 지표 전부에 해당하는 이야기예요.</p>
 <h2>자주 나오는 질문</h2>
 <p><b>Q. 스토캐스틱이랑 %R 중에 하나만 고르면요?</b></p>
 <p>다듬어진 게 보기 편하면 스토캐스틱, 빠른 게 좋으면 %R입니다. 처음이면 스토캐스틱이 낫습니다. 설명도 많고 덜 어지러워요.</p>
@@ -214,8 +220,8 @@
 <p>차트에 스토캐스틱(기간 14, 다듬기 1과 1)과 윌리엄스 %R(14)을 위아래로 같이 켜보세요. 똑같은 모양이 나옵니다. 그다음 지금 켜둔 다른 지표들도 둘씩 짝지어 비교해보세요. 쌍둥이가 또 나오면 하나를 끄세요. 화면이 넓어지고, 내가 가진 근거가 진짜로 몇 개인지 알게 됩니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Williams %R (Wikipedia) <a href="https://en.wikipedia.org/wiki/Williams_%25R" rel="nofollow">https://en.wikipedia.org/wiki/Williams_%25R</a></li><li>Larry Williams 인터뷰 (Benzinga) <a href="https://feeds2.benzinga.com/markets/futures/10/06/321532/making-millions-with-commodities-benzinga-s-exclusive-interview-with-la" rel="nofollow">https://feeds2.benzinga.com/markets/futures/10/06/321532/making-millions-with-commodities-benzinga-s-exclusive-interview-with-la</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>Williams %R (Wikipedia) <a href="https://en.wikipedia.org/wiki/Williams_%25R" rel="nofollow">https://en.wikipedia.org/wiki/Williams_%25R</a></li><li>Larry Williams 인터뷰 (Benzinga) <a href="https://feeds2.benzinga.com/markets/futures/10/06/321532/making-millions-with-commodities-benzinga-s-exclusive-interview-with-la" rel="nofollow">https://feeds2.benzinga.com/markets/futures/10/06/321532/making-millions-with-commodities-benzinga-s-exclusive-interview-with-la</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 23편 돈치안 채널 <a href="https://kimbusae.com/blog/indicator-23-donchian/" rel="nofollow">https://kimbusae.com/blog/indicator-23-donchian/</a></li><li>다음 편: 25편 모멘텀 <a href="https://kimbusae.com/blog/indicator-25-momentum/" rel="nofollow">https://kimbusae.com/blog/indicator-25-momentum/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

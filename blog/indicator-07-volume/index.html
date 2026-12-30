@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -169,7 +175,7 @@
 <p>막대 색도 조심해야 합니다. 빨간 막대는 '산 거래량'이 아니라 보통 그날 주가가 오른 날이라는 표시예요. 앱에 따라 전날보다 거래량이 늘었으면 빨강, 줄었으면 파랑으로 칠하기도 합니다. 내 앱이 어느 쪽인지 설정에서 한 번 확인하세요.</p>
 <h2>읽는 법: 네 가지 조합</h2>
 <p>가격과 거래량을 짝지으면 네 칸이 나옵니다.</p>
-<p><b>1. 오르는데 거래량도 는다.</b> 새로 들어오는 사람이 많습니다. 동의하는 사람이 늘어나는 상승이에요.</p>
+<p><b>1. 오르는데 거래량도 는다.</b> 오르면서 손바뀜도 늘어난 상승이에요. 흔히 힘이 실렸다고 읽습니다. 누가 새로 들어왔는지까지는 이 막대로 몰라요.</p>
 <p><b>2. 오르는데 거래량은 준다.</b> 팔 사람이 적어서 오르는 걸 수도 있고, 살 사람이 떨어져 가는 걸 수도 있습니다. 둘은 겉모습이 똑같아요.</p>
 <p><b>3. 내리는데 거래량이 는다.</b> 겁나서 던지는 사람이 많습니다. 끝 무렵이면 투매고, 시작 무렵이면 탈출이에요. 이것도 겉모습은 같습니다.</p>
 <p><b>4. 내리는데 거래량이 준다.</b> 관심이 식는 중입니다. 급하게 던지는 사람도, 받으려는 사람도 없어요.</p>
@@ -177,7 +183,7 @@
 <h3>절대 숫자 말고 비교</h3>
 <p>거래량 300만 주가 많은지 적은지는 그 종목의 평소를 알아야 합니다. 그래서 <b>20일 평균 거래량 대비 몇 배</b>로 보는 게 편해요. 평소의 1.5배면 눈에 띄는 날, 2배면 무슨 일이 있는 날입니다. 앱에서 거래량 이동평균선 20일을 켜두면 눈으로 바로 보여요.</p>
 <h2>실제로 재봤습니다</h2>
-<p>2000년 이후 코스피 지수의 거래량입니다. 지수라서 개별 종목보다 훨씬 덜 출렁여요. 그래서 1.5배를 기준으로 잡았습니다.</p>
+<p>2000년 이후 코스피 지수의 거래량입니다. 지수라서 개별 종목보다 훨씬 덜 출렁여요. 그래서 1.5배를 기준으로 잡았습니다. 오늘 거래량을 어제까지의 20거래일 평균으로 나눴어요.</p>
 <ul><li><b>1.5배 터지면서 1% 이상 오른 날(68번)</b>: 5거래일 뒤 오른 비율 45.6%, 20거래일 뒤 평균 +0.41%</li><li><b>1.5배 터지면서 1% 이상 내린 날(49번)</b>: 5거래일 뒤 오른 비율 59.2%, 20거래일 뒤 평균 +1.36%</li><li><b>평소</b>: 5거래일 뒤 55.7%, 20거래일 뒤 +0.74%</li></ul>
 <p>거래량 터진 상승을 따라 산 쪽이 평소보다 못했고, 거래량 터진 하락 뒤가 오히려 나았습니다. "거래량이 터지면 간다"와는 반대죠. 횟수가 적어서 법칙이라고 할 순 없지만, 적어도 <b>거래량 터진 날의 흥분값은 비쌌습니다.</b></p>
 <p>그럼 거래량이 쓸모가 없나. 자리를 바꿔봤어요. <b>1년 최고가를 찍은 날</b>만 모아서 거래량으로 나눴습니다.</p>
@@ -187,11 +193,11 @@
 <h2>올해 코스피로 보는 예시</h2>
 <img src="01.jpg" alt="2026년 코스피 거래량" loading="lazy">
 <p>올해 거래량이 제일 많았던 날은 2월 20일, 17억 5천만 주입니다. 지수는 5,809였어요. 그리고 6월 22일 꼭대기까지 지수는 57% 더 올랐는데, 거래량은 계속 줄었습니다.</p>
-<p>월별 하루 평균으로 보면 더 뚜렷해요. 3월 11.1억 주, 4월 9.5억, 5월 7.0억, 6월 4.7억. 그리고 12월은 2.2억 주입니다.</p>
+<p>월별 하루 평균으로 보면 더 뚜렷해요. 3월 11.1억 주, 4월 9.5억, 5월 7.0억, 6월 4.9억. 그리고 12월은 2.2억 주입니다.</p>
 <p>5월에 이걸 보고 "거래량이 주니까 곧 끝난다"고 했다면 어땠을까요. 맞긴 맞았는데 지수가 7,000대에서 9,000대로 가는 걸 구경해야 했을 겁니다. 게다가 다른 이유도 있어요. <b>주가가 두 배가 되면 같은 돈으로 살 수 있는 주식 수가 절반이 됩니다.</b> 주식 수로 센 거래량은 가격이 오를수록 자연히 줄어드는 면이 있어요. 그래서 크게 오른 장에서는 주식 수보다 거래대금을 같이 보는 게 공평합니다.</p>
-<p>12월은 반대로 읽을 수 있어요. 위아래로 1% 넘게 흔들린 날이 그렇게 많은데 거래량은 올해 최저 수준입니다. 싸우는 소리는 큰데 싸우는 사람 수는 적었던 달이에요.</p>
+<p>12월은 반대로 읽을 수 있어요. 위아래로 1% 넘게 흔들린 날이 그렇게 많은데 거래량은 올해 최저 수준입니다. 싸우는 소리는 큰데 오간 주식은 적었던 달이에요.</p>
 <h2>거래량 차트에서 실제로 찾을 것</h2>
-<ul><li><b>평소의 두 배가 넘은 막대.</b> 그날 무슨 일이 있었는지 뉴스를 찾아보세요. 이유를 모르면 아직 읽은 게 아닙니다.</li><li><b>그날 캔들의 가운데 가격.</b> 새 주인들의 평단이 대략 거기 있어요. 가격이 다시 그 자리에 오면 사람들이 움찔합니다.</li><li><b>오래 조용하다가 처음 커진 막대.</b> 관심이 막 생긴 자리입니다. 방향은 캔들이 정하고, 거래량은 "이제 보는 사람이 있다"까지만 말해줍니다.</li></ul>
+<ul><li><b>평소의 두 배가 넘은 막대.</b> 그날 무슨 일이 있었는지 뉴스를 찾아보세요. 이유를 모르면 아직 읽은 게 아닙니다.</li><li><b>그날 캔들의 가운데 가격.</b> 새 주인들의 평단을 어림잡는 자리예요. 정확한 평단은 거래대금을 거래량으로 나눠야 나옵니다. 가격이 다시 그 자리에 오면 사람들이 움찔합니다.</li><li><b>오래 조용하다가 처음 커진 막대.</b> 관심이 막 생긴 자리입니다. 방향은 캔들이 정하고, 거래량은 "이제 보는 사람이 있다"까지만 말해줍니다.</li></ul>
 <h2>손으로 따라 하는 예시</h2>
 <p>가상의 종목입니다. 20일 평균 거래량이 50만 주예요. 세 가지 날을 비교해볼게요.</p>
 <p><b>첫째 날.</b> 가격 +4%, 거래량 160만 주. 평소의 3.2배입니다. 뉴스를 찾아보니 큰 계약이 나왔어요. 새 주인이 많이 들어온 날입니다. 이날 캔들의 가운데 가격이 10,200원이었다면 메모해두세요.</p>
@@ -213,8 +219,8 @@
 <p>내 종목의 최근 1년 거래량에서 제일 긴 막대 세 개를 찾고, 그날 뉴스를 한 줄씩 적어보세요. 그리고 지금 가격이 그날 캔들보다 위인지 아래인지 보세요. 그날 들어온 사람들이 지금 웃고 있는지 울고 있는지 바로 나옵니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>On-balance volume (Wikipedia) <a href="https://en.wikipedia.org/wiki/On-balance_volume" rel="nofollow">https://en.wikipedia.org/wiki/On-balance_volume</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>On-balance volume (Wikipedia) <a href="https://en.wikipedia.org/wiki/On-balance_volume" rel="nofollow">https://en.wikipedia.org/wiki/On-balance_volume</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 6편 일목균형표 <a href="https://kimbusae.com/blog/indicator-06-ichimoku/" rel="nofollow">https://kimbusae.com/blog/indicator-06-ichimoku/</a></li><li>다음 편: 8편 매물대 <a href="https://kimbusae.com/blog/indicator-08-volume-profile/" rel="nofollow">https://kimbusae.com/blog/indicator-08-volume-profile/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

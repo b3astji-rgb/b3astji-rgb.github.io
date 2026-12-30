@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -168,7 +174,7 @@
 <p>1. <b>시장 모멘텀</b>: S&amp;P500이 125일 평균보다 얼마나 위에 있나. 1편과 10편에서 본 이평선, 이격도 얘기입니다.</p>
 <p>2. <b>주가 강도</b>: 1년 신고가 종목이 신저가 종목보다 얼마나 많나.</p>
 <p>3. <b>주가 폭</b>: 오르는 종목의 거래량과 내리는 종목의 거래량 비교. 14편 ADR의 사촌이에요.</p>
-<p>4. <b>풋옵션과 콜옵션</b>: 떨어지는 데 거는 사람이 오르는 데 거는 사람보다 얼마나 많나.</p>
+<p>4. <b>풋옵션과 콜옵션</b>: 풋옵션이 콜옵션에 비해 얼마나 많이 거래됐나. 떨어질까 봐 보험 드는 사람도 여기 섞여 있어요.</p>
 <p>5. <b>정크본드 수요</b>: 위험한 회사 채권을 사람들이 얼마나 기꺼이 사나.</p>
 <p>6. <b>시장 변동성</b>: 흔히 공포지수라고 부르는 VIX가 평소보다 높나.</p>
 <p>7. <b>안전자산 수요</b>: 최근에 주식이 채권보다 나았나.</p>
@@ -184,7 +190,7 @@
 <img src="01.jpg" alt="코스피 125일 평균 이격" loading="lazy">
 <p>6월 22일 코스피는 125일 평균보다 50.7% 위에 있었습니다. 11월 25일에는 30.8% 아래였고요. 12월 29일은 15.4% 아래입니다. 다섯 달 만에 반대쪽 끝으로 간 거예요.</p>
 <h2>실제로 재봤습니다</h2>
-<p>매일의 값을 지난 5년과 비교해서 위 10%면 '극단적 탐욕', 아래 10%면 '극단적 공포'라고 이름 붙이고, 2000년 이후 전부 세었습니다.</p>
+<p>매일의 값을 지난 5년(1,250거래일, 2000년대 초는 자료가 있는 만큼)과 비교해서 위 10%면 '극단적 탐욕', 아래 10%면 '극단적 공포'라고 이름 붙이고, 2000년 이후 전부 세었습니다.</p>
 <table><tr><th>상태</th><th>날 수</th><th>20거래일 뒤 평균</th><th>60거래일 뒤 평균</th><th>60일 뒤 오른 비율</th></tr><tr><td>극단적 공포</td><td>577일</td><td>+1.26%</td><td>+1.75%</td><td>61.0%</td></tr><tr><td>극단적 탐욕</td><td>719일</td><td>+2.96%</td><td>+9.06%</td><td>78.7%</td></tr><tr><td>평소</td><td>전체</td><td>+0.74%</td><td>+2.35%</td><td>59.3%</td></tr></table>
 <p>이상하죠. 탐욕 쪽이 훨씬 좋습니다. "남들이 탐욕스러울 때 두려워하라"를 이 숫자로만 실천했다면 제일 좋은 구간을 계속 피해 다닌 셈이에요.</p>
 <p>두 가지를 같이 봐야 공평합니다.</p>
@@ -193,7 +199,7 @@
 <p>공포 쪽도 마찬가지예요. 11월 25일이 하반기 저점이었는데, 이 간이 온도계는 10월 12일부터 이미 극단적 공포였습니다. 그날 "이제 공포니까 사자"고 했다면 한 달 넘게 더 내려가는 걸 견뎌야 했어요. <b>공포는 바닥이 아니라 구간입니다.</b></p>
 <h2>그럼 어디에 쓰나</h2>
 <p>이 지수의 제일 좋은 사용법은 시장이 아니라 <b>나를 재는 것</b>이라고 생각합니다.</p>
-<p>바늘이 85인데 나도 전 재산을 넣고 싶어졌다면, 그 마음이 내 생각인지 분위기인지 물어볼 때입니다. 바늘이 10인데 나도 다 던지고 싶어졌다면, 던지는 이유를 한 줄로 적어보세요. 회사가 망가져서인지, 남들이 던져서인지. 한 줄이 안 써지면 그건 분위기예요.</p>
+<p>바늘이 85인데 나도 전 재산을 넣고 싶어졌다면, 그 마음이 내 생각인지 분위기인지 물어볼 때입니다. 바늘이 10인데 나도 다 던지고 싶어졌다면, 던지는 이유를 한 줄로 적어보세요. 회사가 망가져서인지, 남들이 던져서인지. 한 줄이 안 써지면 분위기에 휩쓸린 건 아닌지 한번 의심해볼 만해요.</p>
 <p>사는 이유와 파는 이유를 바늘이 대신 정해주진 않습니다. 대신 지금 내 손이 왜 떨리는지는 알려줘요.</p>
 <h2>손으로 따라 하는 예시</h2>
 <p>바늘이 같아도 속이 다른 경우를 만들어볼게요. 가상의 두 날입니다.</p>
@@ -219,8 +225,8 @@
 <p>오늘 CNN 지수를 확인하기 전에, 먼저 내 기분을 0에서 100으로 적어보세요. 그다음 바늘을 보세요. 두 숫자가 늘 붙어 다닌다면 나는 시장과 같이 울고 웃는 사람이고, 그걸 아는 것만으로 다음 폭락 날 손이 조금 느려집니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>CNN Fear &amp; Greed Index <a href="https://money.cnn.com/data/fear-and-greed/" rel="nofollow">https://money.cnn.com/data/fear-and-greed/</a></li><li>버크셔 해서웨이 1986년도 주주 서한 <a href="https://www.berkshirehathaway.com/letters/1986.html" rel="nofollow">https://www.berkshirehathaway.com/letters/1986.html</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>CNN Fear &amp; Greed Index <a href="https://money.cnn.com/data/fear-and-greed/" rel="nofollow">https://money.cnn.com/data/fear-and-greed/</a></li><li>버크셔 해서웨이 1986년도 주주 서한 <a href="https://www.berkshirehathaway.com/letters/1986.html" rel="nofollow">https://www.berkshirehathaway.com/letters/1986.html</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 14편 ADR <a href="https://kimbusae.com/blog/indicator-14-adr/" rel="nofollow">https://kimbusae.com/blog/indicator-14-adr/</a></li><li>다음 편: 16편 ATR <a href="https://kimbusae.com/blog/indicator-16-atr/" rel="nofollow">https://kimbusae.com/blog/indicator-16-atr/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

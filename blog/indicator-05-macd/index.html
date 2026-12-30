@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -181,21 +187,21 @@
 <p><b>얼마나 늦나.</b> 직전 데드크로스와 이번 골든크로스 사이의 가장 낮은 종가를 바닥이라고 하면, 바닥에서 크로스까지 중앙값으로 5거래일이 걸렸고 지수는 이미 3.48% 올라 있었습니다.</p>
 <p><b>막대는 먼저 말하나.</b> 네, 막대의 최저점은 크로스보다 중앙값으로 5거래일 먼저 나왔어요. 다만 이건 지나고 나서 "거기가 최저점이었다"고 알게 되는 겁니다. 막대는 줄었다가 다시 커지기도 하니까요.</p>
 <p><b>크로스 뒤에 진짜 오르나.</b> 골든크로스 뒤 20거래일은 평균 +0.83%에 오른 비율 59.4%. 평소 +0.74%, 56.5%보다 아주 조금 낫습니다. 60거래일 뒤는 +1.84%로 평소 +2.35%보다 낮았고요. 데드크로스 뒤 60거래일은 +2.10%였어요. 골든이든 데드든 큰 차이가 없습니다.</p>
-<p><b>골든에 사서 데드에 팔면.</b> 251번 중 수익으로 끝난 건 44.4%. 절반이 안 됩니다. 중앙값은 −0.54%예요. 그런데 평균은 +0.64%입니다. 자주 조금씩 잃고, 가끔 크게 벌었다는 뜻이에요. 들고 있던 기간은 중앙값 11거래일이고, 여기엔 수수료와 세금이 안 들어 있습니다.</p>
+<p><b>골든에 사서 데드에 팔면.</b> 골든크로스 251번 중 사고파는 게 끝난 건 250번이고, 그중 111번(44.4%)을 벌었습니다. 절반이 안 됩니다. 중앙값은 −0.54%예요. 그런데 평균은 +0.64%입니다. 자주 조금씩 잃고, 가끔 크게 벌었다는 뜻이에요. 들고 있던 기간은 중앙값 11거래일이고, 여기엔 수수료와 세금이 안 들어 있습니다.</p>
 <p>이게 추세를 따라가는 도구의 전형적인 모습입니다. <b>맞히는 도구가 아니라, 큰 놈 하나를 놓치지 않으려고 잔돈을 계속 내는 도구</b>예요. 그 잔돈을 견딜 수 없으면 이 도구는 안 맞는 겁니다.</p>
 <h2>올해 코스피로 보는 예시</h2>
 <img src="01.jpg" alt="2026년 코스피 MACD" loading="lazy">
 <p>4월부터 6월까지가 MACD의 좋은 점과 나쁜 점을 다 보여줍니다.</p>
 <ul><li><b>4월 8일 골든크로스, 5,872.</b> 이건 크게 맞았어요. 5월 19일 데드크로스가 7,272였습니다.</li><li><b>5월 19일 데드크로스, 7,272.</b> 이건 틀렸습니다. 6월 1일 지수는 8,788이었어요.</li><li><b>5월 27일 골든크로스, 8,229.</b> 이건 비싸게 들어갔습니다. 6월 8일 데드크로스가 7,484예요.</li><li><b>6월 17일 골든크로스, 8,864.</b> 꼭대기 3거래일 전입니다.</li><li><b>6월 23일 데드크로스, 8,204.</b> 하루에 9.99% 빠진 날이에요. 워낙 세게 빠져서 이번엔 하루 만에 찍혔습니다.</li></ul>
-<p>막대도 보세요. 막대의 정점은 <b>5월 11일</b>이었습니다. 지수의 정점은 6월 22일이고, 그날 막대는 5월 11일의 절반도 안 됐어요. 먼저 말한 건 맞는데, <b>여섯 주 먼저</b> 말했습니다. 그 여섯 주 동안 지수는 7,822에서 9,115로 더 갔고요. 먼저 말한다는 게 꼭 좋은 게 아닙니다. 너무 일찍 맞은 말은 틀린 말과 구분이 안 돼요.</p>
+<p>막대도 보세요. 4월부터 6월까지 막대가 제일 높았던 날은 <b>5월 11일</b>이었습니다. 지수의 정점은 6월 22일이고, 그날 막대는 5월 11일의 절반도 안 됐어요. 먼저 말한 건 맞는데, <b>여섯 주 먼저</b> 말했습니다. 그 여섯 주 동안 지수는 7,822에서 9,115로 더 갔고요. 먼저 말한다는 게 꼭 좋은 게 아닙니다. 너무 일찍 맞은 말은 틀린 말과 구분이 안 돼요.</p>
 <h2>RSI와 같이 쓰면</h2>
 <p>둘은 짝으로 많이 나옵니다. RSI는 박스권에서 말이 되고, MACD는 추세가 있을 때 말이 돼요. 그래서 둘을 같이 켜면 서로의 빈자리를 메우는 느낌이 듭니다.</p>
 <p>다만 둘 다 종가 하나로 만든 지표예요. RSI와 MACD가 같은 말을 한다고 증인이 두 명인 건 아닙니다. 한 명이 존댓말과 반말로 두 번 말한 거예요. 진짜 다른 증인이 필요하면 7편의 거래량처럼 재료가 다른 걸 봐야 합니다.</p>
 <h2>손으로 따라 하는 예시</h2>
-<p>막대가 줄어드는데 가격은 오르는 상황이 제일 헷갈립니다. 숫자로 보면 간단해요. 가상의 종목입니다.</p>
-<table><tr><th>날</th><th>MACD선</th><th>시그널</th><th>막대</th><th>가격</th></tr><tr><td>1일</td><td>100</td><td>60</td><td>+40</td><td>10,000원</td></tr><tr><td>2일</td><td>130</td><td>74</td><td>+56</td><td>10,300원</td></tr><tr><td>3일</td><td>150</td><td>89</td><td>+61</td><td>10,500원</td></tr><tr><td>4일</td><td>160</td><td>103</td><td>+57</td><td>10,600원</td></tr><tr><td>5일</td><td>162</td><td>115</td><td>+47</td><td>10,650원</td></tr></table>
-<p>4일과 5일을 보세요. 가격은 오르고 있습니다. MACD선도 오르고 있어요. 그런데 막대는 61에서 57, 47로 줄었습니다. <b>오르긴 오르는데 오르는 폭이 작아졌기 때문</b>이에요. +200원, +100원, +50원. 시그널이 뒤에서 따라오는 속도가 더 빨라진 겁니다.</p>
-<p>막대가 양수인 채로 줄어드는 건 "내리기 시작했다"가 아니라 "덜 오르기 시작했다"예요. 여기서 다시 힘이 붙으면 막대는 또 커집니다. 끝내 0 아래로 내려가면 그 자리가 데드크로스예요.</p>
+<p>MACD선은 오르는데 막대는 줄어드는 상황이 제일 헷갈립니다. 뺄셈만 연습하려고 제가 아무 숫자나 넣어봤어요.</p>
+<table><tr><th>날</th><th>MACD선</th><th>시그널</th><th>막대</th></tr><tr><td>1일</td><td>100</td><td>60</td><td>+40</td></tr><tr><td>2일</td><td>130</td><td>74</td><td>+56</td></tr><tr><td>3일</td><td>150</td><td>89</td><td>+61</td></tr><tr><td>4일</td><td>160</td><td>103</td><td>+57</td></tr><tr><td>5일</td><td>162</td><td>115</td><td>+47</td></tr></table>
+<p>4일과 5일을 보세요. MACD선은 오르고 있습니다. 그런데 막대는 61에서 57, 47로 줄었어요. <b>MACD선이 오르는 폭이 작아졌기 때문</b>입니다. +20, +10, +2. 시그널이 뒤에서 따라오는 속도가 더 빨라진 겁니다.</p>
+<p>막대가 양수인 채로 줄어드는 건 두 선 사이가 좁아졌다는 뜻이에요. 오늘 주가가 올랐는지는 캔들을 봐야 합니다. 올해 2월 2일은 코스피가 5% 넘게 빠졌는데도 막대는 양수였어요. 여기서 다시 힘이 붙으면 막대는 또 커집니다. 끝내 0 아래로 내려가면 그 자리가 데드크로스예요.</p>
 <h2>자주 나오는 질문</h2>
 <p><b>Q. 0선 위 골든크로스가 더 좋다던데요?</b></p>
 <p>코스피에서 갈라봤습니다. 0선 위 골든크로스(105번)는 20거래일 뒤 평균 +1.12%, 오른 비율 57.1%. 0선 아래(146번)는 +0.61%, 61.0%였어요. 평균은 위쪽이, 비율은 아래쪽이 나았습니다. 어느 쪽이 확실히 낫다고 말하기 어려운 차이예요.</p>
@@ -211,8 +217,8 @@
 <p>내 차트에서 최근 골든크로스 세 개를 찾아, 크로스가 찍힌 날 가격과 그 직전 바닥 가격을 적어보세요. 몇 % 올라온 뒤에 도장이 찍혔는지 계산해보면, 이 종목의 도장이 얼마나 늦는지 알게 됩니다. 코스피는 3.5%였어요.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>MACD-V, Alex Spiroglou (NAAIM) <a href="https://www.naaim.org/wp-content/uploads/2022/05/MACD-V-Alex-Spiroglou-WEB.pdf" rel="nofollow">https://www.naaim.org/wp-content/uploads/2022/05/MACD-V-Alex-Spiroglou-WEB.pdf</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>MACD-V, Alex Spiroglou (NAAIM) <a href="https://www.naaim.org/wp-content/uploads/2022/05/MACD-V-Alex-Spiroglou-WEB.pdf" rel="nofollow">https://www.naaim.org/wp-content/uploads/2022/05/MACD-V-Alex-Spiroglou-WEB.pdf</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 4편 RSI <a href="https://kimbusae.com/blog/indicator-04-rsi/" rel="nofollow">https://kimbusae.com/blog/indicator-04-rsi/</a></li><li>다음 편: 6편 일목균형표 <a href="https://kimbusae.com/blog/indicator-06-ichimoku/" rel="nofollow">https://kimbusae.com/blog/indicator-06-ichimoku/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

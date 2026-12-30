@@ -78,6 +78,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -160,8 +166,8 @@
 <p>집에서 전자레인지와 에어컨과 드라이기를 한꺼번에 켜면 '탁' 하고 불이 나갑니다. 두꺼비집이 내려간 거예요. 불편하지만 덕분에 집에 불이 안 납니다. 영어로 <b>서킷브레이커</b>, 주식시장에도 똑같은 게 있어요.</p>
 <h2>언제 내려가나</h2>
 <p>한국 시장은 지수가 전날보다 얼마나 빠졌는지로 정합니다.</p>
-<table><tr><th>단계</th><th>하락 폭</th><th>어떻게 되나</th></tr><tr><td>1단계</td><td>8% 이상, 1분 지속</td><td>20분 멈춤</td></tr><tr><td>2단계</td><td>15% 이상, 1분 지속</td><td>20분 멈춤</td></tr><tr><td>3단계</td><td>20% 이상, 1분 지속</td><td>그날 장 끝</td></tr></table>
-<p>옆에 '사이드카'라는 것도 있습니다. 이건 선물이 크게 움직일 때 <b>프로그램 매매만 5분</b> 세우는 거예요. 두꺼비집 전체가 아니라 콘센트 하나를 뽑는 정도입니다.</p>
+<table><tr><th>단계</th><th>하락 폭</th><th>어떻게 되나</th></tr><tr><td>1단계</td><td>8% 이상, 1분 지속</td><td>20분 멈춤</td></tr><tr><td>2단계</td><td>15% 이상이면서 1단계 때보다 1% 넘게 더 하락, 1분 지속</td><td>20분 멈춤</td></tr><tr><td>3단계</td><td>20% 이상이면서 2단계 때보다 1% 넘게 더 하락, 1분 지속</td><td>그날 장 끝</td></tr></table>
+<p>옆에 '사이드카'라는 것도 있습니다. 이건 선물이 크게 움직일 때 <b>프로그램 주문만 5분</b> 묶는 거예요. 급락하면 매도 주문만, 급등하면 매수 주문만 묶습니다. 두꺼비집 전체가 아니라 콘센트 하나를 뽑는 정도입니다.</p>
 <h2>1987년의 발명품</h2>
 <p>이 장치는 하루에 22.6%가 빠진 1987년 블랙 먼데이 뒤에 미국에서 만들어졌습니다. 떨어지니까 팔고, 파니까 떨어지는 고리를 한 번 끊어보자는 거예요. 한국은 1998년 12월에 들여왔습니다.</p>
 <p>2020년 3월 13일에는 코스피와 코스닥이 같은 날 둘 다 멈췄어요. 그리고 올해, 우리는 이 스위치를 뉴스가 아니라 생활로 겪었습니다. 3월 4일 하루 −12.06%는 제가 가진 1996년 말부터의 기록 중 <b>제일 나쁜 날</b>이에요.</p>
@@ -171,7 +177,7 @@
 <hr>
 <p><b>다음 이야기</b> 1,000원을 1,000주로 입력한 날 <a href="https://kimbusae.com/blog/story-samsung-securities-ghost-stock/" rel="nofollow">https://kimbusae.com/blog/story-samsung-securities-ghost-stock/</a></p>
 <p><b>출처</b></p>
-<ul><li>서킷브레이커가 뭐죠 (뉴시스) <a href="https://www.newsis.com/view/NISX20260306_0003538163" rel="nofollow">https://www.newsis.com/view/NISX20260306_0003538163</a></li><li>한국경제 <a href="https://sgsg.hankyung.com/article/2006020841971" rel="nofollow">https://sgsg.hankyung.com/article/2006020841971</a></li><li>코스피 숫자는 일별 종가(야후 파이낸스)로 직접 셌어요</li></ul>
+<ul><li>서킷브레이커가 뭐죠 (뉴시스) <a href="https://www.newsis.com/view/NISX20260306_0003538163" rel="nofollow">https://www.newsis.com/view/NISX20260306_0003538163</a></li><li>한국경제 <a href="https://sgsg.hankyung.com/article/2006020841971" rel="nofollow">https://sgsg.hankyung.com/article/2006020841971</a></li><li>regulation.krx.co.kr <a href="https://regulation.krx.co.kr/contents/RGL/03/03010402/RGL03010402.jsp" rel="nofollow">https://regulation.krx.co.kr/contents/RGL/03/03010402/RGL03010402.jsp</a></li><li>코스피 숫자는 일별 종가(야후 파이낸스)로 직접 셌어요</li></ul>
 <p><i>과거 사건을 정리한 개인 기록이에요. 나오는 회사와 상품은 예시일 뿐이고, 종목 추천이나 매매 권유가 아닙니다.</i></p>
 </article>
   <footer>

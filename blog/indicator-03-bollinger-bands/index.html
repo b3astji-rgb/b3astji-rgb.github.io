@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -184,7 +190,7 @@
 <h2>읽는 법: 밴드워킹</h2>
 <p>추세가 강하면 가격이 위 줄에 붙어서 계속 걸어갑니다. 이걸 상단 밴드워킹이라고 해요. 반대로 아래 줄에 붙어 흘러내리면 하단 밴드워킹입니다.</p>
 <p>올해 코스피가 교과서예요. 위로 나간 날이 17일인데 1월 2일부터 6월 2일 사이에 다 몰려 있습니다. 1월 2일에 처음 나갔을 때 팔았다면 4,300대에서 내린 거고, 지수는 6월에 9,114까지 갔어요.</p>
-<p>아래로 나간 날은 12일입니다. 그중 10월 12일부터 16일까지는 닷새 연속이었어요. 첫날 6,384에서 "아래 줄 닿았다" 하고 샀다면 닷새 뒤 5,668을 봤을 겁니다.</p>
+<p>아래로 나간 날은 12일입니다. 그중 10월 12일부터 16일까지는 닷새 연속이었어요. 첫날 6,384에서 "아래 줄 닿았다" 하고 샀다면 닷새째인 16일에 5,668을 봤을 겁니다.</p>
 <p>같은 '닿음'인데 어떤 날은 반전이고 어떤 날은 시작이에요. <b>그 구분은 지나고 나서야 보입니다.</b> 지나간 차트로 보면 쉬워 보이는 이유가 이거예요.</p>
 <h2>켜는 법과 설정</h2>
 <p>차트 설정에서 볼린저밴드를 켜면 기본값이 20, 2로 돼 있습니다. 20은 가운데 줄 기간, 2는 표준편차 배수예요. 배수를 3으로 올리면 밖으로 나가는 날이 확 줄고, 1로 내리면 하루가 멀다고 나갑니다. 처음엔 기본값 그대로 두는 걸 권해요. 남들이 보는 그림과 같은 그림을 봐야 대화가 됩니다.</p>
@@ -193,7 +199,7 @@
 <p>20일은 길어서 5일로 줄여볼게요. 두 종목의 5일 종가입니다.</p>
 <ul><li><b>조용이</b>: 100, 101, 100, 99, 100. 평균 100</li><li><b>시끌이</b>: 100, 110, 95, 90, 105. 평균 100</li></ul>
 <p>평균은 똑같이 100입니다. 이평선만 보면 두 종목이 같아 보여요. 이제 평균에서 떨어진 거리를 제곱해서 평균 낸 뒤 루트를 씌웁니다. 조용이는 (0 + 1 + 0 + 1 + 0) ÷ 5 = 0.4, 루트를 씌우면 약 0.63. 시끌이는 (0 + 100 + 25 + 100 + 25) ÷ 5 = 50, 루트를 씌우면 약 7.07이에요.</p>
-<p>밴드를 그리면 조용이는 98.7~101.3, 시끌이는 85.9~114.1입니다. 다음 날 둘 다 103이 됐다고 해볼게요. <b>조용이한테는 밴드를 뚫은 사건이고, 시끌이한테는 아무 일도 아닙니다.</b> 같은 3%인데요. 볼린저밴드가 하는 일이 정확히 이겁니다. 숫자의 크기가 아니라, 그 종목답지 않은 움직임인지를 알려줘요.</p>
+<p>밴드를 그리면 조용이는 98.7~101.3, 시끌이는 85.9~114.1입니다. 다음 날 아침 둘 다 103에 출발했다고 해볼게요. 어제 그어둔 밴드로 보면 <b>조용이는 위로 튀어나왔고, 시끌이한테는 아무 일도 아닙니다.</b> 같은 103인데요. (그날 종가까지 넣고 밴드를 다시 그리면 조용이의 밴드도 같이 넓어져요.) 볼린저밴드가 하는 일이 정확히 이겁니다. 숫자의 크기가 아니라, 그 종목답지 않은 움직임인지를 알려줘요.</p>
 <h2>자주 나오는 질문</h2>
 <p><b>Q. 밴드 가운데 줄은 어떻게 쓰나요?</b></p>
 <p>가운데 줄은 그냥 20일선입니다. 상승하는 동안 가격이 위 줄까지 갔다가 가운데 줄에서 다시 올라가는 모습이 자주 보여요. 가운데 줄 아래로 내려와서 못 올라오면 힘이 빠진 걸로 봅니다. 그 이상도 이하도 아니에요.</p>
@@ -209,8 +215,8 @@
 <p>내가 보는 차트에 볼린저밴드를 켜고, 최근 석 달(60거래일쯤) 중 밴드 밖에서 끝난 날을 세어보세요. 95%가 맞다면 3일쯤, 코스피 실제 비율대로면 7일쯤이어야 합니다. 몇 개 나왔는지 보면 이 숫자가 몸에 붙어요.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>John Bollinger (Wikipedia) <a href="https://en.wikipedia.org/wiki/John_Bollinger" rel="nofollow">https://en.wikipedia.org/wiki/John_Bollinger</a></li><li>Bollinger Bands 공식 사이트 <a href="https://www.bollingerbands.com/bollinger-bands" rel="nofollow">https://www.bollingerbands.com/bollinger-bands</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>John Bollinger (Wikipedia) <a href="https://en.wikipedia.org/wiki/John_Bollinger" rel="nofollow">https://en.wikipedia.org/wiki/John_Bollinger</a></li><li>Bollinger Bands 공식 사이트 <a href="https://www.bollingerbands.com/bollinger-bands" rel="nofollow">https://www.bollingerbands.com/bollinger-bands</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 2편 그물망 <a href="https://kimbusae.com/blog/indicator-02-ma-ribbon/" rel="nofollow">https://kimbusae.com/blog/indicator-02-ma-ribbon/</a></li><li>다음 편: 4편 RSI <a href="https://kimbusae.com/blog/indicator-04-rsi/" rel="nofollow">https://kimbusae.com/blog/indicator-04-rsi/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

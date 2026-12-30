@@ -78,6 +78,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -159,19 +165,19 @@
 <hr>
 <p>비가 올지 안 올지 모르는데 우산을 빌릴 권리는 얼마여야 할까요? 이걸 푼 사람들이 노벨상을 받았습니다. 공식 이름은 <b>블랙-숄즈</b>. 수식은 안 쓸 테니 도망가지 마세요.</p>
 <h2>옵션이 뭔데</h2>
-<p>"석 달 뒤에 이 주식을 10만 원에 살 수 있는 권리"가 옵션입니다. 석 달 뒤 13만 원이 되면 3만 원 이득. 8만 원이 되면 안 쓰면 그만이에요. 이 권리는 공짜일 리가 없습니다. 그럼 얼마가 맞을까?</p>
-<p>예전에는 감으로 정했어요. 오를 것 같으면 비싸게요.</p>
+<p>"석 달 뒤에 이 주식을 10만 원에 살 수 있는 권리"가 옵션입니다. 석 달 뒤 13만 원이 되면 3만 원 이득. 8만 원이 되면 안 쓰면 그만이에요. 물론 권리를 살 때 낸 값은 빼야 하고요. 이 권리는 공짜일 리가 없습니다. 그럼 얼마가 맞을까?</p>
+<p>그전에도 계산법은 있었어요. 문제는 주식이 앞으로 얼마나 오를지 같은 골치 아픈 숫자를 넣어야 했다는 겁니다.</p>
 <h2>뜻밖의 답</h2>
 <p>피셔 블랙과 마이런 숄즈, 그리고 로버트 머튼이 찾은 답은 놀라웠습니다. <b>오를지 내릴지는 몰라도 된다.</b> 중요한 건 얼마나 출렁이느냐예요.</p>
 <p>날씨가 늘 맑은 동네에서는 우산 권리가 쌉니다. 변덕스러운 동네에서는 비싸요. 비가 올 확률을 맞힌 게 아니라 <b>변덕의 크기로</b> 값을 매긴 거예요. 옵션을 사고파는 사람이 원래 주식을 조금씩 사고팔며 위험을 지울 수 있다는 걸 이용한 계산입니다.</p>
 <p>논문은 학술지에서 거절도 당하다 1973년에야 실렸습니다. 마침 그해 시카고에 옵션 거래소가 문을 열었어요. 숄즈와 머튼은 1997년 노벨상을 받았고, 블랙은 두 해 전 세상을 떠나 함께하지 못했습니다.</p>
 <h2>공식이 모르는 것</h2>
-<p>그런데 이 공식은 출렁임이 얌전하다고 가정합니다. 하루에 22.6% 빠지는 날은 계산에 거의 없어요. 숄즈와 머튼이 참여한 펀드 LTCM은 노벨상 <b>다음 해에</b> 무너졌습니다.</p>
+<p>그런데 이 공식은 출렁임이 얌전하다고 가정합니다. 하루에 22.6% 빠지는 날은 계산에 거의 없어요. 숄즈와 머튼이 참여한 펀드 LTCM도 노벨상 <b>다음 해에</b> 무너졌습니다. 공식이 틀려서라기보다, 빚을 잔뜩 쓴 거래가 러시아 금융위기 때 꼬인 거예요.</p>
 <p>지도가 훌륭하다고 길에 구멍이 없는 건 아니에요. 그래도 뉴스에서 '변동성이 커져 옵션값이 올랐다'는 말이 나오면 이제 압니다. 동네 날씨가 변덕스러워졌다는 뜻이에요.</p>
 <hr>
 <p><b>다음 이야기</b> 왜 만기일을 '마녀의 날'이라고 부를까 <a href="https://kimbusae.com/blog/story-witching-day/" rel="nofollow">https://kimbusae.com/blog/story-witching-day/</a></p>
 <p><b>출처</b></p>
-<ul><li>Black–Scholes model (Wikipedia) <a href="https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model" rel="nofollow">https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model</a></li></ul>
+<ul><li>nobelprize.org <a href="https://www.nobelprize.org/uploads/2018/06/scholes-lecture.pdf" rel="nofollow">https://www.nobelprize.org/uploads/2018/06/scholes-lecture.pdf</a></li><li>Black–Scholes model (Wikipedia) <a href="https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model" rel="nofollow">https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model</a></li></ul>
 <p><i>과거 사건을 정리한 개인 기록이에요. 나오는 회사와 상품은 예시일 뿐이고, 종목 추천이나 매매 권유가 아닙니다.</i></p>
 </article>
   <footer>

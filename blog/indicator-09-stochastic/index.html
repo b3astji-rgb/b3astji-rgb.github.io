@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -161,7 +167,7 @@
 <p>RSI와 스토캐스틱은 생긴 게 비슷합니다. 둘 다 0에서 100 사이를 오가고, 위에 과매수 줄, 아래에 과매도 줄이 있어요. 그래서 쌍둥이인 줄 아는데, 묻는 질문이 다릅니다.</p>
 <p>RSI는 "요즘 오르는 쪽이 얼마나 이기고 있나"를 묻고, 스토캐스틱은 <b>"최근 움직인 범위 안에서 오늘은 몇 층이냐"</b>를 물어요.</p>
 <h2>유래: 1950년대 시카고의 조지 레인</h2>
-<p>이 지표 하면 나오는 이름은 <b>조지 레인</b>(1921~2004)입니다. 1950년대 후반, 인베스트먼트 에듀케이터스라는 투자 교육 회사에서 일하던 때에 만들었다고 해요. 본인이 정리한 글은 1984년 기술적 분석 잡지에 'Lane's Stochastics'라는 제목으로 실렸습니다.</p>
+<p>이 지표 하면 나오는 이름은 <b>조지 레인</b>(1921~2004)입니다. 1950년대에 레인을 포함한 선물 거래자들이 함께 연구했고, 레인이 널리 알렸다고 해요. 우리가 볼 느린 버전은 나중에 나왔습니다. 본인이 정리한 글은 1984년 기술적 분석 잡지에 'Lane's Stochastics'라는 제목으로 실렸습니다.</p>
 <p>원조가 정말 레인 한 사람인지는 약간의 말이 있습니다. 여럿이 함께 연구하던 것을 레인이 다듬고 널리 알렸다는 쪽이에요. 어느 쪽이든 이 지표를 세상에 퍼뜨린 사람이라는 건 같습니다.</p>
 <p>레인의 생각은 이랬어요. <b>속도가 가격보다 먼저 바뀐다.</b> 하늘로 쏜 공은 떨어지기 전에 먼저 느려집니다. 오르는 장도 꺾이기 전에 종가가 그날 범위의 꼭대기 근처에서 못 끝나기 시작한다는 겁니다.</p>
 <h2>원리: 엘리베이터 층수</h2>
@@ -181,21 +187,21 @@
 <p>2000년 이후 코스피, 5-3-3 기준이에요.</p>
 <p><b>얼마나 자주 과매수인가.</b> 80 위에 있던 날이 전체의 26.2%입니다. 나흘에 하루꼴로 '과매수'였다는 거예요. RSI 70 위는 9.0%였죠. 14-3-3으로 바꾸면 33.2%, 사흘에 하루입니다. 이쯤 되면 과매수라는 말이 민망해요.</p>
 <p><b>신호 횟수.</b> 80 위 데드크로스는 1년에 20.1번, 20 아래 골든크로스는 11.0번. 반면 RSI가 70을 처음 넘은 건 1년에 4.9번, 30 밑으로 처음 내려간 건 3.1번입니다.</p>
-<p><b>팔라는 신호 뒤에 내렸나.</b> 80 위 데드크로스 542번, 5거래일 뒤 오른 비율이 57.0%, 평균 +0.23%였어요. 평소(55.7%, +0.18%)와 같습니다. 20거래일 뒤도 +0.74%로 평소와 똑같았고요.</p>
+<p><b>팔라는 신호 뒤에 내렸나.</b> 전날 80 위에 있다가 데드크로스가 난 542번, 5거래일 뒤 오른 비율이 57.0%, 평균 +0.23%였어요. 평소(55.7%, +0.18%)와 같습니다. 20거래일 뒤도 +0.74%로 평소와 똑같았고요.</p>
 <p><b>사라는 신호 뒤에 올랐나.</b> 20 아래 골든크로스 298번, 5거래일 뒤 평균 +0.20%, 오른 비율 57.7%. 역시 평소와 큰 차이가 없습니다.</p>
 <p>정리하면 이래요. 코스피 일봉에서 스토캐스틱 크로스만 보고 움직이면, <b>동전을 1년에 서른 번 던지는 것과 비슷했습니다.</b> 던질 때마다 수수료는 나가고요.</p>
 <h2>올해 코스피로 보는 예시</h2>
 <img src="01.jpg" alt="2026년 코스피 스토캐스틱" loading="lazy">
 <p>4월 1일부터 6월 22일까지 55거래일 중 32일이 80 위였습니다. 그 사이 80 위 데드크로스가 일곱 번 나왔어요.</p>
 <p>4월 13일 5,809 / 4월 23일 6,476 / 4월 30일 6,599 / 5월 11일 7,822 / 5월 28일 8,185 / 6월 4일 8,639 / 6월 19일 9,052</p>
-<p>처음 세 번은 다 틀렸습니다. 5월 11일은 반만 맞았어요. 5월 14일 7,981까지 더 오른 다음 5월 19일에야 7,272로 내려왔으니까요. 5월 28일은 틀렸고, 6월 4일은 맞았습니다. 2거래일 뒤 7,484까지 갔어요. 그리고 마지막 6월 19일은 꼭대기 바로 앞이었습니다.</p>
-<p>일곱 번 중 세 번 정도가 그럴듯했네요. 그런데 이걸 실시간으로 겪는다고 생각해보세요. 세 번 연속 틀린 지표의 네 번째 신호를 믿을 수 있을까요. <b>일곱 번째가 진짜였다는 건 여덟 번째 날이 돼야 압니다.</b></p>
+<p>처음 세 번은 다 틀렸습니다. 5월 11일은 반만 맞았어요. 5월 14일 7,981까지 더 오른 다음 5월 19일에야 7,272로 내려왔으니까요. 5월 28일은 5거래일 뒤 겨우 0.3% 내려서 맞았다고 하기 민망하고, 6월 4일은 맞았습니다. 2거래일 뒤 7,484까지 갔어요. 그리고 마지막 6월 19일은 꼭대기 바로 앞이었습니다.</p>
+<p>5거래일 뒤로 똑같이 자르면 일곱 번 중 네 번 내렸네요. 그런데 이걸 실시간으로 겪는다고 생각해보세요. 세 번 연속 틀린 지표의 네 번째 신호를 믿을 수 있을까요. <b>일곱 번째가 진짜였다는 건 여덟 번째 날이 돼야 압니다.</b></p>
 <h2>그럼 언제 쓰나</h2>
 <p>스토캐스틱이 제 몫을 하는 곳은 천장과 바닥이 눈에 보이는 <b>박스권</b>입니다. 범위 안에서 왔다 갔다 할 때는 층수를 아는 게 도움이 돼요. 90층이면 곧 내려올 차례고 10층이면 올라올 차례인 엘리베이터니까요.</p>
 <p>추세가 생기면 엘리베이터가 아니라 로켓입니다. 꼭대기 층이 계속 새로 생겨요. 그때 100층은 '끝'이 아니라 '아직 가는 중'입니다.</p>
 <p>그래서 순서는 이렇습니다.</p>
 <p>1. 큰 방향을 먼저 봅니다. 120일선 위인지, 일목 구름 위인지.</p>
-<p>2. 방향이 뚜렷하면 스토캐스틱의 <b>반대 방향 신호는 무시</b>합니다. 오르는 장에서는 데드크로스를 넘기고, 20까지 식었다가 올라오는 것만 봐요.</p>
+<p>2. 방향이 뚜렷할 때 <b>반대쪽 신호를 걸러서</b> 보는 방법도 있습니다. 오르는 장에서는 20까지 식었다가 올라오는 것만 보는 식이에요. 이게 더 벌어주는지는 이번에 따로 못 재봤습니다.</p>
 <p>3. 방향이 없으면 그때 양쪽 신호를 다 참고합니다.</p>
 <p>이렇게 써도 맞는다는 보장은 없습니다. 다만 1년에 서른 번 흔들릴 일이 확 줄어요.</p>
 <h2>손으로 따라 하는 예시</h2>
@@ -219,8 +225,8 @@
 <p>차트에 스토캐스틱을 켜고 최근 석 달의 80 위 데드크로스에 전부 동그라미를 쳐보세요. 그중 정말 한 주 안에 5% 이상 내려간 게 몇 개인지 세어보세요. 숫자를 알고 나면 다음 신호가 떴을 때 심장이 덜 뜁니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>George Lane (Wikipedia) <a href="https://en.wikipedia.org/wiki/George_Lane_(technical_analyst)" rel="nofollow">https://en.wikipedia.org/wiki/George_Lane_(technical_analyst)</a></li><li>Stochastic oscillator (Wikipedia) <a href="https://en.wikipedia.org/wiki/Stochastic_oscillator" rel="nofollow">https://en.wikipedia.org/wiki/Stochastic_oscillator</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>George Lane (Wikipedia) <a href="https://en.wikipedia.org/wiki/George_Lane_(technical_analyst)" rel="nofollow">https://en.wikipedia.org/wiki/George_Lane_(technical_analyst)</a></li><li>Stochastic oscillator (Wikipedia) <a href="https://en.wikipedia.org/wiki/Stochastic_oscillator" rel="nofollow">https://en.wikipedia.org/wiki/Stochastic_oscillator</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 8편 매물대 <a href="https://kimbusae.com/blog/indicator-08-volume-profile/" rel="nofollow">https://kimbusae.com/blog/indicator-08-volume-profile/</a></li><li>다음 편: 10편 이격도 <a href="https://kimbusae.com/blog/indicator-10-disparity/" rel="nofollow">https://kimbusae.com/blog/indicator-10-disparity/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

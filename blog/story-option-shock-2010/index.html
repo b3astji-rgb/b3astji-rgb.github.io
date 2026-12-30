@@ -78,6 +78,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -155,22 +161,23 @@
 <article>
   <h1>빼빼로데이, 마지막 10분에 2조 원이 쏟아졌다</h1>
   <p class="date">2026-12-30 · 김부새</p>
-<blockquote>3줄 요약<br>1. 2010년 11월 11일 장 마감 직전 10분 사이에 2조 원 넘는 매도가 한 창구로 쏟아졌다.<br>2. 코스피는 그날 53포인트, 2.7% 떨어진 1,914.73으로 끝났다.<br>3. 미리 떨어지는 쪽에 걸어둔 사람들은 448억 원을 벌었다고 조사됐다.</blockquote>
+<blockquote>3줄 요약<br>1. 2010년 11월 11일 장 마감 직전 10분 사이에 2조 원 넘는 매도가 한 창구로 쏟아졌다.<br>2. 코스피는 그날 53포인트, 2.7% 떨어진 1,914.73으로 끝났다.<br>3. 금융당국은 미리 떨어지는 쪽에 건 거래로 448억 원을 벌었다고 봤다. 국내 법인과 임원은 형사재판에서 무죄가 확정됐다.</blockquote>
 <hr>
 <p>11월 11일. 다들 빼빼로를 돌리던 날입니다. 서울에서는 G20 정상회의가 열리고 있었어요. 코스피는 오후 2시 50분까지 별일 없었습니다. 퇴근 준비를 해도 되는 분위기였어요.</p>
 <h2>2시 50분부터 3시까지</h2>
 <p>당시 한국 시장은 마지막 10분 동안 주문을 모아 한 번에 값을 정했습니다. 동시호가예요. 그 10분에 도이치증권 창구로 <b>2조 3천억 원</b> 가까운 매도 주문이 들어옵니다.</p>
 <p>받아줄 시간이 없었어요. 코스피는 53포인트가 빠진 1,914.73으로 끝났습니다. 멀쩡하던 지수가 마감 종과 함께 뚝 떨어진 거예요.</p>
 <h2>하필 그날</h2>
-<p>11월 11일은 옵션 만기일이었습니다. 그날 마지막 지수로 옵션의 값이 정해져요. 지수가 떨어지면 돈을 버는 '풋옵션'은 휴지가 될 뻔하다가 갑자기 황금이 됐습니다. 하루에 <b>몇백 배</b>가 된 것도 있었다고 해요.</p>
-<p>반대편에 섰던 국내 투자자와 운용사들은 큰 손실을 봤습니다. 조사 결과, 도이치 쪽이 풋옵션을 미리 사둔 뒤 주식을 한꺼번에 팔아 448억 원을 번 것으로 나왔어요. 금융당국은 제재를 내렸고 관련 직원과 회사는 재판을 받았습니다. 형사와 민사로 긴 소송이 이어졌어요.</p>
+<p>11월 11일은 옵션 만기일이었습니다. 그날 코스피200의 마지막 숫자로 옵션의 값이 정해져요. 마지막 10분 전 254.62였던 게 247.51로 주저앉습니다. 지수가 떨어지면 돈을 버는 '풋옵션'은 휴지가 될 뻔하다가 갑자기 황금이 됐습니다. 하루에 <b>몇백 배</b>가 된 것도 있었다고 해요.</p>
+<p>반대편에 섰던 국내 투자자와 운용사들은 큰 손실을 봤습니다. 조사 결과, 도이치 쪽이 풋옵션을 사고 합성선물을 팔아, 지수가 떨어지면 버는 자리를 미리 잡아둔 것으로 나왔어요. 금융당국이 계산한 이익은 448억 7,873만 원이었습니다. 제재가 내려졌고 긴 소송이 이어졌어요.</p>
+<p>다만 한국도이치증권 법인과 당시 국내 임원은 형사재판에서 <b>무죄가 확정됐습니다.</b> 사건이 나고 13년 만이었어요.</p>
 <h2>꼬리가 몸통을 흔들 때</h2>
 <p>옵션은 주식에서 나온 그림자 같은 상품입니다. 그런데 그림자에 걸린 돈이 크면, 그림자를 움직이려고 <b>몸통을 미는 사람</b>이 생깁니다.</p>
 <p>만기일 오후에 이유 없이 지수가 출렁이면 회사들에 무슨 일이 생긴 게 아닐 때가 많아요. 내 주식이 떨어진 이유가 내 주식에 없을 수도 있다. 억울하지만 알아두면 덜 놀랍니다.</p>
 <hr>
 <p><b>다음 이야기</b> 주식을 다 팔아도 빚이 남는 계좌, 깡통계좌 <a href="https://kimbusae.com/blog/story-empty-account-1990/" rel="nofollow">https://kimbusae.com/blog/story-empty-account-1990/</a></p>
 <p><b>출처</b></p>
-<ul><li>경향신문 <a href="https://www.khan.co.kr/article/20110225134703A/" rel="nofollow">https://www.khan.co.kr/article/20110225134703A/</a></li><li>아이뉴스24 <a href="https://www.inews24.com/view/552242" rel="nofollow">https://www.inews24.com/view/552242</a></li></ul>
+<ul><li>경향신문 <a href="https://www.khan.co.kr/article/20110225134703A/" rel="nofollow">https://www.khan.co.kr/article/20110225134703A/</a></li><li>아이뉴스24 <a href="https://www.inews24.com/view/552242" rel="nofollow">https://www.inews24.com/view/552242</a></li><li>fsc.go.kr <a href="https://www.fsc.go.kr/no010103/24399" rel="nofollow">https://www.fsc.go.kr/no010103/24399</a></li><li>scourt.go.kr <a href="https://www.scourt.go.kr/portal/news/NewsViewAction.work?gubun=2&amp;seqnum=5207" rel="nofollow">https://www.scourt.go.kr/portal/news/NewsViewAction.work?gubun=2&amp;seqnum=5207</a></li><li>yna.co.kr <a href="https://www.yna.co.kr/view/AKR20240116147400004" rel="nofollow">https://www.yna.co.kr/view/AKR20240116147400004</a></li></ul>
 <p><i>과거 사건을 정리한 개인 기록이에요. 나오는 회사와 상품은 예시일 뿐이고, 종목 추천이나 매매 권유가 아닙니다.</i></p>
 </article>
   <footer>

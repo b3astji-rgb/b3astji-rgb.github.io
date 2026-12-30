@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -157,16 +163,16 @@
 <article>
   <h1>모멘텀, 오르던 게 더 오른다는 말은 어디까지 진짜일까 [보조지표 25편]</h1>
   <p class="date">2026-12-30 · 김부새</p>
-<blockquote>3줄 요약<br>1. 모멘텀은 지금 가격을 며칠 전 가격과 비교한 것뿐이다. 뺄셈 한 번이면 끝난다.<br>2. "오르던 게 더 오른다"는 1993년 논문으로 유명해졌다. 단, 종목끼리 비교해서 센 결과다.<br>3. 코스피 지수로는 차이가 작았다. 1년 전보다 높을 때 다음 달 오른 비율 55.6%, 낮을 때 56.3%였다.</blockquote>
+<blockquote>3줄 요약<br>1. 모멘텀은 지금 가격을 며칠 전 가격과 비교한 것뿐이다. 뺄셈 한 번이면 끝난다.<br>2. "오르던 게 더 오른다"는 1993년 논문으로 유명해졌다. 단, 종목끼리 비교해서 센 결과다.<br>3. 코스피 지수로는 차이가 작았다. 1년 전보다 높을 때 다음 달 오른 비율 55.9%, 낮을 때 56.3%였다.</blockquote>
 <p>보조지표 중에 제일 단순한 걸 고르라면 이겁니다. 오늘 가격에서 열흘 전 가격을 뺀다. 끝이에요. 엑셀도 필요 없습니다.</p>
-<p>그런데 이 단순한 뺄셈이 전 세계 투자 논문에서 제일 많이 다뤄진 주제 중 하나입니다. 이름은 <b>모멘텀</b>. 물리에서는 굴러가던 게 계속 굴러가려는 힘을 말하죠. 주식도 그럴까요?</p>
+<p>그런데 이 단순한 뺄셈이 전 세계 투자 논문에서 제일 많이 다뤄진 주제 중 하나입니다. 이름은 <b>모멘텀</b>. 물리에서는 운동량이라고 하죠. 무거운 게 빠르게 달릴수록 큰 그거요. 주식도 그럴까요?</p>
 <h2>두 얼굴의 모멘텀</h2>
 <p>같은 이름으로 두 가지가 돌아다녀서 먼저 나눠야 합니다.</p>
 <p><b>앱에 있는 모멘텀.</b> 지금 가격과 10일쯤 전 가격의 차이. 단기 지표예요. 비율로 바꾼 걸 ROC(변화율)라고 부릅니다.</p>
 <p><b>논문에 있는 모멘텀.</b> 지난 3~12개월 동안 많이 오른 종목들이 그 뒤로도 더 오르는 경향. 투자 전략이에요. '모멘텀 투자', '모멘텀 ETF'라고 할 때의 그 모멘텀입니다.</p>
 <p>사람들이 자주 섞어요. 논문이 증명한 건 뒤쪽인데, 앱에서 앞쪽을 켜놓고 "모멘텀은 학문적으로 증명됐대"라고 합니다. 다른 얘기예요.</p>
 <h2>유래: 상식을 깬 1993년 논문</h2>
-<p>앱에 있는 뺄셈은 누가 처음 했는지 따질 수도 없을 만큼 오래됐습니다. 반면 투자 전략으로서의 모멘텀은 출발점이 분명해요.</p>
+<p>앱에 있는 뺄셈은 누가 처음 했는지 따질 수도 없을 만큼 오래됐습니다. 반면 모멘텀 투자를 학계의 유명 인사로 만든 논문은 분명해요.</p>
 <p>1993년 <b>제가디시와 티트먼</b>이라는 두 학자가 『Journal of Finance』에 논문을 냈습니다. 1965년부터 1989년까지 미국 주식을 놓고, 지난 몇 달 동안 많이 오른 종목을 사고 많이 빠진 종목을 파는 전략을 계산했어요. 3개월부터 12개월까지 여러 기간에서 돈이 남았습니다.</p>
 <p>당시로서는 불편한 결과였습니다. 지난 가격만 보고 돈을 벌 수 있다면, 시장이 모든 정보를 이미 반영한다는 생각이 흔들리거든요. 2012년에는 모스코위츠, 우이, 페더슨이 주가지수, 환율, 원자재, 채권 선물 58가지에서 <b>자기 자신의 지난 12개월</b>만 봐도 비슷한 경향이 있다는 논문을 냈습니다. 그리고 그 효과가 1년쯤 지나면 일부 되돌려진다는 것도 같이 적었어요.</p>
 <h2>원리: 뺄셈 하나, 나눗셈 하나</h2>
@@ -182,7 +188,7 @@
 <table><tr><th>상태</th><th>20거래일 뒤 평균</th><th>오른 비율</th></tr><tr><td>20일 전보다 높을 때</td><td>+0.86%</td><td>57.2%</td></tr><tr><td>20일 전보다 낮을 때</td><td>+0.59%</td><td>55.6%</td></tr><tr><td>평소</td><td>+0.74%</td><td>56.5%</td></tr></table>
 <p>방향은 맞는데 차이가 아주 작습니다. 0선을 넘을 때마다 사고팔면 비용에 다 먹힐 크기예요.</p>
 <p>논문에 가깝게 <b>12개월</b>로도 해봤습니다. 매달 마지막 날에 1년 전보다 높은지 낮은지 보고, 그다음 한 달을 봤어요.</p>
-<table><tr><th>월말 상태</th><th>달 수</th><th>다음 달 평균</th><th>다음 달 오른 비율</th></tr><tr><td>1년 전보다 높다</td><td>205번</td><td><b>+0.97%</b></td><td>55.6%</td></tr><tr><td>1년 전보다 낮다</td><td>119번</td><td><b>+0.43%</b></td><td>56.3%</td></tr></table>
+<table><tr><th>월말 상태</th><th>달 수</th><th>다음 달 평균</th><th>다음 달 오른 비율</th></tr><tr><td>1년 전보다 높다</td><td>204번</td><td><b>+0.97%</b></td><td>55.9%</td></tr><tr><td>1년 전보다 낮다</td><td>119번</td><td><b>+0.43%</b></td><td>56.3%</td></tr></table>
 <p>평균은 높은 쪽이 두 배인데, 오른 비율은 비슷합니다. 자주 맞는 게 아니라 <b>맞을 때 크게 가는 달이 섞여 있다</b>는 뜻이에요. 2025년과 올해 상반기 같은 때요.</p>
 <p>그러니 논문이 틀린 걸까요? 아닙니다. 논문은 <b>수많은 종목을 줄 세워서</b> 앞줄과 뒷줄을 비교했고, 여기서는 코스피 <b>하나</b>를 봤어요. "반에서 달리기 잘하는 애가 다음에도 잘할까"와 "이 애가 어제 빨랐으니 내일도 빠를까"는 다른 질문입니다.</p>
 <h2>2026년: 속도는 5월 7일에 꺾였다</h2>
@@ -190,7 +196,7 @@
 <p><b>5월 7일, +36.3%.</b> 한 달 만에 36% 올랐어요. 2000년 이후 제일 높은 값입니다. 그날 종가가 7,490이었습니다.</p>
 <p><b>6월 22일, +16.6%.</b> 지수는 9,115로 더 높아졌는데 속도는 절반 아래로 줄었어요.</p>
 <p>꼭대기 한 달 반 전에 속도가 먼저 꺾인 겁니다. 멋진 예고 같죠. 그런데 5월 7일에 "속도가 정점이네" 하고 내렸다면 그 뒤로 <b>21.7%를 더 오르는 걸</b> 구경해야 했어요. 속도가 줄어드는 것과 뒤로 가는 것은 다릅니다.</p>
-<p>20일 변화율이 처음 마이너스로 내려간 건 6월 8일(7,484)이었어요. 그리고 2주 뒤에 신고가를 만들었습니다. 7월 7일(7,656)에 내려간 뒤에는 진짜로 무너졌고요. 이 지표만으로는 둘을 구분할 수 없었습니다.</p>
+<p>4월 반등 뒤로 20일 변화율이 처음 마이너스로 내려간 건 6월 8일(7,484)이었어요. 그리고 2주 뒤에 신고가를 만들었습니다. 7월 7일(7,656)에 내려간 뒤에는 진짜로 무너졌고요. 이 지표만으로는 둘을 구분할 수 없었습니다.</p>
 <p>긴 쪽도 기록이 나왔어요. 6월 22일의 120일 변화율은 <b>+126.7%</b>, 역시 2000년 이후 최고입니다. 반년 전보다 두 배 넘게 비싸졌던 거예요. 최고 기록이 나온 날이 하필 꼭대기였지만, 그전에도 계속 최고 기록을 갈아치우며 올라왔다는 걸 잊으면 안 됩니다.</p>
 <h2>쓸 만한 자리: 내 종목 줄 세우기</h2>
 <p>논문이 알려준 쓰임새는 신호가 아니라 <b>비교</b>입니다. 갖고 있거나 관심 있는 종목을 열 개쯤 놓고 6개월 변화율로 줄을 세워보세요. 앞줄에 누가 있고 뒷줄에 누가 있는지.</p>
@@ -202,19 +208,19 @@
 <p>올해처럼 하루에 10%씩 움직이는 날이 섞인 해에는 이런 유령이 자주 나타나요. <b>모멘텀이 튀면 오늘이 아니라 n일 전부터 확인하는 것.</b> 이 버릇 하나면 헛소동의 절반은 거릅니다.</p>
 <h2>자주 나오는 질문</h2>
 <p><b>Q. 모멘텀 투자는 언제 망하나요?</b></p>
-<p>시장이 급하게 뒤집힐 때입니다. 많이 오른 것들이 제일 먼저, 제일 크게 빠지고 많이 빠졌던 것들이 튀어 올라요. 모멘텀 전략의 큰 손실은 대개 이런 때 나온다고 알려져 있습니다.</p>
+<p>시장이 급하게 뒤집힐 때입니다. 특히 폭락장이 갑자기 반등하면 그동안 두들겨 맞던 종목들이 미친 듯이 튀어 올라요. 모멘텀 전략의 큰 손실은 대개 이런 때 나온다고 알려져 있습니다.</p>
 <p><b>Q. RSI랑 뭐가 달라요?</b></p>
 <p>RSI는 중간에 오르내린 과정을 다 보고, 모멘텀은 양 끝 두 날만 봅니다. 그래서 모멘텀은 <b>며칠 전 가격이 크게 튀었던 날이 빠져나갈 때도</b> 오늘 아무 일 없는데 확 움직여요.</p>
 <p><b>Q. 기간은 며칠이 좋아요?</b></p>
 <p>단기로 보면 10~20일, 논문 쪽 생각을 따라가면 6~12개월입니다. 1개월 이하에서는 오히려 되돌아오는 경향이 있다는 연구도 많아서, 짧은 모멘텀과 긴 모멘텀을 같은 말로 묶으면 안 됩니다.</p>
 <h2>잘 틀리는 자리</h2>
-<ul><li><b>기간을 안 말하고 "모멘텀이 좋다"고 하는 것.</b> 12월 29일 코스피는 1년으로는 +31.1%, 120일로는 −35.2%입니다.</li><li><b>논문의 이름을 빌려 단기 지표를 믿는 것.</b> 증명된 건 종목 비교, 몇 달 단위입니다.</li><li><b>속도가 줄었다고 바로 내리는 것.</b> 올해는 그 뒤로 21.7%를 더 갔습니다.</li></ul>
+<ul><li><b>기간을 안 말하고 "모멘텀이 좋다"고 하는 것.</b> 12월 29일 코스피는 1년으로는 +31.1%, 120일로는 −35.2%입니다.</li><li><b>논문의 이름을 빌려 단기 지표를 믿는 것.</b> 논문들은 종목끼리의 비교나 자기 과거와의 비교를 몇 달 단위로 본 겁니다. 앱의 10일짜리 뺄셈에 보증서를 써준 게 아니에요.</li><li><b>속도가 줄었다고 바로 내리는 것.</b> 올해는 그 뒤로 21.7%를 더 갔습니다.</li></ul>
 <h2>직접 해볼 것 하나</h2>
 <p>가진 종목마다 6개월 전 가격을 적고, 지금 가격이 몇 % 위인지 아래인지 줄을 세워보세요. 그 옆에 최근에 판 종목도 같이 적어보세요. 판 게 전부 윗줄이고 남은 게 전부 아랫줄이라면, 지금 내 계좌는 진 애들만 모인 반입니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Jegadeesh &amp; Titman (1993) <a href="https://ideas.repec.org/a/bla/jfinan/v48y1993i1p65-91.html" rel="nofollow">https://ideas.repec.org/a/bla/jfinan/v48y1993i1p65-91.html</a></li><li>Time Series Momentum, Moskowitz·Ooi·Pedersen (2012) <a href="https://papers.ssrn.com/abstract=2089463" rel="nofollow">https://papers.ssrn.com/abstract=2089463</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>Jegadeesh &amp; Titman (1993) <a href="https://ideas.repec.org/a/bla/jfinan/v48y1993i1p65-91.html" rel="nofollow">https://ideas.repec.org/a/bla/jfinan/v48y1993i1p65-91.html</a></li><li>Time Series Momentum, Moskowitz·Ooi·Pedersen (2012) <a href="https://papers.ssrn.com/abstract=2089463" rel="nofollow">https://papers.ssrn.com/abstract=2089463</a></li><li>Robert Levy (1967) <a href="https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1967.tb00295.x" rel="nofollow">https://onlinelibrary.wiley.com/doi/10.1111/j.1540-6261.1967.tb00295.x</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 24편 윌리엄스 %R <a href="https://kimbusae.com/blog/indicator-24-williams-r/" rel="nofollow">https://kimbusae.com/blog/indicator-24-williams-r/</a></li><li>다음 편: 26편 TRIX <a href="https://kimbusae.com/blog/indicator-26-trix/" rel="nofollow">https://kimbusae.com/blog/indicator-26-trix/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

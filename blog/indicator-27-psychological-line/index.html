@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -172,23 +178,23 @@
 <p>그리고 값이 딱딱 끊어집니다. 12일이니까 0부터 12까지 열세 가지 값밖에 없어요. 75 다음은 83.3입니다. 그래서 선이 계단처럼 생겼습니다.</p>
 <h2>켜는 법</h2>
 <p>'투자심리선', '투자심리도', '심리도'를 추가합니다. 기간은 10일이나 12일. 기준선은 이렇습니다.</p>
-<ul><li><b>75 이상</b>: 과열. 12일 중 9일 넘게 올랐다</li><li><b>25 이하</b>: 침체. 12일 중 3일 이하로 올랐다</li></ul>
+<ul><li><b>75 이상</b>: 과열. 12일 중 9일 이상 올랐다</li><li><b>25 이하</b>: 침체. 12일 중 3일 이하로 올랐다</li></ul>
 <h2>먼저 동전부터 던져보자</h2>
 <p>75가 얼마나 드문 일인지 알려면 비교할 게 필요합니다. 동전을 12번 던져서 앞면이 9번 이상 나올 확률은 <b>7.3%</b>예요. 아무 심리도 없는 동전도 열네 번에 한 번은 '과열'이 됩니다.</p>
-<p>코스피는 75 이상이 <b>12.8%</b>, 25 이하가 <b>4.7%</b>였습니다. 과열 쪽이 더 많고 침체 쪽이 더 적죠. 코스피는 26년 동안 오른 날이 53.7%로 동전보다 살짝 앞면이 무거운 데다, 올해처럼 오른 날이 몰리는 때가 있었기 때문이에요.</p>
+<p>코스피는 75 이상이 <b>12.8%</b>, 25 이하가 <b>4.7%</b>였습니다. 과열 쪽이 더 많고 침체 쪽이 더 적죠. 코스피는 27년 동안 오른 날이 53.7%로 동전보다 살짝 앞면이 무거운 데다, 올해처럼 오른 날이 몰리는 때가 있었기 때문이에요.</p>
 <h2>실제로 재봤습니다</h2>
 <img src="01.jpg" alt="2026년 코스피 투자심리선" loading="lazy">
 <table><tr><th>신호</th><th>횟수</th><th>20거래일 뒤 평균</th><th>오른 비율</th><th>60거래일 뒤 평균</th></tr><tr><td>75에 처음 닿은 날</td><td>203번</td><td>+0.85%</td><td>55.7%</td><td>+2.64%</td></tr><tr><td>25에 처음 닿은 날</td><td>109번</td><td>+1.57%</td><td><b>63.3%</b></td><td>+1.35%</td></tr><tr><td>평소</td><td></td><td>+0.74%</td><td>56.5%</td><td>+2.35%</td></tr></table>
-<p>과열 쪽은 평소와 똑같습니다. 팔 이유가 없었어요. 침체 쪽은 한 달 뒤가 조금 나았는데, 석 달 뒤에는 오히려 평소보다 못했습니다. <b>짧은 반등은 있었지만 바닥 신호는 아니었다</b>는 뜻으로 읽힙니다.</p>
+<p>과열 쪽은 평소와 똑같습니다. (횟수는 20거래일 뒤까지 확인된 기준이에요. 60거래일 결과는 침체 쪽이 107번입니다.) 침체 쪽은 한 달 뒤가 조금 나았는데, 석 달 뒤에는 오히려 평소보다 못했습니다. <b>짧은 반등은 있었지만 바닥 신호는 아니었다</b>는 뜻으로 읽힙니다.</p>
 <h3>"사흘 올랐으니 내일은 빠지겠지"</h3>
 <p>제일 궁금했던 걸 세어봤어요. 2000년 이후 전부입니다.</p>
-<table><tr><th>앞에 무슨 일이</th><th>다음 날 오른 비율</th></tr><tr><td>아무 날</td><td>53.7%</td></tr><tr><td>3일 내리 상승</td><td>53.8%</td></tr><tr><td>5일 내리 상승</td><td>52.2%</td></tr><tr><td>3일 내리 하락</td><td>49.6%</td></tr><tr><td>5일 내리 하락</td><td>56.7%</td></tr></table>
+<table><tr><th>앞에 무슨 일이</th><th>다음 날 오른 비율</th></tr><tr><td>아무 날</td><td>53.7%</td></tr><tr><td>3일 내리 상승</td><td>53.8%</td></tr><tr><td>5일 내리 상승</td><td>52.2%</td></tr><tr><td>3일 내리 하락</td><td>49.8%</td></tr><tr><td>5일 내리 하락</td><td>56.8%</td></tr></table>
 <p><b>거의 다 반반입니다.</b> 사흘 내리 올랐다는 사실은 내일에 대해 아무것도 알려주지 않았어요. 사흘 내리 빠졌을 때는 오히려 다음 날 오를 확률이 조금 낮았고요. "이만큼 빠졌으면 내일은 오르겠지"가 제일 안 맞은 자리입니다.</p>
 <p>시장은 내가 며칠 참았는지 모릅니다.</p>
 <h2>2026년: 100이 찍힌 날</h2>
-<p>올해 첫 거래일인 1월 2일부터 코스피는 <b>12거래일을 내리 올랐습니다.</b> 그래서 1월 19일에 투자심리선이 100이 됐어요. 12일 중 12일. 26년 동안 100이 찍힌 날은 여섯 번뿐입니다.</p>
+<p>올해 첫 거래일인 1월 2일부터 코스피는 <b>12거래일을 내리 올랐습니다.</b> 그래서 1월 19일에 투자심리선이 100이 됐어요. 12일 중 12일. 27년 동안 100이 찍힌 날은 여섯 번뿐입니다.</p>
 <p>이보다 더 길게 오른 건 2019년에 두 번 있었던 13거래일이에요(3월 29일부터, 9월 4일부터). 반대로 제일 길게 내린 기록은 2000년 9월의 9거래일입니다.</p>
-<p>1월 6일(4,525)에 이미 75를 넘었는데, 거기서 팔았다면 다섯 달 뒤 두 배가 된 지수를 봤을 거예요. 이런 때의 투자심리선은 과열이 아니라 <b>"요즘 매일 오르네"</b>를 어렵게 말한 것에 가깝습니다.</p>
+<p>1월 6일(4,525)에 이미 75에 닿았는데, 거기서 팔았다면 다섯 달 뒤 두 배가 된 지수를 봤을 거예요. 이런 때의 투자심리선은 과열이 아니라 <b>"요즘 매일 오르네"</b>를 어렵게 말한 것에 가깝습니다.</p>
 <p>침체 쪽은 10월에 두 번 떴습니다. 10월 14일(6,009)과 10월 22일(5,534). 한 달 뒤인 11월 25일에 4,698이었어요. 사람들이 풀 죽은 데는 이유가 있었던 겁니다.</p>
 <h2>쓸 만한 자리: 내 기분 검산하기</h2>
 <p>이 지표가 재는 건 시장이 아니라 <b>내 기분의 재료</b>라고 생각하면 쓸모가 생깁니다.</p>
@@ -210,11 +216,11 @@
 <h2>잘 틀리는 자리</h2>
 <ul><li><b>연속으로 올랐으니 내일은 빠진다고 믿는 것.</b> 세어보면 반반입니다.</li><li><b>75에서 파는 것.</b> 평소와 똑같은 결과였습니다.</li><li><b>이름만 보고 사람들의 심리를 잰다고 믿는 것.</b> 설문도 아니고 댓글도 아닙니다. 오른 날을 셌을 뿐이에요.</li></ul>
 <h2>직접 해볼 것 하나</h2>
-<p>내 종목의 최근 12거래일을 열어서 오른 날에 동그라미를 치세요. 동그라미 개수로 지금 내 기분을 점수 매겨보고, 그다음 12일 전 가격과 오늘 가격을 비교해보세요. 기분과 숫자가 다르면, 오늘은 주문 버튼을 안 누르는 게 좋은 날입니다.</p>
+<p>내 종목의 최근 12거래일을 열어서 오른 날에 동그라미를 치세요. 동그라미 개수로 지금 내 기분을 점수 매겨보고, 그다음 12일 전 가격과 오늘 가격을 비교해보세요. 기분과 숫자가 다르면, 저라면 주문 전에 내가 뭘 보고 이러는 건지 한 줄 적어볼 것 같아요.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>サイコロジカルライン (노무라증권) <a href="https://www.nomura.co.jp/terms/japan/sa/psychological.html" rel="nofollow">https://www.nomura.co.jp/terms/japan/sa/psychological.html</a></li><li>サイコロジカルライン (모넥스증권) <a href="https://info.monex.co.jp/technical-analysis/indicators/007.html" rel="nofollow">https://info.monex.co.jp/technical-analysis/indicators/007.html</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>サイコロジカルライン (노무라증권) <a href="https://www.nomura.co.jp/terms/japan/sa/psychological.html" rel="nofollow">https://www.nomura.co.jp/terms/japan/sa/psychological.html</a></li><li>サイコロジカルライン (모넥스증권) <a href="https://info.monex.co.jp/technical-analysis/indicators/007.html" rel="nofollow">https://info.monex.co.jp/technical-analysis/indicators/007.html</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 26편 TRIX <a href="https://kimbusae.com/blog/indicator-26-trix/" rel="nofollow">https://kimbusae.com/blog/indicator-26-trix/</a></li><li>다음 편: 28편 VR <a href="https://kimbusae.com/blog/indicator-28-volume-ratio/" rel="nofollow">https://kimbusae.com/blog/indicator-28-volume-ratio/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

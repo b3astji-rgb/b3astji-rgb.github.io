@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -175,10 +181,10 @@
 <p>TradingView 같은 곳에서는 GMMA나 Guppy로 검색하면 구피의 원본 설정이 나와요.</p>
 <h2>읽는 법 세 단계</h2>
 <p><b>1단계, 위치.</b> 가격이 그물 위인지, 안인지, 아래인지 봅니다. 위면 거의 모든 기간의 평균보다 비싸다는 뜻이고, 안이면 의견이 갈리는 중이에요.</p>
-<p><b>2단계, 폭.</b> 그물이 좁으면 최근에 산 사람이나 다섯 달 전에 산 사람이나 평균 가격이 비슷합니다. 마라톤 출발선에 다 같이 서 있는 상태예요. 넓으면 이미 레이스가 한참 진행된 겁니다.</p>
+<p><b>2단계, 폭.</b> 그물이 좁으면 최근에 산 사람이나 다섯 달 전에 산 사람이나 평균 가격이 비슷합니다. 마라톤 출발선에 다 같이 서 있는 상태예요. 넓으면 이미 레이스가 한참 진행된 겁니다. (긴 선에도 최근 가격이 들어가니까 어디까지나 비유예요.)</p>
 <p><b>3단계, 닻이 따라오나.</b> 보트만 위로 튀고 닻이 그대로면 줄이 다시 당겨지는 경우가 많고, 추세가 길어지면 닻도 천천히 끌려옵니다. 닻은 추월은 못 해도 지각해서 따라와요.</p>
 <h2>실제로 재봤습니다</h2>
-<p>2000년 이후 코스피에 10일부터 110일까지 스무 개의 이평선을 깔고 세어봤습니다.</p>
+<p>2000년 이후 코스피에 10일부터 110일까지를 똑같은 간격으로 나눠(반올림) 스무 개의 단순이평선을 깔고 세어봤습니다.</p>
 <p><b>가격 위치별로 20거래일 뒤</b>를 보면, 그물 위에 있던 날(전체의 34.0%)은 평균 +1.36%에 오른 비율 58.6%. 그물 안에 있던 날(46.7%)은 +0.27%에 54.6%. 그물 아래에 있던 날(19.3%)은 +0.80%에 57.3%였어요.</p>
 <p>위가 제일 나은 건 맞습니다. 그런데 제일 나쁜 게 '아래'가 아니라 <b>'안'</b>이에요. 확실히 나쁜 날보다 이도 저도 아닌 날이 더 재미없었습니다.</p>
 <p>이번엔 <b>폭</b>입니다. "선이 모이면 폭등한다"는 말이 있죠. 폭이 가장 좁았던 10%의 날만 골라 봤습니다. 20거래일 뒤 오른 비율은 55.5%, 평균은 +0.05%. 평소 56.5%, +0.74%와 비교하면 폭등은커녕 심심했어요. 그 뒤에 움직인 크기도 위아래 평균 2.88%로, 전체 평균 4.89%보다 작았습니다.</p>
@@ -192,7 +198,7 @@
 <h2>손으로 따라 하는 예시</h2>
 <p>그물 폭을 직접 재보는 방법입니다. 가상의 종목에서 10일선이 10,600원, 110일선이 9,800원, 나머지 선들은 그 사이에 있고 오늘 종가가 10,700원이라고 할게요.</p>
 <p><b>폭 = (가장 높은 선 − 가장 낮은 선) ÷ 종가 × 100</b>이니까 (10,600 − 9,800) ÷ 10,700 × 100 = 7.5%입니다. 코스피의 가운데값이 5.6%였으니 지수라면 살짝 벌어진 정도예요. 개별 종목은 이것보다 넓은 게 보통입니다.</p>
-<p>이제 두 달 뒤를 상상해볼게요. 가격이 계속 옆으로 기어서 10일선 10,250원, 110일선 10,150원이 됐습니다. 폭은 1% 정도예요. 두 달 사이에 닻이 보트 쪽으로 올라온 겁니다. 여기서 할 수 있는 말은 이거예요. "최근에 산 사람과 다섯 달 전에 산 사람의 평균이 같아졌다. <b>이제 조금만 움직여도 다 같이 벌거나 다 같이 잃는다.</b>"</p>
+<p>이제 두 달 뒤를 상상해볼게요. 가격이 계속 옆으로 기어서 10일선 10,250원, 110일선 10,150원이 됐습니다. 폭은 1% 정도예요. 두 달 사이에 닻이 보트 쪽으로 올라온 겁니다. 여기서 할 수 있는 말은 이거예요. "최근 열흘의 평균과 110일의 평균이 거의 같아졌다." 다 같이 본전이라는 뜻은 아니에요. <b>그 안에서 누가 얼마에 샀는지는 이 선으로 모릅니다.</b></p>
 <p>수렴이 의미가 있다면 이 문장입니다. 방향을 알려줘서가 아니라, 다음 움직임에 모두가 동시에 반응하게 되는 자리라서요.</p>
 <h2>자주 나오는 질문</h2>
 <p><b>Q. 이평선 5개와 그물망, 하나만 쓴다면요?</b></p>
@@ -209,8 +215,8 @@
 <p>그물망을 켜고 짧은 선 6개만 굵게 바꿔보세요. 그다음 최근 1년에서 그물이 제일 좁았던 자리를 찾아 동그라미를 치고, 그 뒤 한 달이 위였는지 아래였는지 적어보세요. 세 군데만 해봐도 "모이면 폭등"이 왜 반쪽짜리 말인지 보입니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Guppy Multiple Moving Average, 대릴 구피 글 <a href="https://www.scribd.com/document/177324725/Getting-the-GMMA-Right" rel="nofollow">https://www.scribd.com/document/177324725/Getting-the-GMMA-Right</a></li><li>GMMA (Barchart) <a href="https://www.barchart.com/education/technical-indicators/guppy_multiple_moving_average" rel="nofollow">https://www.barchart.com/education/technical-indicators/guppy_multiple_moving_average</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>Guppy Multiple Moving Average, 대릴 구피 글 <a href="https://www.scribd.com/document/177324725/Getting-the-GMMA-Right" rel="nofollow">https://www.scribd.com/document/177324725/Getting-the-GMMA-Right</a></li><li>GMMA (Barchart) <a href="https://www.barchart.com/education/technical-indicators/guppy_multiple_moving_average" rel="nofollow">https://www.barchart.com/education/technical-indicators/guppy_multiple_moving_average</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 1편 이동평균선 <a href="https://kimbusae.com/blog/indicator-01-moving-average/" rel="nofollow">https://kimbusae.com/blog/indicator-01-moving-average/</a></li><li>다음 편: 3편 볼린저밴드 <a href="https://kimbusae.com/blog/indicator-03-bollinger-bands/" rel="nofollow">https://kimbusae.com/blog/indicator-03-bollinger-bands/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

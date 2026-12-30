@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -157,15 +163,15 @@
 <article>
   <h1>피보나치 되돌림, 토끼 문제로 주가를 맞힐 수 있을까 [보조지표 31편]</h1>
   <p class="date">2026-12-30 · 김부새</p>
-<blockquote>3줄 요약<br>1. 피보나치 되돌림은 크게 오른 뒤 어디까지 내려올지 38.2%, 50%, 61.8% 같은 눈금으로 재는 자다.<br>2. 올해 코스피는 9,115까지 오른 길의 64.8%를 되돌렸다. 눈금 어디에도 딱 맞지 않았다.<br>3. 26년 치 되돌림을 세어 아무 숫자로 만든 가짜 눈금과 비교했더니, 확실히 낫다고 말할 수 없었다.</blockquote>
+<blockquote>3줄 요약<br>1. 피보나치 되돌림은 크게 오른 뒤 어디까지 내려올지 38.2%, 50%, 61.8% 같은 눈금으로 재는 자다.<br>2. 올해 코스피는 9,115까지 오른 길의 64.8%를 되돌렸다. 눈금 어디에도 딱 맞지 않았다.<br>3. 27년 치 되돌림을 세어 아무 숫자로 만든 가짜 눈금과 비교했더니, 확실히 낫다고 말할 수 없었다.</blockquote>
 <p>차트에 가로줄 여섯 개를 그어놓고 "61.8%에서 정확히 반등했습니다"라고 하는 영상, 한 번쯤 보셨을 겁니다. 볼 때마다 소름이 돋아요. 자연의 비율이 주식에도 있다니.</p>
 <p>그런데 이상한 생각도 듭니다. <b>줄을 여섯 개나 그으면, 어딘가엔 걸리지 않나?</b> 그걸 세어봤습니다.</p>
 <h2>유래: 1202년의 토끼</h2>
 <p><b>피보나치</b>는 이탈리아 수학자예요. 1202년에 쓴 『산반서』에 이런 문제를 냈습니다. 토끼 한 쌍이 매달 새끼 한 쌍을 낳고, 새끼는 두 달 뒤부터 새끼를 낳는다. 1년이면 몇 쌍인가?</p>
-<p>답을 적어가면 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89… 앞의 두 수를 더하면 다음 수가 됩니다. 인도 수학자들은 이보다 먼저 알고 있었다고 해요.</p>
+<p>답을 적어가면 1, 2, 3, 5, 8, 13, 21, 34, 55, 89… 앞의 두 수를 더하면 다음 수가 됩니다. 인도 수학자들은 이보다 먼저 알고 있었다고 해요.</p>
 <p>여기서 신기한 일이 생깁니다. 앞 수를 뒤 수로 나누면 점점 한 숫자로 모여요. 34 ÷ 55 = 0.618, 55 ÷ 89 = 0.618. 이게 61.8%입니다. 한 칸 건너뛰어 나누면(34 ÷ 89) 0.382, 두 칸 건너뛰면 0.236이 나오고요.</p>
 <p>피보나치는 주식을 한 적이 없습니다. 이 비율을 시장에 가져온 건 700년도 더 지난 20세기예요. 파동 이론을 만든 랠프 엘리어트의 영향이 컸습니다.</p>
-<p>그리고 제일 많이 쓰는 <b>50%는 피보나치 숫자가 아닙니다.</b> 그냥 절반이에요. 자주 맞는 것 같아서 슬쩍 끼워 넣은 눈금입니다.</p>
+<p>그리고 제일 많이 쓰는 <b>50%는 피보나치 숫자가 아닙니다.</b> 그냥 절반이에요. 다우이론 쪽에서 넘어온 눈금입니다. 남의 집 애가 제일 유명해진 셈이에요.</p>
 <h2>원리: 두 점만 찍으면 된다</h2>
 <p>바닥 하나, 꼭대기 하나를 고릅니다. 그 사이를 100으로 놓고 눈금을 그어요.</p>
 <p>작년 4월 9일의 바닥 2,293.70에서 올해 6월 22일의 꼭대기 9,114.55까지, 코스피는 6,820.85포인트를 올랐습니다. 여기에 눈금을 대면 이렇게 됩니다.</p>
@@ -182,7 +188,7 @@
 <p>진짜 확인은 이렇게 했습니다. 2000년 이후 코스피에서 5% 넘게 방향이 바뀐 자리를 전부 찾았어요. 그중 앞 움직임을 다 되돌리지 않고 멈춘 경우가 <b>150번</b>. 이 150번이 몇 %에서 멈췄는지 봤습니다.</p>
 <p>눈금의 위아래 3%포인트 안에서 멈추면 '맞았다'고 쳤어요.</p>
 <table><tr><th>눈금</th><th>그 근처에서 멈춘 비율</th></tr><tr><td>23.6%</td><td>4.7%</td></tr><tr><td>38.2%</td><td>10.7%</td></tr><tr><td>50%</td><td>6.7%</td></tr><tr><td>61.8%</td><td>10.0%</td></tr><tr><td>78.6%</td><td>12.0%</td></tr><tr><td><b>다섯 개 합</b></td><td><b>44.0%</b></td></tr></table>
-<p>절반 가까이 맞았네, 하기 전에 비교할 게 있어야겠죠. 20%와 85% 사이에서 <b>아무 숫자나 다섯 개</b>를 뽑아 가짜 눈금을 만들었습니다. 그걸 5,000번 반복해서 평균을 냈어요.</p>
+<p>절반 가까이 맞았네, 하기 전에 비교할 게 있어야겠죠. 20%와 85% 사이에서 <b>아무 숫자나 다섯 개</b>를 뽑아 가짜 눈금을 만들었습니다. 서로 겹치지 않게 최소 6%포인트씩은 띄웠고요. 그걸 5,000번 반복해서 평균을 냈어요.</p>
 <table><tr><th>움직임 기준</th><th>되돌림 횟수</th><th>피보나치</th><th>아무 숫자 다섯 개</th></tr><tr><td>3% 넘게</td><td>286번</td><td>36.4%</td><td>37.2%</td></tr><tr><td>5% 넘게</td><td>150번</td><td>44.0%</td><td>37.7%</td></tr><tr><td>8% 넘게</td><td>70번</td><td>44.3%</td><td>35.8%</td></tr></table>
 <p>솔직하게 읽어볼게요. <b>작은 움직임에서는 아무 숫자와 똑같았습니다.</b> 큰 움직임에서는 피보나치가 6~9%포인트 높았어요. 완전히 헛소리라고 하기엔 조금 나왔고, 자연의 비율이라고 하기엔 한참 모자랍니다. 70번, 150번으로는 우연이 아니라고 말하기 어려운 크기예요. 그리고 어느 쪽이든 <b>절반 넘게는 어느 눈금에도 안 걸렸습니다.</b></p>
 <p>다른 사람들이 해본 결과도 대체로 비슷합니다. 되돌림이 피보나치 비율에 몰려 있지 않더라는 분석이 여럿 있어요.</p>
@@ -212,8 +218,8 @@
 <p>내 종목에 피보나치를 그리되, <b>어디서 반등했는지 안 보이게 손으로 오른쪽을 가리고</b> 바닥과 꼭대기만 보고 그어보세요. 그다음 손을 떼세요. 눈금에 걸렸는지 안 걸렸는지. 다섯 종목만 해보면 소름이 돋는 비율이 얼마인지 내 눈으로 알게 됩니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Fibonacci retracement (Wikipedia) <a href="https://en.wikipedia.org/wiki/Fibonacci_retracement" rel="nofollow">https://en.wikipedia.org/wiki/Fibonacci_retracement</a></li><li>Fibonacci's Arithmetic Revolution (Luckbox) <a href="https://luckboxmagazine.com/?p=17790" rel="nofollow">https://luckboxmagazine.com/?p=17790</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>Fibonacci retracement (Wikipedia) <a href="https://en.wikipedia.org/wiki/Fibonacci_retracement" rel="nofollow">https://en.wikipedia.org/wiki/Fibonacci_retracement</a></li><li>Fibonacci's Arithmetic Revolution (Luckbox) <a href="https://luckboxmagazine.com/?p=17790" rel="nofollow">https://luckboxmagazine.com/?p=17790</a></li><li>『산반서』 토끼 문제 (유타대) <a href="https://www.math.utah.edu/~beebe/software/java/fibonacci/liber-abaci.html" rel="nofollow">https://www.math.utah.edu/~beebe/software/java/fibonacci/liber-abaci.html</a></li><li>Fibonacci Retracements (StockCharts) <a href="https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-annotation-tools/fibonacci-retracements" rel="nofollow">https://chartschool.stockcharts.com/table-of-contents/chart-analysis/chart-annotation-tools/fibonacci-retracements</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 30편 슈퍼트렌드 <a href="https://kimbusae.com/blog/indicator-30-supertrend/" rel="nofollow">https://kimbusae.com/blog/indicator-30-supertrend/</a></li><li>다음 편: 32편 아룬 <a href="https://kimbusae.com/blog/indicator-32-aroon/" rel="nofollow">https://kimbusae.com/blog/indicator-32-aroon/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

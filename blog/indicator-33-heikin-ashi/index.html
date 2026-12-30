@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -182,21 +188,21 @@
 <p>확실히 절반으로 줄었어요. 같은 색이 평균 3.8일 이어졌고, 제일 길게는 30거래일 내내 빨강이었습니다.</p>
 <h3>색을 따라 사고팔면</h3>
 <p>빨강으로 바뀐 날 진짜 종가에 사고, 파랑으로 바뀐 날 진짜 종가에 팔아봤어요. 비용은 뺐습니다.</p>
-<ul><li>26년 동안 <b>876번</b>, 1년에 32번</li><li>번 비율 <b>40.2%</b></li><li>한 번에 평균 <b>+0.21%</b>, 가운데 값 −0.33%</li></ul>
-<p>1년에 32번 사고팔면서 한 번에 0.21%입니다. 팔 때 내는 세금과 수수료를 빼면 남는 게 없다고 봐야 해요. <b>보기 좋은 것과 돈이 되는 것은 다릅니다.</b></p>
+<ul><li>27년 동안 <b>876번</b>, 1년에 32번</li><li>번 비율 <b>40.2%</b></li><li>한 번에 평균 <b>+0.21%</b>, 가운데 값 −0.33%</li></ul>
+<p>1년에 32번 사고팔면서 한 번에 0.21%입니다. 뭘로 거래하고 비용을 얼마나 내느냐에 따라 남는 게 없을 수도 있어요. <b>보기 좋은 것과 돈이 되는 것은 다릅니다.</b></p>
 <h3>아래꼬리 없는 봉은 진짜 셌나</h3>
 <table><tr><th>봉 모양</th><th>날 수</th><th>20거래일 뒤 평균</th><th>오른 비율</th></tr><tr><td>빨강, 아래꼬리 없음</td><td>2,421일</td><td>+1.08%</td><td>58.4%</td></tr><tr><td>빨강, 아래꼬리 있음</td><td>1,307일</td><td>+0.49%</td><td>55.9%</td></tr><tr><td>파랑</td><td>2,898일</td><td>+0.58%</td><td>55.1%</td></tr><tr><td>평소</td><td></td><td>+0.74%</td><td>56.5%</td></tr></table>
 <p>꼬리 없는 빨강이 조금 나았습니다. 교과서 말이 방향은 맞았어요. 차이가 크지는 않고요.</p>
 <h2>제일 큰 함정: 저 가격에는 못 산다</h2>
 <p>6월 23일을 보세요. 코스피가 9.99% 빠진 날입니다.</p>
 <ul><li>진짜 종가: <b>8,203.84</b></li><li>하이킨아시 봉의 종가: <b>8,666.67</b></li></ul>
-<p><b>463포인트 차이</b>예요. 하이킨아시 화면만 보면 "그래도 8,667에서 끝났네"가 됩니다. 그 가격은 세상에 없는 가격이에요. 네 숫자의 평균일 뿐이고, 그 가격에 팔아준 사람은 아무도 없습니다.</p>
+<p><b>463포인트 차이</b>예요. 하이킨아시 화면만 보면 "그래도 8,667에서 끝났네"가 됩니다. 그런데 그건 네 숫자의 평균이에요. <b>그날의 진짜 종가가 아닙니다.</b></p>
 <p>그래서 이런 일들이 생깁니다.</p>
 <ul><li>하이킨아시 봉 가격으로 손절선을 잡으면 실제와 어긋난다</li><li>하이킨아시 차트 위에서 다른 지표를 계산하면 평균의 평균이 된다</li><li>하이킨아시 가격으로 과거 수익률을 계산해 "승률 80%"라고 하는 자료가 나온다. <b>그 가격에 사고판 게 아니니 전부 가짜 수익률</b>이다</li></ul>
 <p>마지막 줄은 꼭 기억해두세요. 자동매매 프로그램을 파는 화면에서 하이킨아시 차트가 보이면, 진짜 가격으로 계산했는지부터 물어보세요.</p>
 <p><b>틈도 사라집니다.</b> 밤사이 크게 벌어진 자리가 하이킨아시에는 안 보여요. 오늘 봉이 무조건 어제 봉 가운데에서 시작하니까요. 무슨 일이 있었던 날인데 화면에는 아무 일도 없었던 것처럼 나옵니다.</p>
 <h2>쓸 만한 자리: 갖고 있을 때 켜는 안경</h2>
-<p>살 때 말고 <b>갖고 있는 동안</b> 켜는 차트라고 생각하면 좋습니다. 하루 빠졌다고 깜짝 놀라 파는 버릇이 있다면, 하이킨아시는 "아직 색이 안 바뀌었는데?"라고 말해줍니다. 진정제예요.</p>
+<p>살 때 말고 <b>갖고 있는 동안</b> 켜는 차트라고 생각하면 좋습니다. 하루 빠졌다고 깜짝 놀라 파는 버릇이 있다면, 하이킨아시는 "아직 색이 안 바뀌었는데?"라고 말해줍니다. 다만 얼마나 빠졌는지는 꼭 보통 봉에서 확인하세요. 진정제지 진통제가 아니에요.</p>
 <p>순서는 이렇게요.</p>
 <p>1. 하이킨아시로 흐름을 본다. 빨강이 이어지는지, 꼬리가 길어지는지</p>
 <p>2. 뭔가 결정하려고 하면 <b>보통 봉으로 돌아온다.</b> 진짜 가격, 진짜 틈, 진짜 거래량을 확인한다</p>
@@ -219,8 +225,8 @@
 <p>내 종목을 하이킨아시로 켜고 마지막 봉의 종가를 읽어보세요. 그다음 보통 봉으로 바꿔서 진짜 종가를 읽으세요. 두 숫자가 얼마나 다른지 적어보세요. 제일 많이 빠졌던 날로 가서 한 번 더 해보면, 이 차트에서 가격을 읽으면 안 되는 이유가 바로 보입니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Using The Heikin-Ashi Technique, Dan Valcu (Traders.com) <a href="https://www.traders.com/Documentation/FEEDbk_docs/2004/02/Abstracts_new/Valcu/valcu.html" rel="nofollow">https://www.traders.com/Documentation/FEEDbk_docs/2004/02/Abstracts_new/Valcu/valcu.html</a></li><li>What is Heikin Ashi? (Babypips) <a href="https://www.babypips.com/learn/forex/what-is-heikin-ashi" rel="nofollow">https://www.babypips.com/learn/forex/what-is-heikin-ashi</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>Using The Heikin-Ashi Technique, Dan Valcu (Traders.com) <a href="https://www.traders.com/Documentation/FEEDbk_docs/2004/02/Abstracts_new/Valcu/valcu.html" rel="nofollow">https://www.traders.com/Documentation/FEEDbk_docs/2004/02/Abstracts_new/Valcu/valcu.html</a></li><li>What is Heikin Ashi? (Babypips) <a href="https://www.babypips.com/learn/forex/what-is-heikin-ashi" rel="nofollow">https://www.babypips.com/learn/forex/what-is-heikin-ashi</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 32편 아룬 <a href="https://kimbusae.com/blog/indicator-32-aroon/" rel="nofollow">https://kimbusae.com/blog/indicator-32-aroon/</a></li><li>다음 편: 34편 삼선전환도 <a href="https://kimbusae.com/blog/indicator-34-three-line-break/" rel="nofollow">https://kimbusae.com/blog/indicator-34-three-line-break/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

@@ -79,6 +79,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -157,7 +163,7 @@
 <article>
   <h1>VWAP, 오늘 산 사람들은 평균 얼마에 샀을까 [보조지표 21편]</h1>
   <p class="date">2026-12-30 · 김부새</p>
-<blockquote>3줄 요약<br>1. VWAP은 거래량으로 무게를 둔 평균 가격이다. "그동안 거래한 사람들의 평균 단가"에 가장 가까운 선이다.<br>2. 6월 22일 꼭대기부터 세면 코스피의 평균 단가는 6,493이다. 12월 29일 종가는 그보다 19.3% 아래였다.<br>3. 원래는 기관이 "나 오늘 비싸게 산 거 아니지?"를 확인하려고 쓰던 채점표다. 매매 신호로 태어난 게 아니다.</blockquote>
+<blockquote>3줄 요약<br>1. VWAP은 거래량으로 무게를 둔 평균 가격이다. "그동안 거래한 사람들의 평균 단가"에 가장 가까운 선이다.<br>2. 6월 22일 꼭대기부터 세면 코스피의 평균 단가는 6,511이다. 12월 29일 종가는 그보다 19.5% 아래였다.<br>3. 원래는 기관이 "나 오늘 비싸게 산 거 아니지?"를 확인하려고 쓰던 채점표다. 매매 신호로 태어난 게 아니다.</blockquote>
 <p>친구 셋이 같은 주식을 샀다고 해볼게요. 한 명은 10,000원에 1주, 또 한 명은 11,000원에 1주, 마지막 한 명은 12,000원에 8주. 이 셋의 평균 단가는 얼마일까요?</p>
 <p>그냥 평균 내면 11,000원입니다. 그런데 주식 수로 따지면 10주를 사는 데 117,000원이 들었으니 <b>11,700원</b>이에요. 12,000원에 산 사람이 제일 많이 샀으니까 평균도 그쪽으로 끌려갑니다. 이게 VWAP입니다. 거래량 가중 평균 가격, 앱에서는 '브이왑'이라고 읽어요.</p>
 <h2>유래: 기관의 채점표</h2>
@@ -168,7 +174,7 @@
 <p>VWAP = (가격 × 거래량을 전부 더한 값) ÷ (거래량을 전부 더한 값)</p>
 <p>분봉으로 하루를 셋으로 나눠서 해볼게요.</p>
 <table><tr><th>시간</th><th>가격</th><th>거래량</th><th>가격 × 거래량</th></tr><tr><td>아침</td><td>10,000원</td><td>500주</td><td>500만 원</td></tr><tr><td>점심</td><td>10,300원</td><td>100주</td><td>103만 원</td></tr><tr><td>오후</td><td>10,200원</td><td>200주</td><td>204만 원</td></tr><tr><td>합계</td><td></td><td>800주</td><td>807만 원</td></tr></table>
-<p>VWAP = 807만 ÷ 800 = <b>10,087원</b></p>
+<p>VWAP = 807만 ÷ 800 = <b>10,087.5원</b></p>
 <p>지금 가격 10,200원은 VWAP보다 위입니다. 오늘 산 사람들은 평균적으로 버는 중이에요. 이 선 아래로 내려가면 오늘 산 사람들이 평균적으로 물리기 시작합니다. 8편 매물대와 같은 생각인데, 매물대는 <b>어디에 얼마나 쌓였는지</b> 전부 보여주고 VWAP은 그걸 <b>숫자 하나로</b> 줄입니다.</p>
 <h2>두 가지 VWAP</h2>
 <p>앱에서 VWAP을 켜면 보통 <b>하루짜리</b>가 나옵니다. 장이 열리면 새로 시작하고 끝나면 지워져요. 그래서 분봉에서만 의미가 있고, 일봉에서 켜면 이상하게 나오거나 안 나옵니다.</p>
@@ -176,25 +182,25 @@
 <h2>실제로 재봤습니다: 세 무리의 평균 단가</h2>
 <img src="01.jpg" alt="2026년 코스피 VWAP" loading="lazy">
 <p>코스피에 닻을 세 군데 내려봤습니다. 분봉이 아니라 하루 대표 가격(고가, 저가, 종가의 평균)과 하루 거래량으로 계산한 간단한 버전이에요. 12월 29일 종가는 5,238입니다.</p>
-<table><tr><th>언제부터</th><th>평균 단가</th><th>종가가 얼마나 떨어져 있나</th></tr><tr><td>1월 2일부터</td><td>6,210</td><td>−15.6%</td></tr><tr><td>6월 22일 꼭대기부터</td><td>6,493</td><td>−19.3%</td></tr><tr><td>11월 25일 저점부터</td><td>5,181</td><td>+1.1%</td></tr></table>
+<table><tr><th>언제부터</th><th>평균 단가</th><th>종가가 얼마나 떨어져 있나</th></tr><tr><td>1월 2일부터</td><td>6,216</td><td>−15.7%</td></tr><tr><td>6월 22일 꼭대기부터</td><td>6,511</td><td>−19.5%</td></tr><tr><td>11월 25일 저점부터</td><td>5,181</td><td>+1.1%</td></tr></table>
 <p>8편에서 매물대로 봤던 그림이 숫자로 정리됐습니다. <b>올해 산 사람도, 꼭대기 뒤에 산 사람도 평균적으로 물려 있고, 한 달 전부터 산 사람만 겨우 본전 위예요.</b> 같은 5,238을 보면서도 셋의 기분은 완전히 다릅니다.</p>
-<p>첫 줄에서 하나 더. 1월부터의 종가를 그냥 평균 내면 6,251인데 VWAP은 6,210입니다. 40포인트 낮아요. 지수가 높았을 때보다 낮았을 때 거래가 조금 더 많았다는 뜻입니다. 7편 거래량에서 9천 근처 거래량이 이미 줄어 있던 것과 이어지는 얘기예요.</p>
+<p>첫 줄에서 하나 더. 1월부터의 종가를 그냥 평균 내면 6,251인데 VWAP은 6,216입니다. 35포인트 낮아요. 지수가 높았을 때보다 낮았을 때 거래가 조금 더 많았다는 뜻입니다. 7편 거래량에서 9천 근처 거래량이 이미 줄어 있던 것과 이어지는 얘기예요.</p>
 <h2>지수의 VWAP은 비유다</h2>
 <p>솔직하게 말해둘 게 있습니다. 코스피 지수 자체는 살 수 있는 물건이 아니에요. 지수의 거래량은 온갖 종목의 주식 수를 전부 합친 거고요. 1,000원짜리 주식 1주와 100만 원짜리 주식 1주가 똑같이 1로 들어갑니다. 그래서 위의 숫자는 "시장 전체의 분위기가 대충 이렇다"는 비유로 보는 게 맞아요. <b>개별 종목에서 계산하면 진짜 평균 단가에 가까워집니다.</b></p>
 <h2>쓸 만한 자리 셋</h2>
 <p><b>하나, 물린 사람들의 무게를 재기.</b> 큰 악재가 난 날에 닻을 내려보세요. 그 뒤로 산 사람들의 평균 단가가 나옵니다. 가격이 이 선까지 올라왔을 때 자꾸 밀린다면, 본전에 나가려는 사람들이 거기 많다는 짐작을 해볼 수 있어요.</p>
-<p><b>둘, 넘긴 뒤의 분위기 보기.</b> 반대로 이 선을 넘어서 며칠을 버틴다면, 그날 이후에 산 사람들이 평균적으로 버는 쪽이 된 겁니다. 급하게 팔 이유가 줄어들어요.</p>
+<p><b>둘, 넘긴 뒤의 분위기 보기.</b> 반대로 이 선을 넘어서 며칠을 버틴다면, 그날 이후 거래된 가격의 평균을 넘어섰다는 뜻입니다. 아직 들고 있는 사람들의 본전이 정확히 어딘지까지는 몰라요.</p>
 <p><b>셋, 내 단가 채점하기.</b> 원래 용도 그대로입니다. 어떤 종목을 한 달에 걸쳐 나눠 샀다면, 처음 산 날에 닻을 내리고 내 평균 단가와 비교해보세요. 내가 더 높으면 하필 비싼 날에 많이 산 버릇이 있는 겁니다. 이건 꽤 아픈데, 그만큼 배우는 게 있습니다.</p>
 <h2>따라 해보기: 나눠 산 석 달, 채점하기</h2>
 <p>어떤 종목을 석 달 동안 세 번 나눠 샀다고 해볼게요.</p>
 <table><tr><th></th><th>내가 산 가격</th><th>내가 산 수량</th><th>그달 시장의 평균 가격</th><th>그달 거래량</th></tr><tr><td>10월</td><td>12,000원</td><td>10주</td><td>11,500원</td><td>100만 주</td></tr><tr><td>11월</td><td>10,000원</td><td>10주</td><td>10,200원</td><td>100만 주</td></tr><tr><td>12월</td><td>11,000원</td><td>30주</td><td>10,500원</td><td>200만 주</td></tr></table>
 <p>내 평균 단가는 (12만 + 10만 + 33만) ÷ 50 = <b>11,000원</b>. 시장의 평균 단가는 (11,500 + 10,200 + 10,500 × 2) ÷ 4 = <b>10,675원</b>이에요. 시장이 나보다 325원 싸게 샀습니다.</p>
-<p>어디서 벌어졌는지 보면 11월은 잘 샀는데, 제일 싼 11월에 10주만 사고 조금 오른 12월에 30주를 샀습니다. <b>빠질 때는 무서워서 조금, 오르니까 신나서 많이.</b> 나눠 사기는 했는데 나눈 방법이 기분이었던 거예요. 채점표가 알려주는 건 이런 버릇입니다.</p>
+<p>어디서 벌어졌는지 보면 의외예요. 내가 산 수량 그대로 그달 평균에만 샀어도 10,640원이었습니다. 달마다 몇 주씩 나눴는지가 아니라 <b>그달 안에서 비싸게 산 게</b> 문제였던 거예요. 채점표가 알려주는 건 이런 겁니다.</p>
 <h2>자주 나오는 질문</h2>
 <p><b>Q. 이동평균선이랑 뭐가 달라요?</b></p>
 <p>이동평균선은 며칠 종가의 평균이고 거래량을 안 봅니다. VWAP은 거래가 많은 가격에 무게를 줘요. 또 이동평균선은 오래된 날을 버리지만, 앵커드 VWAP은 닻을 내린 날부터 전부 들고 갑니다.</p>
 <p><b>Q. VWMA는 다른 건가요?</b></p>
-<p>최근 며칠만 잘라서 거래량으로 무게를 둔 이동평균선입니다. 코스피의 20일 VWMA는 5,235, 그냥 20일선은 5,221로 별 차이가 없었어요.</p>
+<p>최근 며칠만 잘라서 거래량으로 무게를 둔 이동평균선입니다. 종가로 계산한 코스피의 20일 VWMA는 5,228, 그냥 20일선은 5,221로 별 차이가 없었어요.</p>
 <p><b>Q. VWAP 위면 사도 되나요?</b></p>
 <p>위에 있다는 건 지금까지 산 사람들이 평균적으로 벌고 있다는 사실이지 앞으로의 약속이 아닙니다. 벌고 있는 사람은 언제든 팔 수 있어요.</p>
 <p><b>Q. 닻은 어디에 내려요?</b></p>
@@ -205,8 +211,8 @@
 <p>내가 제일 오래 물린 종목에서, 처음 산 날부터 지금까지의 VWAP을 켜보세요. 그리고 내 평균 단가와 비교해보세요. 앱에 없으면 거래내역에서 산 가격 곱하기 수량을 다 더한 뒤 총 수량으로 나누면 내 단가가 나옵니다. 남들보다 비싸게 샀는지, 싸게 샀는지. 그 한 줄이 다음에 살 때의 나를 바꿉니다.</p>
 <hr>
 <h2>계산 기준과 출처</h2>
-<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
-<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>Volume-weighted average price (Wikipedia) <a href="https://en.wikipedia.org/wiki/Volume-weighted_average_price" rel="nofollow">https://en.wikipedia.org/wiki/Volume-weighted_average_price</a></li><li>The Invention of the VWAP with James Elkins (IEX) <a href="https://www.iexexchange.io/blog/the-invention-of-the-vwap-with-james-elkins-of-golob-partners" rel="nofollow">https://www.iexexchange.io/blog/the-invention-of-the-vwap-with-james-elkins-of-golob-partners</a></li></ul>
+<p>코스피 숫자는 2000년 1월 4일부터 2026년 12월 29일까지 6,646거래일의 일봉으로 직접 계산했습니다. 받은 자료에 구멍이 나 있던 이틀(2024년 9월 12일, 2026년 6월 29일)은 그날 시황 기사의 숫자로 채웠어요. 사고판 결과는 신호가 확정된 그날 종가에 체결됐다고 치고 셌고, 횟수는 20거래일 뒤까지 확인된 것만 넣었습니다(60거래일 결과는 횟수가 조금 더 적어요). '평소'는 같은 기간 아무 날에나 들어갔을 때의 결과예요. 배당, 수수료, 세금은 빼고 셌고, 지수 결과라 개별 종목은 다를 수 있습니다.</p>
+<ul><li>코스피 일봉 (Yahoo Finance) <a href="https://finance.yahoo.com/quote/%5EKS11/" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11/</a></li><li>빠진 이틀 치 시세: 이데일리 <a href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464" rel="nofollow">https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=03302966639019464</a></li><li>서울신문 <a href="https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225" rel="nofollow">https://www.seoul.co.kr/news/economy/securities/2026/06/29/20260629500225</a></li><li>Volume-weighted average price (Wikipedia) <a href="https://en.wikipedia.org/wiki/Volume-weighted_average_price" rel="nofollow">https://en.wikipedia.org/wiki/Volume-weighted_average_price</a></li><li>The Invention of the VWAP with James Elkins (IEX) <a href="https://www.iexexchange.io/blog/the-invention-of-the-vwap-with-james-elkins-of-golob-partners" rel="nofollow">https://www.iexexchange.io/blog/the-invention-of-the-vwap-with-james-elkins-of-golob-partners</a></li></ul>
 <h2>이어서 보기</h2>
 <ul><li>이전 편: 20편 파라볼릭 SAR <a href="https://kimbusae.com/blog/indicator-20-parabolic-sar/" rel="nofollow">https://kimbusae.com/blog/indicator-20-parabolic-sar/</a></li><li>다음 편: 22편 켈트너 채널 <a href="https://kimbusae.com/blog/indicator-22-keltner/" rel="nofollow">https://kimbusae.com/blog/indicator-22-keltner/</a></li><li>35편 전체 지도 <a href="https://kimbusae.com/blog/indicator-guide-20261230/" rel="nofollow">https://kimbusae.com/blog/indicator-guide-20261230/</a></li></ul>
 <p><i>이 글은 공부한 기록이고, 특정 종목이나 매매를 권하는 글이 아닙니다. 지난 숫자는 앞으로의 결과를 약속하지 않습니다.</i></p>

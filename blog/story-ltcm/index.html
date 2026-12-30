@@ -78,6 +78,12 @@
   .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
   .feat li b { font-size:17px; letter-spacing:-0.02em; }
   .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
   .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
@@ -155,15 +161,15 @@
 <article>
   <h1>노벨상 수상자 두 명이 있어도 망했다</h1>
   <p class="date">2026-12-30 · 김부새</p>
-<blockquote>3줄 요약<br>1. 1994년 월가 최고의 트레이더와 경제학자들이 모여 헤지펀드를 만들었다.<br>2. 그중 두 명은 1997년 노벨경제학상을 받았고, 펀드는 이듬해 무너졌다.<br>3. 넉 달도 안 돼 46억 달러를 잃었다. 틀린 건 계산이 아니라 버틸 시간이었다.</blockquote>
+<blockquote>3줄 요약<br>1. 1994년 월가 최고의 트레이더와 경제학자들이 모여 헤지펀드를 만들었다.<br>2. 그중 두 명은 1997년 노벨경제학상을 받았고, 펀드는 이듬해 무너졌다.<br>3. 넉 달도 안 돼 46억 달러를 잃었다. 계산에서 빠진 건 '이만큼 벌어질 수도 있다'였다.</blockquote>
 <hr>
 <p>드림팀이라는 말은 이럴 때 씁니다. 전설적인 채권 트레이더 존 메리웨더, 옵션 공식을 만든 마이런 숄즈와 로버트 머튼, 연준 부의장까지 지낸 사람. 1994년 이들이 모여 롱텀 캐피털 매니지먼트, LTCM을 만듭니다.</p>
 <h2>동전 줍기</h2>
-<p>방법은 이랬어요. 거의 똑같은 채권 두 개가 아주 조금 다른 값에 팔릴 때가 있습니다. 싼 걸 사고 비싼 걸 팔아두면, 결국 값이 같아지면서 그 차이만큼 법니다. 거의 확실하지만 <b>너무 작은 돈</b>이에요.</p>
+<p>방법은 이랬어요. 거의 똑같은 채권 두 개가 아주 조금 다른 값에 팔릴 때가 있습니다. 싼 걸 사고 비싼 걸 팔아두면, 나중에 값이 가까워질 때 그 차이만큼 법니다. 자주 맞지만 <b>너무 작은 돈</b>이에요.</p>
 <p>그래서 빌렸습니다. 아주 많이. 자기 돈의 수십 배를 굴려서 작은 차이를 큰돈으로 만들었어요. 첫 몇 해 수익은 눈부셨습니다. 1997년에는 숄즈와 머튼이 노벨상까지 받아요. 세상이 천재라고 도장을 찍어준 겁니다.</p>
 <h2>일어날 리 없는 일</h2>
 <p>1998년 8월, 러시아가 빚을 못 갚겠다고 선언합니다. 놀란 사람들은 제일 안전한 것만 찾았어요. 값이 같아져야 할 두 채권이 <b>오히려 더 벌어졌습니다.</b></p>
-<p>이론은 맞았을지도 모릅니다. 기다리면 언젠가 같아졌을 거예요. 하지만 빌린 돈은 기다려주지 않습니다. 넉 달도 안 되는 사이 46억 달러가 사라졌어요.</p>
+<p>계산에서 빠뜨린 게 있었던 거예요. 차이가 이만큼 벌어질 수도 있다는 것, 그리고 그날이 오면 돈 빌려준 사람들이 한꺼번에 손을 내민다는 것. 빌린 돈은 기다려주지 않습니다. 넉 달도 안 되는 사이 46억 달러가 사라졌어요.</p>
 <p>펀드 하나가 망하는 걸로 끝나면 좋았을 텐데, 돈을 빌려준 은행이 너무 많았습니다. 결국 뉴욕 연방준비은행이 은행들을 불러 모았고, 14개 금융회사가 36억 달러쯤을 넣어 천천히 정리했어요.</p>
 <h2>머리 좋은 사람이 지는 법</h2>
 <p>이 사람들은 우리보다 똑똑했습니다. 비교가 안 되게요. 그런데도 졌어요. <b>"맞다"와 "버틴다"는 다른 시험</b>이었기 때문입니다.</p>
@@ -171,7 +177,7 @@
 <hr>
 <p><b>다음 이야기</b> 이름에 '닷컴'만 붙여도 올랐던 시절 <a href="https://kimbusae.com/blog/story-dotcom-bubble/" rel="nofollow">https://kimbusae.com/blog/story-dotcom-bubble/</a></p>
 <p><b>출처</b></p>
-<ul><li>Long-Term Capital Management (Wikipedia) <a href="https://en.wikipedia.org/wiki/Long-Term_Capital_Management" rel="nofollow">https://en.wikipedia.org/wiki/Long-Term_Capital_Management</a></li></ul>
+<ul><li>gao.gov <a href="https://www.gao.gov/assets/ggd-00-3.pdf" rel="nofollow">https://www.gao.gov/assets/ggd-00-3.pdf</a></li><li>sec.gov <a href="https://www.sec.gov/newsroom/speeches-statements/tsty1498-testimony-hedge-fund-activities-us-financial-markets" rel="nofollow">https://www.sec.gov/newsroom/speeches-statements/tsty1498-testimony-hedge-fund-activities-us-financial-markets</a></li><li>Long-Term Capital Management (Wikipedia) <a href="https://en.wikipedia.org/wiki/Long-Term_Capital_Management" rel="nofollow">https://en.wikipedia.org/wiki/Long-Term_Capital_Management</a></li></ul>
 <p><i>과거 사건을 정리한 개인 기록이에요. 나오는 회사와 상품은 예시일 뿐이고, 종목 추천이나 매매 권유가 아닙니다.</i></p>
 </article>
   <footer>
