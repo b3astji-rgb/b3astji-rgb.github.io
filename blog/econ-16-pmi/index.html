@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMI는 왜 50이 기준일까, 3분이면 끝난다 [경제 지표 16편 · 구매관리자지수 PMI] | 김부새 · 검수지표</title>
+<meta name="description" content="회사에서 물건 사는 담당자들에게 &quot;지난달보다 나아졌어요?&quot;를 물어 만든 점수다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-31">
+<link rel="canonical" href="https://kimbusae.com/blog/econ-16-pmi/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PMI는 왜 50이 기준일까, 3분이면 끝난다 [경제 지표 16편 · 구매관리자지수 PMI]">
+<meta property="og:description" content="회사에서 물건 사는 담당자들에게 &quot;지난달보다 나아졌어요?&quot;를 물어 만든 점수다.">
+<meta property="og:url" content="https://kimbusae.com/blog/econ-16-pmi/">
+<meta property="og:image" content="https://kimbusae.com/blog/econ-16-pmi/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "PMI는 왜 50이 기준일까, 3분이면 끝난다 [경제 지표 16편 · 구매관리자지수 PMI]",
+  "datePublished": "2026-12-31",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/econ-16-pmi/",
+  "description": "회사에서 물건 사는 담당자들에게 \"지난달보다 나아졌어요?\"를 물어 만든 점수다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/econ-16-pmi/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article .who { display:inline-block; margin-top:6px; color:var(--fg); word-break:keep-all; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  /* ── 소개·검색·만져보는 것 (home.py) ── */
+  .me { max-width:1080px; margin:0 auto; padding:56px 20px 0; display:grid; grid-template-columns:72px minmax(0,1fr); gap:6px 18px; align-items:center; }
+  .me img { border-radius:50%; } .me p { margin:0; font-size:16px; line-height:1.7; color:#cfcdc8; } .me .me-hi { font-size:22px; font-weight:800; color:var(--fg); letter-spacing:-0.03em; line-height:1.35; }
+  .me a { color:#7fb0e0; }
+  .find { grid-column:1 / -1; position:relative; margin-top:16px; }
+  .find input { width:100%; font:inherit; font-size:17px; color:var(--fg); background:#1f2025; border:1px solid #3a3c44; border-radius:12px; padding:13px 16px; }
+  .find input::placeholder { color:#8f8d88; } .find input:focus { outline:2px solid #7fb0e0; outline-offset:1px; }
+  .find ul { list-style:none; margin:8px 0 0; padding:0; } .find li a { display:block; padding:11px 14px; border-bottom:1px solid var(--line); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .find li a:hover, .find li a:focus-visible { background:#22242a; } .find li span { display:block; font-size:13px; color:#a09e99; } .find li.no { padding:12px 14px; color:#a09e99; font-size:15px; }
+  .toys { max-width:1080px; margin:0 auto; padding:44px 20px 0; } .toys h2 { margin:0 0 14px; font-size:20px; letter-spacing:-0.02em; }
+  .toys ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .toys a { display:block; height:100%; padding:16px 14px; border-radius:12px; background:#24415c; color:var(--fg); text-decoration:none; line-height:1.45; } .toys a:hover { background:#2c5177; }
+  .toys b { display:block; font-size:17px; letter-spacing:-0.02em; } .toys span { font-size:13px; color:#c3d3e2; }
+  .rest { margin-top:10px; } .rest summary { cursor:pointer; padding:10px 2px; font-weight:700; color:#7fb0e0; } .rest[open] summary { margin-bottom:6px; }
+  .more details summary { cursor:pointer; padding:10px 0; color:#7fb0e0; }
+  a.cat-name { color:var(--fg); text-decoration:none; } a.cat-name:hover { color:#7fb0e0; } .cat li a { color:inherit; text-decoration:none; } .cat li:hover { background:#34506b; } .cat-new a { color:inherit; }
+  .totop { position:fixed; right:16px; bottom:16px; z-index:20; width:46px; height:46px; border:0; border-radius:50%; background:var(--accent); color:#fff; font-size:20px; cursor:pointer; opacity:0; visibility:hidden; transition:opacity .2s; } .totop.on { opacity:1; visibility:visible; }
+  a:focus-visible, summary:focus-visible, .totop:focus-visible { outline:2px solid #7fb0e0; outline-offset:2px; }
+  @media (max-width:900px) { .toys ul { grid-template-columns:repeat(2, minmax(0, 1fr)); } .toys li:first-child { grid-column:1 / -1; } }
+  @media (max-width:640px) { .me { padding-top:36px; } .me .me-hi { font-size:19px; } .feat ol { grid-template-columns:repeat(2, minmax(0, 1fr)); } .story summary span { display:block; margin:0; } .cat li { padding:6px 12px; } }
+  /* ── /home.py ── */
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+<style>footer a{color:inherit}article a[href^="/"]{word-break:keep-all}</style>
+</head>
+<body>
+<main>
+<div class="pl-top" style="position:relative;width:min(100%,340px);aspect-ratio:9/16;margin:0 auto 28px;border-radius:18px;overflow:hidden;background:#141312"><video src="pl.mp4" poster="pl.jpg" muted loop playsinline preload="metadata" style="display:block;width:100%;height:100%;object-fit:cover" aria-label="이 글의 플레이리스트 영상"></video></div>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>PMI는 왜 50이 기준일까, 3분이면 끝난다 [경제 지표 16편 · 구매관리자지수 PMI]</h1>
+  <p class="date">2026-12-31 · 김부새</p>
+<blockquote>3줄 요약<br>1. 회사에서 물건 사는 담당자들에게 "지난달보다 나아졌어요?"를 물어 만든 점수다.<br>2. 50이면 그대로, 위면 나아졌다는 사람이 더 많다는 뜻이다.<br>3. 미국 2026년 11월은 제조업 55.4, 서비스업 55.8. 둘 다 넓어지는 쪽이다.</blockquote>
+<hr>
+<p>경제가 좋아질지 제일 먼저 아는 사람이 누굴까요? 경제학자 말고 <b>회사에서 재료 주문 넣는 사람</b>입니다. 주문이 밀려오면 밀가루부터 더 시켜야 하니까요. 그 담당자들에게 매달 전화를 돌려서 만든 게 PMI, 구매관리자지수예요.</p>
+<img src="01.jpg" alt="구매관리자지수 PMI 차트" loading="lazy">
+<h2>계산이 귀엽다</h2>
+<p>질문은 이겁니다. "지난달보다 좋아졌어요, 똑같아요, 나빠졌어요?" 금액도 안 묻고 이유도 안 물어요.</p>
+<p><b>좋아졌다는 비율 + 똑같다는 비율의 절반.</b> 이게 끝입니다. 사장님 100명에게 물어볼게요.</p>
+<table><tr><th></th><th>좋아짐</th><th>똑같음</th><th>나빠짐</th><th>PMI</th></tr><tr><td>A달</td><td>30명</td><td>50명</td><td>20명</td><td>30 + 25 = 55</td></tr><tr><td>B달</td><td>0명</td><td>100명</td><td>0명</td><td>0 + 50 = 50</td></tr><tr><td>C달</td><td>20명</td><td>40명</td><td>40명</td><td>20 + 20 = 40</td></tr></table>
+<p>그래서 다들 똑같다고 하면 정확히 50이 나와요. <b>50이 기준인 이유</b>입니다. 누가 정한 게 아니라 산수예요.</p>
+<h2>여기서 다들 헷갈린다</h2>
+<p>55가 나왔다고 경제가 55점이라는 뜻이 아니에요. <b>얼마나 좋은지</b>가 아니라 <b>좋아졌다는 사람이 얼마나 많은지</b>입니다.</p>
+<p>완전히 망했다가 아주 조금 나아져도 다들 "나아졌다"고 하면 60이 나와요. 반대로 엄청 좋은 상태에서 살짝 식으면 48이 나오고요. 몸무게가 아니라 <b>지난달보다 쪘냐 빠졌냐</b>만 묻는 체중계인 겁니다.</p>
+<h2>지금 숫자</h2>
+<p>미국 공급관리협회(ISM)의 2026년 11월 조사예요. 제조업 <b>55.4</b>로 열한 달 연속 50을 넘었고, 서비스업은 <b>55.8</b>로 스물아홉 달 연속입니다. 그런데 서비스업의 고용 칸만 보면 48.9예요. 일감은 느는데 <b>사람은 안 늘린다</b>는 얘기죠. 큰 숫자보다 이런 안쪽 칸이 더 재밌어요.</p>
+<h2>어디를 볼까: 신규주문</h2>
+<p>여러 칸 중에 하나만 본다면 <b>신규주문</b>입니다. 생산과 고용은 이미 들어온 일감의 결과고, 주문은 앞으로 할 일이니까요. 11월 제조업 신규주문은 56.9였습니다.</p>
+<p>발표는 제조업이 매달 첫 영업일, 서비스업이 그 이틀 뒤쯤이에요. 지난달 얘기가 다음 달 초에 바로 나오니까 GDP보다 훨씬 빨라요.</p>
+<h2>직접 해볼 것 하나</h2>
+<p>우리 팀 다섯 명에게 "지난달보다 바빠졌어?"를 물어보세요. 바빠졌다는 비율에 똑같다는 비율의 절반을 더하면 <b>우리 팀 PMI</b>가 나옵니다. 50 넘으면 간식 사달라고 하세요.</p>
+<hr>
+<p><b>어떻게 셌고, 어디서 가져왔나</b></p>
+<ul><li>ISM 제조업 PMI 2026년 11월 <a href="https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november" rel="nofollow">https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/pmi/november</a></li><li>ISM 서비스업 PMI 2026년 11월 <a href="https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/november" rel="nofollow">https://www.ismworld.org/supply-management-news-and-reports/reports/ism-pmi-reports/services/november</a></li></ul>
+<p><b>앞 편</b> <a href="/blog/econ-15-consumer-sentiment/">사람들이 제일 우울할 때 샀더니 열에 아홉은 올랐다</a></p>
+<p><b>다음 편</b> <a href="/blog/econ-17-housing-starts/">집 짓는 망치 소리가 멎으면 1~2년 뒤 불황이 왔다</a></p>
+<p><b>전체 지도</b> <a href="/blog/indicator-econ-stock-guide/">지표 54개 한눈에 보기</a></p>
+<p><i>공부하면서 쓴 기록이에요. 지난 숫자가 앞으로를 약속하지 않고, 특정 종목이나 매매를 권하는 글이 아닙니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+<script src="/pl.js"></script>
+</body>
+</html>

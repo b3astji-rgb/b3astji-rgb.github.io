@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가게를 사면 빚도 같이 온다, EV/EBITDA [주식 지표 9편 · EV/EBITDA] | 김부새 · 검수지표</title>
+<meta name="description" content="EV는 가게를 진짜로 살 때 드는 돈이다. 시가총액에 빚을 더하고 현금을 뺀다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-31">
+<link rel="canonical" href="https://kimbusae.com/blog/stock-09-ev-ebitda/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="가게를 사면 빚도 같이 온다, EV/EBITDA [주식 지표 9편 · EV/EBITDA]">
+<meta property="og:description" content="EV는 가게를 진짜로 살 때 드는 돈이다. 시가총액에 빚을 더하고 현금을 뺀다.">
+<meta property="og:url" content="https://kimbusae.com/blog/stock-09-ev-ebitda/">
+<meta property="og:image" content="https://kimbusae.com/blog/stock-09-ev-ebitda/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "가게를 사면 빚도 같이 온다, EV/EBITDA [주식 지표 9편 · EV/EBITDA]",
+  "datePublished": "2026-12-31",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/stock-09-ev-ebitda/",
+  "description": "EV는 가게를 진짜로 살 때 드는 돈이다. 시가총액에 빚을 더하고 현금을 뺀다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/stock-09-ev-ebitda/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article .who { display:inline-block; margin-top:6px; color:var(--fg); word-break:keep-all; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  /* ── 소개·검색·만져보는 것 (home.py) ── */
+  .me { max-width:1080px; margin:0 auto; padding:56px 20px 0; display:grid; grid-template-columns:72px minmax(0,1fr); gap:6px 18px; align-items:center; }
+  .me img { border-radius:50%; } .me p { margin:0; font-size:16px; line-height:1.7; color:#cfcdc8; } .me .me-hi { font-size:22px; font-weight:800; color:var(--fg); letter-spacing:-0.03em; line-height:1.35; }
+  .me a { color:#7fb0e0; }
+  .find { grid-column:1 / -1; position:relative; margin-top:16px; }
+  .find input { width:100%; font:inherit; font-size:17px; color:var(--fg); background:#1f2025; border:1px solid #3a3c44; border-radius:12px; padding:13px 16px; }
+  .find input::placeholder { color:#8f8d88; } .find input:focus { outline:2px solid #7fb0e0; outline-offset:1px; }
+  .find ul { list-style:none; margin:8px 0 0; padding:0; } .find li a { display:block; padding:11px 14px; border-bottom:1px solid var(--line); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .find li a:hover, .find li a:focus-visible { background:#22242a; } .find li span { display:block; font-size:13px; color:#a09e99; } .find li.no { padding:12px 14px; color:#a09e99; font-size:15px; }
+  .toys { max-width:1080px; margin:0 auto; padding:44px 20px 0; } .toys h2 { margin:0 0 14px; font-size:20px; letter-spacing:-0.02em; }
+  .toys ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .toys a { display:block; height:100%; padding:16px 14px; border-radius:12px; background:#24415c; color:var(--fg); text-decoration:none; line-height:1.45; } .toys a:hover { background:#2c5177; }
+  .toys b { display:block; font-size:17px; letter-spacing:-0.02em; } .toys span { font-size:13px; color:#c3d3e2; }
+  .rest { margin-top:10px; } .rest summary { cursor:pointer; padding:10px 2px; font-weight:700; color:#7fb0e0; } .rest[open] summary { margin-bottom:6px; }
+  .more details summary { cursor:pointer; padding:10px 0; color:#7fb0e0; }
+  a.cat-name { color:var(--fg); text-decoration:none; } a.cat-name:hover { color:#7fb0e0; } .cat li a { color:inherit; text-decoration:none; } .cat li:hover { background:#34506b; } .cat-new a { color:inherit; }
+  .totop { position:fixed; right:16px; bottom:16px; z-index:20; width:46px; height:46px; border:0; border-radius:50%; background:var(--accent); color:#fff; font-size:20px; cursor:pointer; opacity:0; visibility:hidden; transition:opacity .2s; } .totop.on { opacity:1; visibility:visible; }
+  a:focus-visible, summary:focus-visible, .totop:focus-visible { outline:2px solid #7fb0e0; outline-offset:2px; }
+  @media (max-width:900px) { .toys ul { grid-template-columns:repeat(2, minmax(0, 1fr)); } .toys li:first-child { grid-column:1 / -1; } }
+  @media (max-width:640px) { .me { padding-top:36px; } .me .me-hi { font-size:19px; } .feat ol { grid-template-columns:repeat(2, minmax(0, 1fr)); } .story summary span { display:block; margin:0; } .cat li { padding:6px 12px; } }
+  /* ── /home.py ── */
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+<style>footer a{color:inherit}article a[href^="/"]{word-break:keep-all}</style>
+</head>
+<body>
+<main>
+<div class="pl-top" style="position:relative;width:min(100%,340px);aspect-ratio:9/16;margin:0 auto 28px;border-radius:18px;overflow:hidden;background:#141312"><video src="pl.mp4" poster="pl.jpg" muted loop playsinline preload="metadata" style="display:block;width:100%;height:100%;object-fit:cover" aria-label="이 글의 플레이리스트 영상"></video></div>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>가게를 사면 빚도 같이 온다, EV/EBITDA [주식 지표 9편 · EV/EBITDA]</h1>
+  <p class="date">2026-12-31 · 김부새</p>
+<blockquote>3줄 요약<br>1. EV는 가게를 진짜로 살 때 드는 돈이다. 시가총액에 빚을 더하고 현금을 뺀다.<br>2. EBITDA는 이자, 세금, 기계 닳는 값을 빼기 전에 벌어들인 돈이다.<br>3. 보리빵집은 6.5배. PER이 같아도 빚 많은 가게는 여기서 들통난다.</blockquote>
+<hr>
+<p>보리빵집 시가총액이 1억이라고 했죠. 그럼 1억만 내면 가게가 내 걸까요? 도장 찍고 나면 은행에서 전화가 옵니다. "이제 사장님이 빚 4,000만 원 갚으셔야죠?" 대신 금고를 열어보니 현금이 1,000만 원 있네요.</p>
+<p>그러니까 진짜 든 돈은 <b>1억 + 4,000만 - 1,000만 = 1억 3,000만 원</b>입니다. 이게 EV, 기업가치예요. 중고차 살 때 할부가 남아 있으면 그것까지 쳐야 진짜 찻값인 것과 같아요.</p>
+<img src="01.jpg" alt="EV·EBITDA 차트" loading="lazy">
+<h2>EBITDA는 뭔 주문인가</h2>
+<p>읽는 법은 '에비타'. 이자(I), 세금(T), 기계 닳는 값(D, A)을 <b>빼기 전</b>에 벌어들인 돈입니다.</p>
+<p>보리빵집은 영업이익 1,500만 원인데, 장부에 오븐이 닳는 값으로 500만 원을 적어놨어요. 근데 이건 올해 통장에서 나간 돈이 아니잖아요. 오븐은 예전에 샀으니까요. 그걸 도로 더하면 <b>2,000만 원</b>. 이게 EBITDA예요.</p>
+<p>1억 3,000만 ÷ 2,000만 = <b>6.5배</b>. 가게를 통째로 샀을 때 6년 반이면 본전이라는 뜻입니다.</p>
+<h2>PER이 같아도 다른 두 가게</h2>
+<table><tr><th></th><th>보리빵집</th><th>겉멋빵집</th></tr><tr><td>시가총액</td><td>1억</td><td>1억</td></tr><tr><td>순이익</td><td>1,000만</td><td>1,000만</td></tr><tr><td>PER</td><td>10배</td><td>10배</td></tr><tr><td>빚 - 현금</td><td>3,000만</td><td>2억</td></tr><tr><td>EV</td><td>1억 3,000만</td><td>3억</td></tr><tr><td>EBITDA</td><td>2,000만</td><td>3,000만</td></tr><tr><td>EV/EBITDA</td><td><b>6.5배</b></td><td><b>10배</b></td></tr></table>
+<p>PER로는 쌍둥이인데, 빚까지 보니 겉멋빵집이 훨씬 비싸요. PER은 <b>주주가 낸 돈</b>만 보고, EV/EBITDA는 <b>주주와 은행이 낸 돈을 다</b> 봅니다. 회사를 통째로 사고파는 사람들이 이쪽을 쓰는 이유예요.</p>
+<h2>버핏 쪽 사람들은 이걸 싫어했다</h2>
+<p>버핏의 동업자 찰리 멍거는 EBITDA를 아주 험한 말로 깎아내린 걸로 유명합니다. 이유는 <b>오븐은 언젠가 진짜로 고장 나기 때문</b>이에요. 안 나간 돈이 아니라 나중에 한꺼번에 나갈 돈인 거죠.</p>
+<p>그래서 비행기, 배, 반도체 공장처럼 기계를 계속 새로 사야 하는 회사는 EBITDA만 보면 엄청 잘 버는 것처럼 보입니다. 이런 회사는 13편에 나올 <b>잉여현금흐름</b>을 꼭 같이 봐야 해요.</p>
+<h2>직접 해볼 것 하나</h2>
+<p>이사 갈 집을 볼 때 이걸 써보세요. 집값에 대출 이자, 밀린 관리비, 고칠 데까지 더한 <b>'진짜 드는 돈'</b>을 적는 겁니다. 그게 EV예요. 싸게 나온 집의 이유가 거기 있을 때가 많습니다.</p>
+<hr>
+<p><b>어떻게 셌고, 어디서 가져왔나</b></p>
+<ul><li>보리빵집을 비롯한 빵집들은 설명하려고 만든 가상의 가게예요. 숫자도 계산하기 쉽게 지었습니다</li></ul>
+<p><b>직접 해보기</b> <a href="/bakery/">보리빵집 숫자를 밀어보면서 지표가 움직이는 걸 보세요</a></p>
+<p><b>앞 편</b> <a href="/blog/stock-08-peg/">PER 30배가 10배보다 쌀 수 있다, 피터 린치의 자</a></p>
+<p><b>다음 편</b> <a href="/blog/stock-10-operating-margin/">만 원짜리 빵 팔아 750원 남는 가게, 좋은 걸까 나쁜 걸까</a></p>
+<p><b>전체 지도</b> <a href="/blog/indicator-econ-stock-guide/">지표 54개 한눈에 보기</a></p>
+<p><i>공부하면서 쓴 기록이에요. 지난 숫자가 앞으로를 약속하지 않고, 특정 종목이나 매매를 권하는 글이 아닙니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+<script src="/pl.js"></script>
+</body>
+</html>

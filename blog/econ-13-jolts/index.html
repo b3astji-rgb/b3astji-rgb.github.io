@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사람 한 명에 일자리 두 개, 그 시절은 끝났다 [경제 지표 13편 · 구인건수 JOLTS] | 김부새 · 검수지표</title>
+<meta name="description" content="JOLTS는 회사들이 &#x27;사람 구해요&#x27;라고 붙여놓은 빈자리 수다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-31">
+<link rel="canonical" href="https://kimbusae.com/blog/econ-13-jolts/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="사람 한 명에 일자리 두 개, 그 시절은 끝났다 [경제 지표 13편 · 구인건수 JOLTS]">
+<meta property="og:description" content="JOLTS는 회사들이 &#x27;사람 구해요&#x27;라고 붙여놓은 빈자리 수다.">
+<meta property="og:url" content="https://kimbusae.com/blog/econ-13-jolts/">
+<meta property="og:image" content="https://kimbusae.com/blog/econ-13-jolts/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "사람 한 명에 일자리 두 개, 그 시절은 끝났다 [경제 지표 13편 · 구인건수 JOLTS]",
+  "datePublished": "2026-12-31",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/econ-13-jolts/",
+  "description": "JOLTS는 회사들이 '사람 구해요'라고 붙여놓은 빈자리 수다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/econ-13-jolts/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article .who { display:inline-block; margin-top:6px; color:var(--fg); word-break:keep-all; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  /* ── 소개·검색·만져보는 것 (home.py) ── */
+  .me { max-width:1080px; margin:0 auto; padding:56px 20px 0; display:grid; grid-template-columns:72px minmax(0,1fr); gap:6px 18px; align-items:center; }
+  .me img { border-radius:50%; } .me p { margin:0; font-size:16px; line-height:1.7; color:#cfcdc8; } .me .me-hi { font-size:22px; font-weight:800; color:var(--fg); letter-spacing:-0.03em; line-height:1.35; }
+  .me a { color:#7fb0e0; }
+  .find { grid-column:1 / -1; position:relative; margin-top:16px; }
+  .find input { width:100%; font:inherit; font-size:17px; color:var(--fg); background:#1f2025; border:1px solid #3a3c44; border-radius:12px; padding:13px 16px; }
+  .find input::placeholder { color:#8f8d88; } .find input:focus { outline:2px solid #7fb0e0; outline-offset:1px; }
+  .find ul { list-style:none; margin:8px 0 0; padding:0; } .find li a { display:block; padding:11px 14px; border-bottom:1px solid var(--line); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .find li a:hover, .find li a:focus-visible { background:#22242a; } .find li span { display:block; font-size:13px; color:#a09e99; } .find li.no { padding:12px 14px; color:#a09e99; font-size:15px; }
+  .toys { max-width:1080px; margin:0 auto; padding:44px 20px 0; } .toys h2 { margin:0 0 14px; font-size:20px; letter-spacing:-0.02em; }
+  .toys ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .toys a { display:block; height:100%; padding:16px 14px; border-radius:12px; background:#24415c; color:var(--fg); text-decoration:none; line-height:1.45; } .toys a:hover { background:#2c5177; }
+  .toys b { display:block; font-size:17px; letter-spacing:-0.02em; } .toys span { font-size:13px; color:#c3d3e2; }
+  .rest { margin-top:10px; } .rest summary { cursor:pointer; padding:10px 2px; font-weight:700; color:#7fb0e0; } .rest[open] summary { margin-bottom:6px; }
+  .more details summary { cursor:pointer; padding:10px 0; color:#7fb0e0; }
+  a.cat-name { color:var(--fg); text-decoration:none; } a.cat-name:hover { color:#7fb0e0; } .cat li a { color:inherit; text-decoration:none; } .cat li:hover { background:#34506b; } .cat-new a { color:inherit; }
+  .totop { position:fixed; right:16px; bottom:16px; z-index:20; width:46px; height:46px; border:0; border-radius:50%; background:var(--accent); color:#fff; font-size:20px; cursor:pointer; opacity:0; visibility:hidden; transition:opacity .2s; } .totop.on { opacity:1; visibility:visible; }
+  a:focus-visible, summary:focus-visible, .totop:focus-visible { outline:2px solid #7fb0e0; outline-offset:2px; }
+  @media (max-width:900px) { .toys ul { grid-template-columns:repeat(2, minmax(0, 1fr)); } .toys li:first-child { grid-column:1 / -1; } }
+  @media (max-width:640px) { .me { padding-top:36px; } .me .me-hi { font-size:19px; } .feat ol { grid-template-columns:repeat(2, minmax(0, 1fr)); } .story summary span { display:block; margin:0; } .cat li { padding:6px 12px; } }
+  /* ── /home.py ── */
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+<style>footer a{color:inherit}article a[href^="/"]{word-break:keep-all}</style>
+</head>
+<body>
+<main>
+<div class="pl-top" style="position:relative;width:min(100%,340px);aspect-ratio:9/16;margin:0 auto 28px;border-radius:18px;overflow:hidden;background:#141312"><video src="pl.mp4" poster="pl.jpg" muted loop playsinline preload="metadata" style="display:block;width:100%;height:100%;object-fit:cover" aria-label="이 글의 플레이리스트 영상"></video></div>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>사람 한 명에 일자리 두 개, 그 시절은 끝났다 [경제 지표 13편 · 구인건수 JOLTS]</h1>
+  <p class="date">2026-12-31 · 김부새</p>
+<blockquote>3줄 요약<br>1. JOLTS는 회사들이 '사람 구해요'라고 붙여놓은 빈자리 수다.<br>2. 2022년 3월엔 실업자 한 명에 빈자리가 두 개였다. 2026년 10월은 1.09개다.<br>3. 사장이 아쉬운지 직원이 아쉬운지를 한 숫자로 보여준다.</blockquote>
+<hr>
+<p>식당에 "알바 구함" 종이가 붙어 있는 걸 전국 단위로 세면 <b>구인건수</b>입니다. 미국에서는 JOLTS라고 부르고, 한 달 늦게 나와요. 느리지만 중요한 걸 하나 알려줍니다. <b>지금 누가 갑인지.</b></p>
+<img src="01.jpg" alt="구인건수 JOLTS 차트" loading="lazy">
+<h2>빈 의자를 사람 수로 나누면</h2>
+<p>구인건수만 보면 "773만 9천 개"처럼 감이 안 오는 숫자예요. 이걸 일자리 찾는 사람 수로 나누면 얘기가 됩니다.</p>
+<table><tr><th>언제</th><th>실업자 한 명당 빈자리</th><th>분위기</th></tr><tr><td>2009년 7월</td><td>0.15개</td><td>의자 하나에 일곱 명이 달려든다</td></tr><tr><td>2022년 3월</td><td>2.04개</td><td>의자가 사람을 쫓아다닌다</td></tr><tr><td>2026년 10월</td><td>1.09개</td><td>얼추 한 명에 하나</td></tr></table>
+<p>2009년은 <b>의자 빼앗기 놀이</b>였고 2022년은 회사가 무릎 꿇는 시장이었어요. 그때 미국에선 면접만 봐도 돈을 준다는 가게가 뉴스에 나왔습니다.</p>
+<h2>이게 물가랑 무슨 상관인가</h2>
+<p>빈자리가 남아돌면 직원이 "더 주는 데로 갈게요" 할 수 있어요. 회사는 월급을 올리고, 올린 월급만큼 물건값을 올립니다. 그래서 연준은 이 비율이 2까지 갔을 때 엄청 긴장했어요. 지금 1.09는 <b>거의 균형</b>이라, 월급 때문에 물가가 튄다는 걱정은 많이 줄어든 자리입니다.</p>
+<p>반대로 1 아래로 쑥 내려가면 그땐 일자리 걱정으로 바뀌어요. 이 지표는 높아도 걱정, 낮아도 걱정이라 <b>1 근처가 제일 조용합니다.</b></p>
+<h2>속기 쉬운 자리</h2>
+<ul><li><b>유령 공고.</b> 뽑을 생각 없이 붙여만 둔 공고도 셉니다. 취업 준비해본 사람은 다 알죠. 1년 내내 떠 있는 그 공고요.</li><li><b>클릭 한 번으로 늘어난다.</b> 예전엔 신문에 돈 내고 실었는데 지금은 온라인에 올리면 끝이라, 옛날 숫자와 그대로 비교하기 어려워요.</li><li><b>늦다.</b> 12월에 나오는 게 10월 숫자입니다.</li></ul>
+<h2>같이 보면 좋은 것: 스스로 그만둔 사람</h2>
+<p>같은 발표에 '자발적으로 그만둔 비율'도 나와요. 이게 더 재밌습니다. 갈 데가 있으니까 사표를 내는 거잖아요. <b>사표가 늘면 경제가 자신 있다는 뜻</b>입니다.</p>
+<h2>직접 해볼 것 하나</h2>
+<p>내 직종 이름으로 채용 앱을 검색해서 공고 수를 적어두고, 한 달 뒤에 다시 세보세요. 내 업계의 JOLTS가 됩니다. 이직 생각 없어도 해볼 만해요. 연봉 협상할 때 배짱의 근거가 생기거든요.</p>
+<hr>
+<p><b>어떻게 셌고, 어디서 가져왔나</b></p>
+<ul><li>미국 구인건수 (FRED JTSJOL) <a href="https://fred.stlouisfed.org/series/JTSJOL" rel="nofollow">https://fred.stlouisfed.org/series/JTSJOL</a></li><li>미국 실업자 수 (FRED UNEMPLOY) <a href="https://fred.stlouisfed.org/series/UNEMPLOY" rel="nofollow">https://fred.stlouisfed.org/series/UNEMPLOY</a></li></ul>
+<p><b>앞 편</b> <a href="/blog/econ-12-jobless-claims/">매주 나오는 제일 빠른 불황 신호, 1년 먼저 올라왔다</a></p>
+<p><b>다음 편</b> <a href="/blog/econ-14-retail-sales/">죽겠다면서 카드는 긁는다, 소매판매의 진실</a></p>
+<p><b>전체 지도</b> <a href="/blog/indicator-econ-stock-guide/">지표 54개 한눈에 보기</a></p>
+<p><i>공부하면서 쓴 기록이에요. 지난 숫자가 앞으로를 약속하지 않고, 특정 종목이나 매매를 권하는 글이 아닙니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+<script src="/pl.js"></script>
+</body>
+</html>

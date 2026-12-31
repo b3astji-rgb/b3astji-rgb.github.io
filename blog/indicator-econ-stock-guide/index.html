@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>뉴스에 나오는 경제·주식 지표 54개, 외운 말이 맞나 다 대봤다 | 김부새 · 검수지표</title>
+<meta name="description" content="CPI, 환율, PER, 버핏지수. 뉴스에 나오는 숫자 54개를 한 편씩 쉬운 말로 풀었다. 이 글은 그 지도다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-31">
+<link rel="canonical" href="https://kimbusae.com/blog/indicator-econ-stock-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="뉴스에 나오는 경제·주식 지표 54개, 외운 말이 맞나 다 대봤다">
+<meta property="og:description" content="CPI, 환율, PER, 버핏지수. 뉴스에 나오는 숫자 54개를 한 편씩 쉬운 말로 풀었다. 이 글은 그 지도다.">
+<meta property="og:url" content="https://kimbusae.com/blog/indicator-econ-stock-guide/">
+
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "뉴스에 나오는 경제·주식 지표 54개, 외운 말이 맞나 다 대봤다",
+  "datePublished": "2026-12-31",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/indicator-econ-stock-guide/",
+  "description": "CPI, 환율, PER, 버핏지수. 뉴스에 나오는 숫자 54개를 한 편씩 쉬운 말로 풀었다. 이 글은 그 지도다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  }
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article .who { display:inline-block; margin-top:6px; color:var(--fg); word-break:keep-all; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  /* ── 소개·검색·만져보는 것 (home.py) ── */
+  .me { max-width:1080px; margin:0 auto; padding:56px 20px 0; display:grid; grid-template-columns:72px minmax(0,1fr); gap:6px 18px; align-items:center; }
+  .me img { border-radius:50%; } .me p { margin:0; font-size:16px; line-height:1.7; color:#cfcdc8; } .me .me-hi { font-size:22px; font-weight:800; color:var(--fg); letter-spacing:-0.03em; line-height:1.35; }
+  .me a { color:#7fb0e0; }
+  .find { grid-column:1 / -1; position:relative; margin-top:16px; }
+  .find input { width:100%; font:inherit; font-size:17px; color:var(--fg); background:#1f2025; border:1px solid #3a3c44; border-radius:12px; padding:13px 16px; }
+  .find input::placeholder { color:#8f8d88; } .find input:focus { outline:2px solid #7fb0e0; outline-offset:1px; }
+  .find ul { list-style:none; margin:8px 0 0; padding:0; } .find li a { display:block; padding:11px 14px; border-bottom:1px solid var(--line); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .find li a:hover, .find li a:focus-visible { background:#22242a; } .find li span { display:block; font-size:13px; color:#a09e99; } .find li.no { padding:12px 14px; color:#a09e99; font-size:15px; }
+  .toys { max-width:1080px; margin:0 auto; padding:44px 20px 0; } .toys h2 { margin:0 0 14px; font-size:20px; letter-spacing:-0.02em; }
+  .toys ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .toys a { display:block; height:100%; padding:16px 14px; border-radius:12px; background:#24415c; color:var(--fg); text-decoration:none; line-height:1.45; } .toys a:hover { background:#2c5177; }
+  .toys b { display:block; font-size:17px; letter-spacing:-0.02em; } .toys span { font-size:13px; color:#c3d3e2; }
+  .rest { margin-top:10px; } .rest summary { cursor:pointer; padding:10px 2px; font-weight:700; color:#7fb0e0; } .rest[open] summary { margin-bottom:6px; }
+  .more details summary { cursor:pointer; padding:10px 0; color:#7fb0e0; }
+  a.cat-name { color:var(--fg); text-decoration:none; } a.cat-name:hover { color:#7fb0e0; } .cat li a { color:inherit; text-decoration:none; } .cat li:hover { background:#34506b; } .cat-new a { color:inherit; }
+  .totop { position:fixed; right:16px; bottom:16px; z-index:20; width:46px; height:46px; border:0; border-radius:50%; background:var(--accent); color:#fff; font-size:20px; cursor:pointer; opacity:0; visibility:hidden; transition:opacity .2s; } .totop.on { opacity:1; visibility:visible; }
+  a:focus-visible, summary:focus-visible, .totop:focus-visible { outline:2px solid #7fb0e0; outline-offset:2px; }
+  @media (max-width:900px) { .toys ul { grid-template-columns:repeat(2, minmax(0, 1fr)); } .toys li:first-child { grid-column:1 / -1; } }
+  @media (max-width:640px) { .me { padding-top:36px; } .me .me-hi { font-size:19px; } .feat ol { grid-template-columns:repeat(2, minmax(0, 1fr)); } .story summary span { display:block; margin:0; } .cat li { padding:6px 12px; } }
+  /* ── /home.py ── */
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+<style>footer a{color:inherit}article a[href^="/"]{word-break:keep-all}</style>
+</head>
+<body>
+<main>
+<div class="pl-top" style="position:relative;width:min(100%,340px);aspect-ratio:9/16;margin:0 auto 28px;border-radius:18px;overflow:hidden;background:#141312"><video src="pl.mp4" poster="pl.jpg" muted loop playsinline preload="metadata" style="display:block;width:100%;height:100%;object-fit:cover" aria-label="이 글의 플레이리스트 영상"></video></div>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>뉴스에 나오는 경제·주식 지표 54개, 외운 말이 맞나 다 대봤다</h1>
+  <p class="date">2026-12-31 · 김부새</p>
+<blockquote>3줄 요약<br>1. CPI, 환율, PER, 버핏지수. 뉴스에 나오는 숫자 54개를 한 편씩 쉬운 말로 풀었다. 이 글은 그 지도다.<br>2. 셀 수 있는 건 실제 자료로 세어봤다. 외운 말이 맞은 것도 있고, 완전히 거꾸로인 것도 있었다.<br>3. 처음이면 기준금리, 환율, 시가총액, PER 네 개부터. 뉴스의 절반이 들린다.</blockquote>
+<hr>
+<p>뉴스를 틀면 이런 말이 나옵니다. "미국 근원 PCE가 예상을 웃돌면서 국채금리가 뛰고 원달러 환율이…" 한국말인데 한국말이 아니에요.</p>
+<p>그래서 두 묶음으로 나눠서 전부 풀었습니다. <b>경제 지표 28편</b>은 날씨예요. 오늘 비가 오는지, 바람이 부는지. <b>주식 지표 26편</b>은 가게 장부입니다. 그 가게가 장사를 잘하는지, 값은 적당한지. 날씨가 좋아도 망하는 가게가 있고, 태풍이 와도 줄 서는 집이 있죠. 둘 다 봐야 하는 이유예요.</p>
+<p>글마다 맨 위에 20초짜리 영상이 있습니다. 읽기 싫은 날엔 노래만 듣고 가셔도 돼요. </p>
+<p><a href="/playlist/"><b>노래만 쭉 들을래요</b></a></p>
+<h2>외운 말 vs 세어보니</h2>
+<p>이 표만 보고 가셔도 됩니다.</p>
+<table><tr><th>흔히 하는 말</th><th>세어보니</th></tr><tr><td>환율이 확 오르면 코스피는 빠진다</td><td>맞았다. 한 달에 3% 넘게 오른 달, 코스피가 오른 건 21.2%</td></tr><tr><td>금리를 내리면 주식이 오른다</td><td>한국은행이 내리기 시작한 여섯 번, 1년 뒤 다 플러스. 단 2008년엔 27%를 먼저 맞았다</td></tr><tr><td>금리가 뒤집히면 침체가 온다</td><td>다섯 번 연속 맞더니 2022년엔 안 왔다</td></tr><tr><td>돈을 풀면 주식이 오른다</td><td>M2 증가율과 1년 뒤 S&amp;P500은 거의 상관이 없었다</td></tr><tr><td>연준이 돈을 거두면 주식이 빠진다</td><td>장부를 24% 줄이는 동안 S&amp;P500은 77% 올랐다</td></tr><tr><td>수출이 잘되면 코스피가 오른다</td><td>코스피가 석 달 먼저 움직였다. 수출 대박일 때 사면 1년 뒤 +4.6%</td></tr><tr><td>선행지수는 앞서간다</td><td>코스피가 석 달 먼저였다</td></tr><tr><td>실업률이 높으면 주식은 끝이다</td><td>미국 실업률 8% 넘은 달에 샀으면 1년 뒤 90.9%가 올라 있었다</td></tr><tr><td>이익이 늘면 주가가 오른다</td><td>65년을 길게 보면 맞고, 한 해씩 보면 상관이 없었다</td></tr><tr><td>PER이 낮으면 싸다</td><td>11배 아래에서만 티가 났다. 그 위로는 비슷비슷했다</td></tr><tr><td>대기 자금이 많으면 오른다</td><td>예탁금이 제일 많던 달은 코스피 꼭대기 3주 전이었다</td></tr></table>
+<p><b>표를 매매 신호로 쓰시면 안 돼요.</b> 몇 번 안 되는 사건에 몰린 숫자도 있고, 작년과 올해의 코스피가 워낙 이상해서 평균을 끌어당긴 것도 있습니다. 어떤 게 그런지는 편마다 적어놨어요.</p>
+<h2>처음이면 네 개만</h2>
+<p>1. <b>기준금리.</b> 돈의 월세. 나머지 뉴스가 다 여기서 시작합니다.</p>
+<p>2. <b>환율.</b> 우리나라 주식의 거울. 아침에 숫자 하나만 보면 돼요.</p>
+<p>3. <b>시가총액.</b> 주가 말고 가게 값을 보는 눈.</p>
+<p>4. <b>PER.</b> 몇 년 만에 본전인지. 그리고 언제 번 돈으로 나눈 건지.</p>
+<h2>주식 지표는 빵집 하나로 끝낸다</h2>
+<p>주식 지표 26편은 <b>보리빵집</b>이라는 가상의 가게 하나로 설명했습니다. 진짜 회사 이름을 대면 그 회사 얘기가 되어버리니까요. 숫자를 직접 바꿔보면서 PER이랑 ROE가 어떻게 움직이는지 보고 싶으면 이걸 눌러보세요.</p>
+<p><a href="/bakery/"><b>보리빵집 사장 해보기</b></a></p>
+<h2>경제 지표 28편</h2>
+<h3>금리와 물가</h3>
+<ul><li><a href="/blog/econ-01-base-rate/"><b>기준금리</b></a>: 돈의 월세</li><li><a href="/blog/econ-02-us-10y/"><b>미국 10년물 금리</b></a>: 전 세계 돈값의 기준</li><li><a href="/blog/econ-03-yield-curve/"><b>장단기 금리차</b></a>: 경기침체 예언가</li><li><a href="/blog/econ-04-real-rate/"><b>실질금리</b></a>: 물가 빼고 남는 이자</li><li><a href="/blog/econ-05-cpi/"><b>소비자물가지수 CPI</b></a>: 장바구니 영수증</li><li><a href="/blog/econ-06-core-inflation/"><b>근원물가와 PCE</b></a>: 기름값 뺀 진짜 체온</li><li><a href="/blog/econ-07-ppi/"><b>생산자물가지수 PPI</b></a>: 공장 출고가</li><li><a href="/blog/econ-08-inflation-expectations/"><b>기대인플레이션</b></a>: 다들 그럴 거라 믿는 물가</li></ul>
+<h3>경기와 일자리</h3>
+<ul><li><a href="/blog/econ-09-gdp/"><b>국내총생산 GDP</b></a>: 나라의 1년 매출</li><li><a href="/blog/econ-10-unemployment/"><b>실업률과 삼의 법칙</b></a>: 일자리 체온계</li><li><a href="/blog/econ-11-nonfarm-payrolls/"><b>비농업 고용</b></a>: 한 달에 한 번 오는 폭탄</li><li><a href="/blog/econ-12-jobless-claims/"><b>신규 실업수당 청구</b></a>: 이번 주에 잘린 사람</li><li><a href="/blog/econ-13-jolts/"><b>구인건수 JOLTS</b></a>: 빈 의자 숫자</li><li><a href="/blog/econ-14-retail-sales/"><b>소매판매</b></a>: 카드 긁는 소리</li><li><a href="/blog/econ-15-consumer-sentiment/"><b>소비자심리지수</b></a>: 나라의 기분</li><li><a href="/blog/econ-16-pmi/"><b>구매관리자지수 PMI</b></a>: 사장님들 단톡방</li><li><a href="/blog/econ-17-housing-starts/"><b>주택착공과 주택담보대출 금리</b></a>: 경제의 카나리아</li></ul>
+<h3>돈, 환율, 원자재</h3>
+<ul><li><a href="/blog/econ-18-m2/"><b>통화량 M2</b></a>: 세상에 풀린 돈</li><li><a href="/blog/econ-19-fed-balance-sheet/"><b>연준 대차대조표</b></a>: 중앙은행의 돈 수도꼭지</li><li><a href="/blog/econ-20-usd-krw/"><b>원·달러 환율</b></a>: 우리나라 주식의 거울</li><li><a href="/blog/econ-21-dollar-index/"><b>달러인덱스 DXY</b></a>: 달러의 인기투표</li><li><a href="/blog/econ-22-oil-price/"><b>국제유가</b></a>: 모든 물건의 재료</li><li><a href="/blog/econ-23-copper-gold/"><b>구리·금 비율</b></a>: 공장이냐 금고냐</li><li><a href="/blog/econ-24-high-yield-spread/"><b>하이일드 스프레드</b></a>: 불안한 회사의 웃돈</li></ul>
+<h3>한국 살림</h3>
+<ul><li><a href="/blog/econ-25-korea-exports/"><b>한국 수출</b></a>: 세계 경제의 카나리아</li><li><a href="/blog/econ-26-current-account/"><b>경상수지</b></a>: 나라 가계부</li><li><a href="/blog/econ-27-household-debt/"><b>가계부채</b></a>: 우리 집 빚, 나라 단위로</li><li><a href="/blog/econ-28-leading-index/"><b>경기선행지수</b></a>: 반년 앞을 본다는 지표</li></ul>
+<h2>주식 지표 26편</h2>
+<h3>비싼가, 싼가</h3>
+<ul><li><a href="/blog/stock-01-market-cap/"><b>시가총액</b></a>: 가게를 통째로 사는 값</li><li><a href="/blog/stock-02-eps/"><b>주당순이익 EPS</b></a>: 한 조각이 번 돈</li><li><a href="/blog/stock-03-per/"><b>주가수익비율 PER</b></a>: 본전 뽑는 햇수</li><li><a href="/blog/stock-04-forward-per/"><b>선행 PER</b></a>: 내년 이익으로 나눈 값</li><li><a href="/blog/stock-05-pbr/"><b>주가순자산비율 PBR</b></a>: 문 닫으면 받을 돈</li><li><a href="/blog/stock-07-psr/"><b>주가매출비율 PSR</b></a>: 아직 못 버는 회사 재는 자</li><li><a href="/blog/stock-08-peg/"><b>PEG</b></a>: 비싼 데는 이유가 있나</li><li><a href="/blog/stock-09-ev-ebitda/"><b>EV/EBITDA</b></a>: 빚까지 떠안고 사는 값</li><li><a href="/blog/stock-16-cape/"><b>CAPE (실러 PER)</b></a>: 10년 평균으로 재는 PER</li><li><a href="/blog/stock-17-buffett-indicator/"><b>버핏지수</b></a>: 나라 크기 대비 주식값</li></ul>
+<h3>회사 체력과 배당</h3>
+<ul><li><a href="/blog/stock-06-roe/"><b>자기자본이익률 ROE</b></a>: 내 돈으로 얼마 벌었나</li><li><a href="/blog/stock-10-operating-margin/"><b>영업이익률</b></a>: 빵 하나 팔아 남는 돈</li><li><a href="/blog/stock-11-debt-ratio/"><b>부채비율</b></a>: 내 돈 대비 빌린 돈</li><li><a href="/blog/stock-12-interest-coverage/"><b>유동비율과 이자보상배율</b></a>: 이번 달 카드값 낼 수 있나</li><li><a href="/blog/stock-13-free-cash-flow/"><b>잉여현금흐름 FCF</b></a>: 통장에 진짜 남은 돈</li><li><a href="/blog/stock-14-dividend-yield/"><b>배당수익률</b></a>: 주식이 주는 월세</li><li><a href="/blog/stock-15-payout-ratio/"><b>배당성향과 주주환원율</b></a>: 번 돈 중 얼마를 나눠주나</li></ul>
+<h3>마음고생</h3>
+<ul><li><a href="/blog/stock-18-beta/"><b>베타</b></a>: 시장이 뛸 때 얼마나 같이 뛰나</li><li><a href="/blog/stock-19-max-drawdown/"><b>최대낙폭 MDD</b></a>: 제일 아팠던 순간</li><li><a href="/blog/stock-20-sharpe-ratio/"><b>샤프지수</b></a>: 마음고생 대비 수익</li></ul>
+<h3>사람들의 돈</h3>
+<ul><li><a href="/blog/stock-21-turnover/"><b>거래대금과 회전율</b></a>: 손님이 얼마나 드나드나</li><li><a href="/blog/stock-22-margin-debt/"><b>신용잔고</b></a>: 빚내서 산 주식의 총합</li><li><a href="/blog/stock-23-investor-deposits/"><b>투자자예탁금</b></a>: 주식 사려고 대기 중인 돈</li><li><a href="/blog/stock-24-short-interest/"><b>공매도 잔고</b></a>: 떨어지는 데 건 돈</li><li><a href="/blog/stock-25-earnings-surprise/"><b>어닝 서프라이즈</b></a>: 예상보다 잘 봤나</li><li><a href="/blog/stock-26-foreign-ownership/"><b>외국인 지분율</b></a>: 큰손이 들고 있는 몫</li></ul>
+<h2>직접 해볼 것 하나</h2>
+<p>오늘 저녁 뉴스에서 모르는 숫자를 <b>딱 하나만</b> 적어두세요. 그리고 위 목록에서 찾아 읽어보세요. 하루에 하나면 두 달이면 다 끝납니다.</p>
+<p><i>공부하면서 쓴 기록이에요. 지난 숫자가 앞으로를 약속하지 않고, 특정 종목이나 매매를 권하는 글이 아닙니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+<script src="/pl.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기준금리 내리면 주식 오른다던데, 여섯 번 다 세어봤다 [경제 지표 1편 · 기준금리] | 김부새 · 검수지표</title>
+<meta name="description" content="기준금리는 나라에서 정하는 돈의 월세다. 오르면 빚낸 사람이 힘들고, 내리면 숨통이 트인다.">
+<meta name="author" content="김부새">
+<meta name="date" content="2026-12-31">
+<link rel="canonical" href="https://kimbusae.com/blog/econ-01-base-rate/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="기준금리 내리면 주식 오른다던데, 여섯 번 다 세어봤다 [경제 지표 1편 · 기준금리]">
+<meta property="og:description" content="기준금리는 나라에서 정하는 돈의 월세다. 오르면 빚낸 사람이 힘들고, 내리면 숨통이 트인다.">
+<meta property="og:url" content="https://kimbusae.com/blog/econ-01-base-rate/">
+<meta property="og:image" content="https://kimbusae.com/blog/econ-01-base-rate/01.jpg">
+<meta property="og:locale" content="ko_KR">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "기준금리 내리면 주식 오른다던데, 여섯 번 다 세어봤다 [경제 지표 1편 · 기준금리]",
+  "datePublished": "2026-12-31",
+  "inLanguage": "ko",
+  "url": "https://kimbusae.com/blog/econ-01-base-rate/",
+  "description": "기준금리는 나라에서 정하는 돈의 월세다. 오르면 빚낸 사람이 힘들고, 내리면 숨통이 트인다.",
+  "author": {
+    "@type": "Person",
+    "name": "김부새",
+    "alternateName": [
+      "검수지표",
+      "pd_inspection"
+    ],
+    "url": "https://kimbusae.com/"
+  },
+  "image": "https://kimbusae.com/blog/econ-01-base-rate/01.jpg"
+}
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 브랜드 팔레트 12/8: 웜 차콜 바탕, 흰 글자, 당구대 블루 포인트, 공 레드는 한 화면에 한 단어 */
+  :root { --bg:#1A1B1F; --fg:#F0EFEC; --muted:#8A8984; --line:#2c2d33; --accent:#28649E; --red:#CE3037; }
+
+  /* ── 히어로 (Valente 느낌) ── */
+  .hero { position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden;
+          background:radial-gradient(120% 80% at 50% 90%, #22242a 0%, var(--bg) 60%); color:var(--fg); }
+  .hero-nav { position:absolute; inset:0 0 auto 0; z-index:4; display:flex; justify-content:space-between;
+              align-items:center; padding:18px 24px; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; }
+  .hero-nav .brand { font-weight:700; }
+  .hero-nav ul { display:flex; gap:18px; list-style:none; margin:0; padding:0; }
+  .hero-nav a { color:var(--fg); text-decoration:none; opacity:0.75; }
+  .hero-nav a:hover { opacity:1; color:var(--accent); }
+  .wordmark { position:absolute; z-index:1; left:0; right:0; top:52px; margin:0; text-align:center;
+              font-family:"Bodoni Moda", "Times New Roman", serif; font-weight:700; line-height:0.82;
+              font-size:min(16.2vw, 30vh); letter-spacing:-0.045em; color:var(--fg); white-space:nowrap;
+              user-select:none; }
+  #dots { position:absolute; inset:0; z-index:2; width:100%; height:100%; display:block; }
+  .hero-copy { position:absolute; z-index:3; left:24px; bottom:64px; max-width:min(560px, 80vw); }
+  .hero-copy h1 { margin:0; font-size:clamp(24px, 3.4vw, 44px); line-height:1.25; font-weight:800;
+                  letter-spacing:-0.03em; text-shadow:0 2px 24px rgba(0,0,0,0.6); }
+  .hero-copy h1 em { font-style:normal; color:var(--red); }
+  .hero-copy p { margin:12px 0 0; color:var(--muted); font-size:14px; }
+  .hero-ctas { position:absolute; z-index:3; right:24px; bottom:64px; display:flex; gap:10px; }
+  .hero-cta.main { background:var(--accent); }
+  .hero-cta { color:var(--fg); white-space:nowrap; text-decoration:none;
+              font-size:13px; padding:10px 18px; border:1px solid var(--accent); border-radius:999px; background:rgba(40,100,158,0.15); }
+  .hero-cta:hover { background:var(--accent); }
+  .hero-ticker { position:absolute; z-index:3; left:0; right:0; bottom:0; display:flex; justify-content:space-between;
+                 padding:12px 24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:0.12em;
+                 color:var(--muted); text-transform:uppercase; }
+  /* ── 맨 앞 시리즈 ── */
+  .feat { max-width:1080px; margin:0 auto; padding:72px 20px 0; }
+  .feat-box { padding:32px 28px; border:1px solid var(--accent); border-radius:14px; background:#1c222b; }
+  .feat h2 { margin:0; font-size:clamp(23px, 3.2vw, 34px); line-height:1.3; font-weight:800; letter-spacing:-0.03em; }
+  .feat p { margin:8px 0 22px; color:#b5b3ae; font-size:15px; }
+  .feat ol { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .feat li a { display:flex; flex-direction:column; height:100%; padding:14px; border:1px solid var(--line); border-radius:10px;
+               background:var(--bg); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .feat li a:hover { border-color:#7fb0e0; }
+  .feat li i { font-style:normal; font-size:12px; color:#7fb0e0; }
+  .feat li b { font-size:17px; letter-spacing:-0.02em; }
+  .feat li span { margin-top:4px; font-size:12.5px; color:#a09e99; }
+  .story details { border-top:1px solid var(--line); }
+  .story summary { cursor:pointer; padding:16px 2px; font-size:18px; font-weight:700; }
+  .story summary b { color:#7fb0e0; font-size:14px; margin-left:4px; }
+  .story summary span { margin-left:10px; color:#a09e99; font-size:13px; font-weight:400; }
+  .story ol { padding-bottom:20px; }
+  .story .feat-box { border-color:var(--line); }
+  .feat-all { display:inline-block; margin-top:22px; padding:10px 20px; border-radius:999px; background:var(--accent); color:var(--fg);
+              text-decoration:none; font-size:15px; font-weight:600; }
+  @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } }
+  /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
+  .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
+  .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+  .cat { min-width:0; }
+  .cat { display:flex; flex-direction:column; gap:10px; padding:28px 24px; border:1px solid var(--line); border-radius:14px;
+         color:var(--fg); text-decoration:none; background:#1f2025; transition:border-color .2s, transform .2s; }
+  .cat:hover { border-color:var(--accent); transform:translateY(-3px); }
+  .cat-name { font-size:30px; font-weight:800; letter-spacing:-0.03em; line-height:1.1; }
+  .cat-count { color:var(--muted); font-size:14px; }
+  .cat ul { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .cat li { font-size:12.5px; padding:3px 10px; border-radius:999px; background:#2a2c33; color:#cfcdc8; line-height:1.6; }
+  .cat li b { color:#7fb0e0; font-weight:600; margin-left:2px; }
+  .cat-new { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:13px; color:var(--muted);
+             overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .cat-unsorted { margin-top:20px; font-size:14px; color:var(--muted); }
+  .cat-unsorted a { color:var(--fg); }
+  @media (max-width:1000px) { .cats-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:640px) { .cats-grid { grid-template-columns:minmax(0, 1fr); } }
+  @media (max-width:640px) {
+    .hero-nav ul { gap:12px; }
+    .hero-nav li.opt { display:none; }
+    .wordmark { top:64px; font-size:17vw; }
+    .hero-copy { bottom:120px; }
+    .hero-ctas { left:24px; right:auto; bottom:60px; }
+    .hero-ticker span.opt { display:none; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+         line-height:1.85; font-size:17px; word-break:keep-all; }
+  main { max-width:640px; margin:0 auto; padding:72px 20px 96px; }
+  header { margin-bottom:56px; }
+  .name { font-size:30px; font-weight:800; letter-spacing:-0.02em; margin:0; }
+  .tag { color:var(--muted); margin:6px 0 0; font-size:15px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none; }
+  .links a { display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+             color:var(--fg); text-decoration:none; font-size:14px; }
+  .links a:hover { border-color:var(--accent); color:var(--accent); }
+  article h1 { font-size:24px; line-height:1.4; letter-spacing:-0.02em; margin:0 0 6px; }
+  article .sub { color:var(--muted); font-size:15px; margin:0 0 36px; }
+  article .who { display:inline-block; margin-top:6px; color:var(--fg); word-break:keep-all; }
+  article p { margin:0 0 1.3em; }
+  blockquote { margin:1.6em 0; padding-left:16px; border-left:3px solid var(--accent); font-weight:600; }
+  .sep { text-align:center; color:var(--muted); margin:2.2em 0; letter-spacing:0.6em; }
+  section.more { margin-top:64px; padding-top:28px; border-top:1px solid var(--line); }
+  section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
+  section.more a { color:var(--fg); }
+  footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  /* ── 소개·검색·만져보는 것 (home.py) ── */
+  .me { max-width:1080px; margin:0 auto; padding:56px 20px 0; display:grid; grid-template-columns:72px minmax(0,1fr); gap:6px 18px; align-items:center; }
+  .me img { border-radius:50%; } .me p { margin:0; font-size:16px; line-height:1.7; color:#cfcdc8; } .me .me-hi { font-size:22px; font-weight:800; color:var(--fg); letter-spacing:-0.03em; line-height:1.35; }
+  .me a { color:#7fb0e0; }
+  .find { grid-column:1 / -1; position:relative; margin-top:16px; }
+  .find input { width:100%; font:inherit; font-size:17px; color:var(--fg); background:#1f2025; border:1px solid #3a3c44; border-radius:12px; padding:13px 16px; }
+  .find input::placeholder { color:#8f8d88; } .find input:focus { outline:2px solid #7fb0e0; outline-offset:1px; }
+  .find ul { list-style:none; margin:8px 0 0; padding:0; } .find li a { display:block; padding:11px 14px; border-bottom:1px solid var(--line); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .find li a:hover, .find li a:focus-visible { background:#22242a; } .find li span { display:block; font-size:13px; color:#a09e99; } .find li.no { padding:12px 14px; color:#a09e99; font-size:15px; }
+  .toys { max-width:1080px; margin:0 auto; padding:44px 20px 0; } .toys h2 { margin:0 0 14px; font-size:20px; letter-spacing:-0.02em; }
+  .toys ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .toys a { display:block; height:100%; padding:16px 14px; border-radius:12px; background:#24415c; color:var(--fg); text-decoration:none; line-height:1.45; } .toys a:hover { background:#2c5177; }
+  .toys b { display:block; font-size:17px; letter-spacing:-0.02em; } .toys span { font-size:13px; color:#c3d3e2; }
+  .rest { margin-top:10px; } .rest summary { cursor:pointer; padding:10px 2px; font-weight:700; color:#7fb0e0; } .rest[open] summary { margin-bottom:6px; }
+  .more details summary { cursor:pointer; padding:10px 0; color:#7fb0e0; }
+  a.cat-name { color:var(--fg); text-decoration:none; } a.cat-name:hover { color:#7fb0e0; } .cat li a { color:inherit; text-decoration:none; } .cat li:hover { background:#34506b; } .cat-new a { color:inherit; }
+  .totop { position:fixed; right:16px; bottom:16px; z-index:20; width:46px; height:46px; border:0; border-radius:50%; background:var(--accent); color:#fff; font-size:20px; cursor:pointer; opacity:0; visibility:hidden; transition:opacity .2s; } .totop.on { opacity:1; visibility:visible; }
+  a:focus-visible, summary:focus-visible, .totop:focus-visible { outline:2px solid #7fb0e0; outline-offset:2px; }
+  @media (max-width:900px) { .toys ul { grid-template-columns:repeat(2, minmax(0, 1fr)); } .toys li:first-child { grid-column:1 / -1; } }
+  @media (max-width:640px) { .me { padding-top:36px; } .me .me-hi { font-size:19px; } .feat ol { grid-template-columns:repeat(2, minmax(0, 1fr)); } .story summary span { display:block; margin:0; } .cat li { padding:6px 12px; } }
+  /* ── /home.py ── */
+  article h2 { font-size:19px; margin:2em 0 0.8em; }
+  article ul { padding-left:1.2em; margin:0 0 1.3em; }
+  article img { width:100%; height:auto; border-radius:10px; margin:0.6em 0 1.6em; }
+  article a { color:var(--fg); word-break:break-all; }
+  article table { width:100%; border-collapse:collapse; font-size:14px; margin:0 0 1.6em; }
+  article th, article td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  article th { color:var(--muted); font-weight:600; }
+  hr { border:0; border-top:1px solid var(--line); margin:2.4em 0; }
+  .intro { padding:18px 20px; border:1px solid var(--line); border-radius:14px; margin:0 0 40px; font-size:15px; }
+  .intro .hi { font-weight:800; font-size:18px; margin:0 0 6px; }
+  .intro p { margin:0 0 6px; }
+  .intro .more-link a { color:var(--accent); text-decoration:none; font-size:14px; }
+  .date { color:var(--muted); font-size:14px; margin:0 0 28px; }
+</style>
+<style>footer a{color:inherit}article a[href^="/"]{word-break:keep-all}</style>
+</head>
+<body>
+<main>
+<div class="pl-top" style="position:relative;width:min(100%,340px);aspect-ratio:9/16;margin:0 auto 28px;border-radius:18px;overflow:hidden;background:#141312"><video src="pl.mp4" poster="pl.jpg" muted loop playsinline preload="metadata" style="display:block;width:100%;height:100%;object-fit:cover" aria-label="이 글의 플레이리스트 영상"></video></div>
+<section class="intro">
+  <p class="hi">김부새입니다.</p>
+  <p><b>김부새는 누구냐면</b> 낮에는 현직 방송 PD, 퇴근하면 '검수지표'라는 이름으로 릴스를 찍는 사람입니다. 이유 없는 수익이 불편해서 주식 공부를 시작했고, 지금도 물려 있는 개미예요. 가르치는 사람이 아니라, 먼저 해보고 까보는 사람입니다.</p>
+  <p class="more-link"><a href="/">김부새 소개 보기 →</a></p>
+</section>
+<article>
+  <h1>기준금리 내리면 주식 오른다던데, 여섯 번 다 세어봤다 [경제 지표 1편 · 기준금리]</h1>
+  <p class="date">2026-12-31 · 김부새</p>
+<blockquote>3줄 요약<br>1. 기준금리는 나라에서 정하는 돈의 월세다. 오르면 빚낸 사람이 힘들고, 내리면 숨통이 트인다.<br>2. 한국은행이 올리기 시작한 날 코스피를 샀다면 1년 뒤 여섯 번 중 네 번이 마이너스였다.<br>3. 내리기 시작한 날은 여섯 번 다 플러스였다. 그런데 2008년엔 그 전에 27%를 더 맞았다.</blockquote>
+<hr>
+<p>친구한테 돈을 빌리면 밥이라도 한 끼 사야 하잖아요. 은행에서 빌리면 그 밥값이 이자입니다. 그 이자의 출발점을 나라가 정해놓은 게 <b>기준금리</b>예요. <b>돈의 월세</b>라고 생각하면 쉬워요.</p>
+<p>월세가 오르면 다들 씀씀이가 줄어요. 가게도 새 기계 사는 걸 미루고, 빚내서 주식 산 사람은 매달 나가는 돈이 늘어납니다. 월세가 내리면 반대고요.</p>
+<img src="01.jpg" alt="기준금리 차트" loading="lazy">
+<h2>누가, 언제 정하나</h2>
+<p>한국은 한국은행 금융통화위원회가, 미국은 연준(FOMC 회의)이 정합니다. 둘 다 1년에 여덟 번 모여요. 2026년 말 기준으로 한국은 <b>3.25%</b>, 미국은 <b>4.00~4.25%</b>입니다. 둘 다 올해 하반기에 방향을 틀어서 올리는 중이에요. 한국은 7월부터, 미국은 9월부터입니다.</p>
+<h2>진짜로 세어봤습니다</h2>
+<p>한국은행이 <b>방향을 바꾼 첫날</b>만 골랐어요. 그날 코스피가 1년 뒤에 어떻게 됐는지입니다.</p>
+<table><tr><th>올리기 시작한 날</th><th>1년 뒤 코스피</th><th>내리기 시작한 날</th><th>1년 뒤 코스피</th></tr><tr><td>2000년 2월</td><td>−38.0%</td><td>2001년 2월</td><td>+25.0%</td></tr><tr><td>2002년 5월</td><td>−25.2%</td><td>2003년 5월</td><td>+28.7%</td></tr><tr><td>2005년 10월</td><td>+6.5%</td><td>2008년 10월</td><td>+27.2%</td></tr><tr><td>2010년 7월</td><td>+25.2%</td><td>2012년 7월</td><td>+4.7%</td></tr><tr><td>2017년 11월</td><td>−15.3%</td><td>2019년 7월</td><td>+6.4%</td></tr><tr><td>2021년 8월</td><td>−20.7%</td><td>2024년 10월</td><td>+38.0%</td></tr></table>
+<p>올릴 때는 여섯 번 중 네 번 빠졌고, 내릴 때는 여섯 번 다 올랐습니다. 외운 말이 웬일로 맞았어요.</p>
+<h2>근데 여기서 끝내면 물립니다</h2>
+<p>2008년 10월 9일을 보세요. 1년 뒤만 보면 +27.2%라 멀쩡해 보입니다. 그런데 그날 1,294였던 코스피가 <b>보름 뒤 938까지</b> 갔어요. 27% 넘게 빠진 다음에 올라온 겁니다. 표에는 그 보름이 안 보여요.</p>
+<p>그리고 여섯 번은 정말 적은 숫자입니다. 동전을 여섯 번 던져도 다 앞면이 나오는 날이 있어요.</p>
+<p>하나 더. 금리를 내리는 건 대개 <b>경제가 아프니까</b> 내리는 거예요. 약을 줬다는 건 환자가 있다는 뜻입니다. 약 먹었다고 바로 뛰어다니진 않아요.</p>
+<h2>뉴스에서 이렇게 읽으세요</h2>
+<p>"인하했다"보다 중요한 건 <b>예상했던 거냐</b>입니다. 다들 내릴 줄 알았으면 가격에 이미 들어가 있어요. 그래서 금리 내린 날 주식이 빠지는 황당한 일이 생깁니다. 그날은 숫자보다 총재가 한 말, 다음엔 어쩔 거냐는 쪽에 시장이 움직여요.</p>
+<h2>직접 해볼 것 하나</h2>
+<p>내 대출이나 마이너스통장 금리를 열어보세요. 기준금리보다 얼마나 더 붙어 있는지 빼보면, 은행이 나를 얼마나 불안하게 보는지가 나옵니다. 좀 얄밉습니다.</p>
+<hr>
+<p><b>어떻게 셌고, 어디서 가져왔나</b></p>
+<ul><li>코스피는 일별 종가로, 그날과 1년 뒤를 비교했어요</li><li>배당, 물가, 수수료는 뺐고, 달이 이어져 있어서 같은 사건이 여러 번 세어집니다</li><li>한국은행 기준금리 추이 <a href="https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200643" rel="nofollow">https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&amp;menuNo=200643</a></li><li>미국 기준금리 상단 (FRED DFEDTARU) <a href="https://fred.stlouisfed.org/series/DFEDTARU" rel="nofollow">https://fred.stlouisfed.org/series/DFEDTARU</a></li><li>코스피 종가 (야후 파이낸스) <a href="https://finance.yahoo.com/quote/%5EKS11" rel="nofollow">https://finance.yahoo.com/quote/%5EKS11</a></li></ul>
+<p><b>다음 편</b> <a href="/blog/econ-02-us-10y/">미국 10년물 금리 튀는 달엔 주식이 힘을 못 쓴다</a></p>
+<p><b>전체 지도</b> <a href="/blog/indicator-econ-stock-guide/">지표 54개 한눈에 보기</a></p>
+<p><i>공부하면서 쓴 기록이에요. 지난 숫자가 앞으로를 약속하지 않고, 특정 종목이나 매매를 권하는 글이 아닙니다.</i></p>
+</article>
+  <footer>
+    <a href="/">김부새</a> · 현직 PD · 검수지표<br>
+    개인 기록입니다. 종목 추천이나 매매 권유가 아닙니다.
+  </footer>
+</main>
+<script src="/pl.js"></script>
+</body>
+</html>

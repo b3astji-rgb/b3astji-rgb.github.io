@@ -1,6 +1,61 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kimbusae.com/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-01-base-rate/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-02-us-10y/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-03-yield-curve/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-04-real-rate/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-05-cpi/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-06-core-inflation/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-07-ppi/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-08-inflation-expectations/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-09-gdp/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-10-unemployment/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-11-nonfarm-payrolls/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-12-jobless-claims/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-13-jolts/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-14-retail-sales/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-15-consumer-sentiment/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-16-pmi/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-17-housing-starts/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-18-m2/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-19-fed-balance-sheet/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-20-usd-krw/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-21-dollar-index/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-22-oil-price/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-23-copper-gold/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-24-high-yield-spread/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-25-korea-exports/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-26-current-account/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-27-household-debt/</loc></url>
+  <url><loc>https://kimbusae.com/blog/econ-28-leading-index/</loc></url>
+  <url><loc>https://kimbusae.com/blog/indicator-econ-stock-guide/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-01-market-cap/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-02-eps/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-03-per/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-04-forward-per/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-05-pbr/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-06-roe/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-07-psr/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-08-peg/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-09-ev-ebitda/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-10-operating-margin/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-11-debt-ratio/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-12-interest-coverage/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-13-free-cash-flow/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-14-dividend-yield/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-15-payout-ratio/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-16-cape/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-17-buffett-indicator/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-18-beta/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-19-max-drawdown/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-20-sharpe-ratio/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-21-turnover/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-22-margin-debt/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-23-investor-deposits/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-24-short-interest/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-25-earnings-surprise/</loc></url>
+  <url><loc>https://kimbusae.com/blog/stock-26-foreign-ownership/</loc></url>
   <url><loc>https://kimbusae.com/blog/indicator-guide-20261230/</loc></url>
   <url><loc>https://kimbusae.com/blog/indicator-01-moving-average/</loc></url>
   <url><loc>https://kimbusae.com/blog/indicator-02-ma-ribbon/</loc></url>
@@ -248,10 +303,12 @@
   <url><loc>https://kimbusae.com/stock/</loc></url>
   <url><loc>https://kimbusae.com/ai/</loc></url>
   <url><loc>https://kimbusae.com/essay/</loc></url>
-  <url><loc>https://kimbusae.com/reels/</loc></url>
   <url><loc>https://kimbusae.com/indicators/</loc></url>
   <url><loc>https://kimbusae.com/indicators/play/</loc></url>
+  <url><loc>https://kimbusae.com/playlist/</loc></url>
+  <url><loc>https://kimbusae.com/bakery/</loc></url>
   <url><loc>https://kimbusae.com/diary/</loc></url>
+  <url><loc>https://kimbusae.com/reels/</loc></url>
   <url><loc>https://kimbusae.com/threads/004/</loc></url>
   <url><loc>https://kimbusae.com/threads/005/</loc></url>
   <url><loc>https://kimbusae.com/threads/006/</loc></url>

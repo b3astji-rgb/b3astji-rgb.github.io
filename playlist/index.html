@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지표 플레이리스트: 멍때리면서 듣는 주식 공부 | 김부새 · 검수지표</title>
+<meta name="description" content="보조지표, 경제 지표, 주식 지표를 한 곡에 20초쯤씩. 틀어놓으면 다음 곡으로 알아서 넘어갑니다.">
+<meta name="author" content="김부새">
+<link rel="canonical" href="https://kimbusae.com/playlist/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="지표 플레이리스트">
+<meta property="og:description" content="한 곡에 20초쯤. 틀어놓고 멍때리면 됩니다.">
+<meta property="og:url" content="https://kimbusae.com/playlist/">
+<meta property="og:image" content="https://kimbusae.com/blog/indicator-econ-stock-guide/pl.jpg">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#141312;--fg:#F3EFE9;--muted:#A59F96;--line:#2c2a28;--accent:#28649E;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.5;word-break:keep-all;-webkit-text-size-adjust:100%}
+main{max-width:1040px;margin:0 auto;padding:18px 16px 64px}.top{font-size:14px}.top a{color:var(--muted);text-decoration:none}
+h1{font-size:clamp(25px,4.4vw,38px);letter-spacing:-.03em;margin:20px 0 4px;line-height:1.25}.lead{margin:0 0 22px;color:var(--muted)}
+.w{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:36px;align-items:start}
+.pl{position:sticky;top:16px;width:min(100%,calc((100dvh - 128px)*9/16));margin:0 auto}
+.v{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#1d1b1a}.v video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.go{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);border:0;color:#fff;font:inherit;cursor:pointer}.go span{background:var(--accent);border-radius:999px;padding:14px 26px;font-size:18px;font-weight:700}.go[hidden]{display:none}
+.c{display:flex;gap:8px;margin-top:10px}.c>*{flex:1;font:inherit;font-size:14px;font-weight:600;color:var(--fg);background:#22201e;border:0;border-radius:12px;min-height:48px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;padding:0 6px;white-space:nowrap}.c>*:hover{background:#302d2a}.c [aria-pressed=true]{background:var(--accent)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.tabs button{font:inherit;font-size:14px;font-weight:600;color:var(--fg);background:none;border:1px solid #403d39;border-radius:999px;padding:8px 14px;min-height:42px;cursor:pointer}.tabs [aria-pressed=true]{background:var(--fg);color:#141312;border-color:var(--fg)}
+ol{list-style:none;margin:0;padding:0}
+li button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;padding:8px;border:0;border-radius:10px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}li button:hover{background:#211f1d}
+li img{width:52px;height:52px;border-radius:7px;display:block;background:#22201e}li b{display:block;font-size:16px;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}li span{display:block;color:var(--muted);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}li i{font-style:normal;color:var(--muted);font-size:13px}
+li button[aria-current=true]{background:#26313c}li button[aria-current=true] i{color:#8fbde8;font-weight:700}
+.note{color:var(--muted);font-size:13px;margin-top:32px}
+:focus-visible{outline:2px solid #7fb4e6;outline-offset:2px}
+@media(max-width:760px){.w{grid-template-columns:minmax(0,1fr);gap:22px}.pl{position:static;width:min(100%,calc((100dvh - 190px)*9/16))}}
+</style>
+</head>
+<body><main>
+<div class="top"><a href="/">← 김부새</a></div>
+<h1>지표 플레이리스트</h1>
+<p class="lead" id="lead">한 곡에 20초쯤. 틀어놓고 멍때리면 다음 곡으로 알아서 넘어가요.</p>
+<div class="w">
+<div class="pl">
+  <div class="v"><video id="v" playsinline preload="metadata"></video><button class="go" id="go" type="button"><span>▶ 틀기</span></button></div>
+  <div class="c"><button id="pv" type="button">이전</button><button id="nx" type="button">다음</button><button id="sf" type="button" aria-pressed="false">섞기</button><a id="rd" href="/">글 읽기</a></div>
+</div>
+<div><div class="tabs" id="tabs"></div><ol id="l"></ol></div>
+</div>
+<p class="note">음악은 Artlist. 곡 이름은 영상 맨 아래에 있어요. 공부한 기록이고, 매매 권유가 아닙니다.</p>
+</main>
+<script src="/pl.js"></script>
+<script>
+(function(){
+var A=window.PL_LIST,$=function(i){return document.getElementById(i)},v=$("v"),G=[["all","전체"],["e","경제 지표"],["s","주식 지표"],["i","차트 보조지표"]],g="all",cur=null,Q=[],shuffle=false,on=false;
+function kind(x){return /^econ-/.test(x[0])?"e":/^stock-/.test(x[0])?"s":/econ-stock/.test(x[0])?"g":"i"}
+function list(){return A.filter(function(x){var k=kind(x);return g==="all"||k===g})}
+function mix(a){a=a.slice();for(var j=a.length-1;j>0;j--){var k=Math.random()*(j+1)|0,t=a[j];a[j]=a[k];a[k]=t}return a}
+function queue(){Q=shuffle?mix(list()):list();if(shuffle&&cur){Q=[cur].concat(Q.filter(function(x){return x!==cur}))}}
+function draw(){
+  var l=$("l");l.textContent="";list().forEach(function(x){var li=document.createElement("li"),b=document.createElement("button"),i=new Image(),d=document.createElement("div"),n=document.createElement("b"),s=document.createElement("span"),e=document.createElement("i");
+    b.type="button";b.dataset.s=x[0];i.loading="lazy";i.alt="";i.width=i.height=52;i.src="/playlist/t/"+x[0]+".webp";n.textContent=x[1];s.textContent=x[2]||"";d.append(n,s);b.append(i,d,e);b.onclick=function(){play(x,true)};li.append(b);l.append(li)});mark()}
+function mark(){[].forEach.call($("l").querySelectorAll("button"),function(b){var m=cur&&b.dataset.s===cur[0];b.setAttribute("aria-current",m?"true":"false");b.lastChild.textContent=m?(v.paused?"멈춤":"듣는 중"):""})}
+function play(x,start){cur=x;v.poster="/blog/"+x[0]+"/pl.jpg";v.src="/blog/"+x[0]+"/pl.mp4";$("rd").href="/blog/"+x[0]+"/";history.replaceState(null,"","#"+x[0]);
+  if("mediaSession"in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:x[1],artist:"김부새 · 검수지표",artwork:[{src:"/blog/"+x[0]+"/pl.jpg",type:"image/jpeg"}]});
+  if(start){on=true;$("go").hidden=true;var p=v.play();if(p)p.catch(function(){$("go").hidden=false})}mark()}
+function step(d){if(Q.indexOf(cur)<0)queue();var i=Q.indexOf(cur);play(Q[(i+d+Q.length)%Q.length],on)}
+G.forEach(function(x){var b=document.createElement("button");b.type="button";var n=x[0]==="all"?A.length:A.filter(function(y){return kind(y)===x[0]}).length;b.textContent=x[1]+" "+n;b.setAttribute("aria-pressed",x[0]===g);b.onclick=function(){g=x[0];[].forEach.call($("tabs").children,function(c){c.setAttribute("aria-pressed",c===b)});queue();draw()};$("tabs").append(b)});
+$("lead").textContent=A.length+"곡, 한 곡에 20초쯤. 틀어놓고 멍때리면 다음 곡으로 알아서 넘어가요.";
+$("go").onclick=function(){play(cur,true)};$("nx").onclick=function(){step(1)};$("pv").onclick=function(){step(-1)};
+$("sf").onclick=function(){shuffle=!shuffle;this.setAttribute("aria-pressed",shuffle);queue()};
+v.onclick=function(){v.paused?v.play():v.pause()};v.onended=function(){step(1)};v.onplay=v.onpause=mark;
+v.onerror=function(){if(on)setTimeout(function(){step(1)},800)};
+if("mediaSession"in navigator){navigator.mediaSession.setActionHandler("nexttrack",function(){step(1)});navigator.mediaSession.setActionHandler("previoustrack",function(){step(-1)})}
+var h=decodeURIComponent(location.hash.slice(1));play(A.filter(function(x){return x[0]===h})[0]||A[0],false);queue();draw();
+})();
+</script>
+</body></html>

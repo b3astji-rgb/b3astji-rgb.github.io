@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보리빵집 사장 해보기: PER·ROE가 움직이는 걸 직접 보기 | 김부새 · 검수지표</title>
+<meta name="description" content="손님, 빚, 금리, 주가를 밀어보세요. PER, PBR, ROE, 이자보상배율이 바로 바뀝니다. 가상의 빵집 하나로 배우는 주식 지표.">
+<meta name="author" content="김부새">
+<link rel="canonical" href="https://kimbusae.com/bakery/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="보리빵집 사장 해보기">
+<meta property="og:description" content="손님이 10% 줄면 이익은 얼마나 줄까요? 밀어보면 압니다.">
+<meta property="og:url" content="https://kimbusae.com/bakery/">
+<meta property="og:image" content="https://kimbusae.com/favicon-192.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#1A1B1F;--fg:#F0EFEC;--muted:#A3A19B;--line:#2c2d33;--card:#222328;--accent:#28649E;--up:#e8675b;--dn:#6fa8dc;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.6;word-break:keep-all;-webkit-text-size-adjust:100%}
+a{color:#8fbde8}main{max-width:980px;margin:0 auto;padding:18px 16px 72px}
+.top{display:flex;justify-content:space-between;font-size:14px}.top a{color:var(--muted);text-decoration:none}
+h1{font-size:clamp(25px,5vw,38px);line-height:1.25;letter-spacing:-.03em;margin:22px 0 6px}
+.lead{margin:0;color:#cfcdc8;font-size:16px;max-width:60ch}
+.bori{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;background:var(--bg);padding:14px 0 12px}
+.bori img{width:56px;height:56px;border-radius:50%;flex:none}
+.bub{position:relative;background:var(--accent);border-radius:14px;padding:10px 14px;font-size:16px;font-weight:600;line-height:1.45;min-height:46px;display:flex;align-items:center}
+.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;margin-top:10px;align-items:start}
+h2{font-size:18px;margin:0 0 12px;letter-spacing:-.02em}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--fg);background:var(--card);border:1px solid #3a3c44;border-radius:999px;padding:9px 14px;min-height:42px;cursor:pointer}
+button:hover{border-color:#7fb0e0}button[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
+.ct{margin:0 0 20px}.ct label{display:flex;justify-content:space-between;gap:12px;font-size:15px}.ct output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:#5b9bd8;cursor:pointer}
+.ct small{color:var(--muted);font-size:13px}
+.led{border-top:1px solid var(--line);margin:0 0 28px;font-size:15px}.led div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.led b{font-variant-numeric:tabular-nums}.led .sum{font-weight:800}
+.m{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.m a{color:var(--fg);font-weight:700;font-size:16px;text-decoration:underline;text-decoration-color:#4a4d57;text-underline-offset:4px}.m a:hover{color:#8fbde8}
+.v{font-size:22px;font-weight:800;letter-spacing:-.02em;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.m p{margin:2px 0 0;color:var(--muted);font-size:14px;line-height:1.5}.d{font-size:13px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.d.up{color:var(--up)}.d.dn{color:var(--dn)}
+.note{margin-top:36px;color:var(--muted);font-size:13px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #7fb0e0;outline-offset:3px;border-radius:6px}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);gap:26px}}
+</style>
+</head>
+<body><main>
+<div class="top"><a href="/">← 김부새</a><a href="/blog/indicator-econ-stock-guide/">지표 54개 지도</a></div>
+<h1>오늘부터 보리빵집 사장입니다</h1>
+<p class="lead">손님, 빚, 금리, 주가를 밀어보세요. 뉴스에서 보던 PER이랑 ROE가 왜 움직이는지 손으로 알게 됩니다. 이름을 누르면 그 지표 글로 가요.</p>
+<div class="bori"><img src="/favicon-192.png" alt="사장님 보리"><div class="bub" id="say" aria-live="polite"></div></div>
+<div class="wrap">
+<div>
+  <h2>무슨 일이 생겼다면</h2>
+  <div class="pre" id="pre"></div>
+  <div class="ct"><label for="s">1년 매출 <output id="so"></output></label><input id="s" type="range" min="12000" max="32000" step="500"><small>재료값은 매출의 절반, 월급·월세 8,500만 원은 손님이 없어도 나가요.</small></div>
+  <div class="ct"><label for="b">빚 <output id="bo"></output></label><input id="b" type="range" min="0" max="8000" step="250"><small>가게 재산은 9,000만 원 그대로. 빚을 늘리면 그만큼 사장이 자기 돈을 빼 갑니다.</small></div>
+  <div class="ct"><label for="r">대출 금리 <output id="ro"></output></label><input id="r" type="range" min="1" max="15" step="0.5"></div>
+  <div class="ct"><label for="p">주가 <output id="po"></output></label><input id="p" type="range" min="1000" max="40000" step="500"><small>주식은 1만 장이에요.</small></div>
+</div>
+<div>
+  <h2>올해 장부</h2>
+  <div class="led" id="led"></div>
+  <h2>지표로 보면</h2>
+  <div id="ms"></div>
+</div>
+</div>
+<p class="note">설명하려고 만든 가상의 빵집이에요. 세금은 이자 내고 남은 돈의 13분의 3으로 쳤고, 오븐이 닳는 값 500만 원, 새 오븐 사는 돈 800만 원, 현금 1,000만 원, 배당 한 주 300원은 고정입니다. 진짜 회사는 이렇게 단순하지 않아요. 종목 추천이나 매매 권유가 아닙니다.</p>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},K=["s","b","r","p"],Z={s:20000,b:4000,r:5,p:10000};
+var PRE=[["처음 그대로",{}],["손님 10% 감소",{s:18000}],["금리가 8%로",{r:8}],["둘 다 한꺼번에",{s:18000,r:8}],["빚내서 내 돈 빼기",{b:6500}],["옆에 학교가 생김",{s:24000}],["갑자기 테마주",{p:35000}],["다들 겁먹음",{p:3500}]];
+function won(x){var n=x<0?"−":"";x=Math.round(Math.abs(x));return n+(x>=10000?Math.floor(x/10000)+"억"+(x%10000?" "+(x%10000).toLocaleString():""):x.toLocaleString())+(x>=10000&&x%10000===0?" 원":"만 원")}
+function calc(z){var o={};o.s=z.s;o.cost=z.s*.5;o.op=z.s-o.cost-8500;o.int=z.b*z.r/100;o.pre=o.op-o.int;o.tax=o.pre>0?o.pre*3/13:0;o.net=o.pre-o.tax;o.cap=z.p;o.eq=9000-z.b;
+  o.eps=o.net;o.per=o.net>0?o.cap/o.net:null;o.pbr=o.cap/o.eq;o.psr=o.cap/z.s;o.roe=o.net/o.eq*100;o.om=o.op/z.s*100;o.debt=z.b/o.eq*100;o.cov=o.int>0?o.op/o.int:null;
+  o.ev=o.cap+z.b-1000;o.eb=o.op+500;o.ee=o.eb>0?o.ev/o.eb:null;o.fcf=o.net+500-800;o.dy=300/z.p*100;o.pay=o.net>0?300/o.net*100:null;return o}
+var f1=function(x){return(x<0?"−":"")+Math.abs(x).toFixed(1)};
+var M=[
+["per","PER","stock-03-per","배",function(o){return o.per===null?"적자라 계산이 안 돼요. 본전이 없으니까요.":"지금처럼 벌면 "+f1(o.per)+"년 만에 본전"}],
+["pbr","PBR","stock-05-pbr","배",function(o){return o.pbr<1?"문 닫고 정리하는 게 더 이득인 가격":"가게 접으면 남는 돈의 "+f1(o.pbr)+"배 값"}],
+["roe","ROE","stock-06-roe","%",function(o){return "내 돈 100원으로 "+(o.roe<0?"까먹는 중":f1(o.roe)+"원 벌었어요")+(o.debt>200&&o.roe>0?". 근데 빚 덕이에요":"")}],
+["om","영업이익률","stock-10-operating-margin","%",function(o){return o.op<0?"팔수록 손해":"만 원어치 팔면 "+Math.round(o.om*100).toLocaleString()+"원 남아요"}],
+["debt","부채비율","stock-11-debt-ratio","%",function(o){return "내 돈 100원에 빚 "+Math.round(o.debt).toLocaleString()+"원"}],
+["cov","이자보상배율","stock-12-interest-coverage","배",function(o){return o.cov===null?"빚이 없어서 낼 이자도 없어요":o.cov<1?"번 돈으로 이자도 못 내요":"이자를 "+f1(o.cov)+"번 낼 수 있어요"}],
+["fcf","잉여현금흐름","stock-13-free-cash-flow","만",function(o){return o.fcf<0?"새 오븐 사고 나니 통장이 줄었어요":"오븐까지 사고 통장에 남은 돈"}],
+["ee","EV/EBITDA","stock-09-ev-ebitda","배",function(o){return "빚까지 떠안고 사면 "+won(o.ev)}],
+["psr","PSR","stock-07-psr","배",function(o){return "가게 값이 1년 매출의 "+o.psr.toFixed(2)+"배"}],
+["dy","배당수익률","stock-14-dividend-yield","%",function(o){return o.dy>6?"커 보이는데, 주가가 무너진 거예요":"한 주에 300원씩 주면"}],
+["pay","배당성향","stock-15-payout-ratio","%",function(o){return o.pay===null?"적자인데 배당을 주면 금고를 허는 거예요":o.pay>100?"번 것보다 많이 나눠주는 중":"번 돈 중에 나눠준 몫"}]];
+function fmt(k,v){if(v===null)return"—";if(k==="fcf")return(v<0?"−":"")+Math.abs(Math.round(v)).toLocaleString();if(k==="debt")return Math.round(v).toLocaleString();return k==="psr"?v.toFixed(2):f1(v)}
+var O=calc(Z);
+$("ms").innerHTML=M.map(function(m){return'<div class="m"><div><a href="/blog/'+m[2]+'/">'+m[1]+'</a><p id="t_'+m[0]+'"></p></div><div><div class="v" id="v_'+m[0]+'"></div><div class="d" id="d_'+m[0]+'"></div></div></div>'}).join("");
+function say(z,o){
+  if(o.net<0)return o.op<0?"월급날인데… 제 간식값까지 손댔어요.":"빵은 팔리는데 이자가 다 먹어요.";
+  if(o.cov!==null&&o.cov<1.7)return"빵 말고 이자를 굽는 기분이에요.";
+  if(o.debt>=200)return"ROE가 "+f1(o.roe)+"%래요. 저 천재인가 봐요. 근데 왜 무섭죠?";
+  if(z.p>=25000)return"빵은 똑같은데 다들 저더러 AI 빵집이래요.";
+  if(z.p<=4000)return"저 멀쩡한데요. 왜 다들 저를 버려요?";
+  if(z.s<=18000)return"손님이 10%만 줄어도 이익은 훅 줄어요. 월세는 안 깎아주거든요.";
+  if(z.s>=23000)return"줄 섰어요! 월세는 그대로라 남는 게 확 늘어요.";
+  if(z.r>=8)return"빵은 그대로 팔았는데 은행이 더 가져갔어요.";
+  if(z.b===0)return"빚이 없어요. 잠이 잘 와요.";
+  return"어서 오세요. 오늘은 평소 같은 날이에요."}
+function draw(){
+  var z={};K.forEach(function(k){z[k]=+$(k).value});var o=calc(z);
+  $("so").textContent=won(z.s);$("bo").textContent=z.b?won(z.b):"없음";$("ro").textContent=z.r+"%";$("po").textContent=z.p.toLocaleString()+"원";$("s").setAttribute("aria-valuetext",won(z.s));$("b").setAttribute("aria-valuetext",won(z.b));
+  $("led").innerHTML=[["판 돈",o.s],["재료값",-o.cost],["월급·월세",-8500],["영업이익",o.op,1],["이자",-o.int],["세금",-o.tax],["순이익",o.net,1]].map(function(x){return'<div'+(x[2]?' class="sum"':"")+"><span>"+x[0]+"</span><b>"+won(x[1])+"</b></div>"}).join("");
+  M.forEach(function(m){var k=m[0],v=o[k],a=O[k],d=$("d_"+k);$("v_"+k).textContent=fmt(k,v)+(v===null?"":m[3]);$("t_"+k).textContent=m[4](o);
+    var same=v===null||Math.abs(v-a)<.005*Math.max(1,Math.abs(a));d.className="d"+(same?"":v>a?" up":" dn");d.textContent=v===null?"":same?"":"처음엔 "+fmt(k,a)+m[3]+(v>a?" ▲":" ▼")});
+  var t=say(z,o);if($("say").textContent!==t)$("say").textContent=t;
+  [].forEach.call($("pre").children,function(b,i){var w=Object.assign({},Z,PRE[i][1]);b.setAttribute("aria-pressed",K.every(function(k){return w[k]===z[k]}))})}
+PRE.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[0];b.onclick=function(){var w=Object.assign({},Z,x[1]);K.forEach(function(k){$(k).value=w[k]});draw()};$("pre").appendChild(b)});
+K.forEach(function(k){$(k).value=Z[k];$(k).oninput=draw});draw();
+</script>
+</body></html>

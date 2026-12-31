@@ -90,7 +90,7 @@
               text-decoration:none; font-size:15px; font-weight:600; }
   @media (max-width:900px) { .feat ol { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
   @media (max-width:640px) { .feat { padding-top:40px; } .feat-box { padding:24px 16px; } .feat ol { gap:8px; }
-    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } .feat li span { display:none; } }
+    .feat li a { padding:11px 10px; } .feat li b { font-size:15px; } }
   /* ── 카테고리 세 칸 (카테고리.py가 내용 채움) ── */
   .cats { max-width:1080px; margin:0 auto; padding:72px 20px 8px; }
   .cats-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
@@ -139,6 +139,27 @@
   section.more h2 { font-size:15px; color:var(--muted); font-weight:600; margin:0 0 12px; }
   section.more a { color:var(--fg); }
   footer { margin-top:48px; color:var(--muted); font-size:13px; }
+  /* ── 소개·검색·만져보는 것 (home.py) ── */
+  .me { max-width:1080px; margin:0 auto; padding:56px 20px 0; display:grid; grid-template-columns:72px minmax(0,1fr); gap:6px 18px; align-items:center; }
+  .me img { border-radius:50%; } .me p { margin:0; font-size:16px; line-height:1.7; color:#cfcdc8; } .me .me-hi { font-size:22px; font-weight:800; color:var(--fg); letter-spacing:-0.03em; line-height:1.35; }
+  .me a { color:#7fb0e0; }
+  .find { grid-column:1 / -1; position:relative; margin-top:16px; }
+  .find input { width:100%; font:inherit; font-size:17px; color:var(--fg); background:#1f2025; border:1px solid #3a3c44; border-radius:12px; padding:13px 16px; }
+  .find input::placeholder { color:#8f8d88; } .find input:focus { outline:2px solid #7fb0e0; outline-offset:1px; }
+  .find ul { list-style:none; margin:8px 0 0; padding:0; } .find li a { display:block; padding:11px 14px; border-bottom:1px solid var(--line); color:var(--fg); text-decoration:none; line-height:1.45; }
+  .find li a:hover, .find li a:focus-visible { background:#22242a; } .find li span { display:block; font-size:13px; color:#a09e99; } .find li.no { padding:12px 14px; color:#a09e99; font-size:15px; }
+  .toys { max-width:1080px; margin:0 auto; padding:44px 20px 0; } .toys h2 { margin:0 0 14px; font-size:20px; letter-spacing:-0.02em; }
+  .toys ul { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+  .toys a { display:block; height:100%; padding:16px 14px; border-radius:12px; background:#24415c; color:var(--fg); text-decoration:none; line-height:1.45; } .toys a:hover { background:#2c5177; }
+  .toys b { display:block; font-size:17px; letter-spacing:-0.02em; } .toys span { font-size:13px; color:#c3d3e2; }
+  .rest { margin-top:10px; } .rest summary { cursor:pointer; padding:10px 2px; font-weight:700; color:#7fb0e0; } .rest[open] summary { margin-bottom:6px; }
+  .more details summary { cursor:pointer; padding:10px 0; color:#7fb0e0; }
+  a.cat-name { color:var(--fg); text-decoration:none; } a.cat-name:hover { color:#7fb0e0; } .cat li a { color:inherit; text-decoration:none; } .cat li:hover { background:#34506b; } .cat-new a { color:inherit; }
+  .totop { position:fixed; right:16px; bottom:16px; z-index:20; width:46px; height:46px; border:0; border-radius:50%; background:var(--accent); color:#fff; font-size:20px; cursor:pointer; opacity:0; visibility:hidden; transition:opacity .2s; } .totop.on { opacity:1; visibility:visible; }
+  a:focus-visible, summary:focus-visible, .totop:focus-visible { outline:2px solid #7fb0e0; outline-offset:2px; }
+  @media (max-width:900px) { .toys ul { grid-template-columns:repeat(2, minmax(0, 1fr)); } .toys li:first-child { grid-column:1 / -1; } }
+  @media (max-width:640px) { .me { padding-top:36px; } .me .me-hi { font-size:19px; } .feat ol { grid-template-columns:repeat(2, minmax(0, 1fr)); } .story summary span { display:block; margin:0; } .cat li { padding:6px 12px; } }
+  /* ── /home.py ── */
 </style>
 </head>
 <body>
@@ -159,13 +180,40 @@
     <h1>AI시대가 <em>두려워</em><br>브랜딩 시작한 현직 PD</h1>
     <p>낮에는 방송 PD, 퇴근하면 검수지표</p>
   </div>
-  <div class="hero-ctas"><a class="hero-cta main" href="#indicators">보조지표 35편 ↓</a><a class="hero-cta" href="/indicators/play/">퀴즈 →</a><a class="hero-cta" href="#cats">기록 보기 ↓</a></div>
+  <div class="hero-ctas"><a class="hero-cta main" href="#me">누구세요? ↓</a><a class="hero-cta" href="#numbers">지표 89개 ↓</a></div>
   <div class="hero-ticker">
     <span>Seoul · 2026</span>
     <span class="opt">현직 PD · 검수지표 · 물린 개미</span>
     <span>@pd_inspection</span>
   </div>
 </section>
+
+<!-- ME -->
+<section class="me" id="me" aria-label="소개와 검색">
+  <img src="/apple-touch-icon.png" alt="보리" width="72" height="72">
+  <div>
+    <p class="me-hi">낮에는 방송 PD, 퇴근하면 물린 개미</p>
+    <p>이유 없는 수익이 불편해서 주식 공부를 시작했습니다. 가르치는 사람은 아니고, 먼저 해보고 까보는 사람이에요. <a href="#story">긴 이야기 읽기 ↓</a></p>
+  </div>
+  <form class="find" role="search" onsubmit="return false">
+    <input id="q" type="search" placeholder="뭐가 궁금하세요? PER, 환율, 튤립…" aria-label="글 검색" autocomplete="off" enterkeyhint="search">
+    <ul id="qr" aria-live="polite"></ul>
+  </form>
+</section>
+<!-- /ME -->
+
+<!-- TOYS -->
+<section class="toys" id="toys" aria-label="직접 만져보는 것">
+  <h2>직접 만져보는 것</h2>
+  <ul>
+    <li><a href="/playlist/"><b>플레이리스트</b><span>지표 91곡, 멍때리면서 쭉 듣기</span></a></li>
+    <li><a href="/bakery/"><b>보리빵집 사장 해보기</b><span>손님이 줄면 PER은 어떻게 될까</span></a></li>
+    <li><a href="/indicators/"><b>코스피에 지표 켜보기</b><span>하나씩 켜서 맞은 자리, 속은 자리</span></a></li>
+    <li><a href="/indicators/play/"><b>지표랑 맞혀보기</b><span>한 달 뒤, 올랐을까 내렸을까</span></a></li>
+    <li><a href="https://kimbusae.com/dotcom-ai-fractal/"><b>닷컴 위의 AI</b><span>1999년 위에 지금을 겹쳐보기</span></a></li>
+  </ul>
+</section>
+<!-- /TOYS -->
 
 <!-- FEATURED: 맨 앞에 세우는 시리즈. 다른 걸 세우려면 이 구역만 바꾸면 됨 -->
 <section class="feat" id="indicators" aria-label="보조지표 35편">
@@ -184,6 +232,9 @@
       <li><a href="/blog/indicator-08-volume-profile/"><i>8</i><b>매물대</b><span>날짜 바꾸면 벽이 이사 간다</span></a></li>
       <li><a href="/blog/indicator-09-stochastic/"><i>9</i><b>스토캐스틱</b><span>1년에 스무 번 팔라고 한다</span></a></li>
       <li><a href="/blog/indicator-10-disparity/"><i>10</i><b>이격도</b><span>최고 찍고도 더 갔다</span></a></li>
+    </ol>
+    <details class="rest" open><summary>나머지 25개</summary>
+    <ol>
       <li><a href="/blog/indicator-11-obv/"><i>11</i><b>OBV</b><span>지수는 42.5% 빠졌는데</span></a></li>
       <li><a href="/blog/indicator-12-envelope/"><i>12</i><b>엔벨로프</b><span>99%였던 봉투가 45%로</span></a></li>
       <li><a href="/blog/indicator-13-pivot/"><i>13</i><b>피봇</b><span>어제 숫자 3개로 그리는 지도</span></a></li>
@@ -209,39 +260,127 @@
       <li><a href="/blog/indicator-33-heikin-ashi/"><i>33</i><b>하이킨아시</b><span>예쁜 만큼 가격은 가짜</span></a></li>
       <li><a href="/blog/indicator-34-three-line-break/"><i>34</i><b>삼선전환도</b><span>날짜를 버린 차트</span></a></li>
       <li><a href="/blog/indicator-35-vix/"><i>35</i><b>VIX</b><span>공포에 샀으면 어떻게 됐나</span></a></li>
-    </ol>
+    </ol></details>
     <a class="feat-all" href="/blog/indicator-guide-20261230/">뭐부터 볼지 모르겠으면 여기부터 →</a>
   </div>
 </section>
 <!-- /FEATURED -->
 
+<!-- NUMBERS -->
+<section class="feat story" id="numbers" aria-label="경제 지표와 주식 지표">
+  <div class="feat-box">
+    <h2>뉴스에 나오는 지표 54개, 외운 말이 맞나</h2>
+    <p>CPI, 환율, PER, 버핏지수. 쉬운 말로 풀고, 셀 수 있는 건 세어봤어요.</p>
+    <a class="feat-all" style="margin:0 0 22px" href="/blog/indicator-econ-stock-guide/">외운 말 vs 세어보니 →</a>
+    <details open><summary>금리와 물가 <b>8</b><span>월세, 영수증, 체온계</span></summary>
+    <ol>
+      <li><a href="/blog/econ-01-base-rate/"><b>기준금리</b><span>돈의 월세</span></a></li>
+      <li><a href="/blog/econ-02-us-10y/"><b>미국 10년물 금리</b><span>전 세계 돈값의 기준</span></a></li>
+      <li><a href="/blog/econ-03-yield-curve/"><b>장단기 금리차</b><span>경기침체 예언가</span></a></li>
+      <li><a href="/blog/econ-04-real-rate/"><b>실질금리</b><span>물가 빼고 남는 이자</span></a></li>
+      <li><a href="/blog/econ-05-cpi/"><b>소비자물가지수 CPI</b><span>장바구니 영수증</span></a></li>
+      <li><a href="/blog/econ-06-core-inflation/"><b>근원물가와 PCE</b><span>기름값 뺀 진짜 체온</span></a></li>
+      <li><a href="/blog/econ-07-ppi/"><b>생산자물가지수 PPI</b><span>공장 출고가</span></a></li>
+      <li><a href="/blog/econ-08-inflation-expectations/"><b>기대인플레이션</b><span>다들 그럴 거라 믿는 물가</span></a></li>
+    </ol></details>
+    <details><summary>경기와 일자리 <b>9</b><span>나라 매출부터 사장님 단톡방까지</span></summary>
+    <ol>
+      <li><a href="/blog/econ-09-gdp/"><b>국내총생산 GDP</b><span>나라의 1년 매출</span></a></li>
+      <li><a href="/blog/econ-10-unemployment/"><b>실업률과 삼의 법칙</b><span>일자리 체온계</span></a></li>
+      <li><a href="/blog/econ-11-nonfarm-payrolls/"><b>비농업 고용</b><span>한 달에 한 번 오는 폭탄</span></a></li>
+      <li><a href="/blog/econ-12-jobless-claims/"><b>신규 실업수당 청구</b><span>이번 주에 잘린 사람</span></a></li>
+      <li><a href="/blog/econ-13-jolts/"><b>구인건수 JOLTS</b><span>빈 의자 숫자</span></a></li>
+      <li><a href="/blog/econ-14-retail-sales/"><b>소매판매</b><span>카드 긁는 소리</span></a></li>
+      <li><a href="/blog/econ-15-consumer-sentiment/"><b>소비자심리지수</b><span>나라의 기분</span></a></li>
+      <li><a href="/blog/econ-16-pmi/"><b>구매관리자지수 PMI</b><span>사장님들 단톡방</span></a></li>
+      <li><a href="/blog/econ-17-housing-starts/"><b>주택착공과 주택담보대출 금리</b><span>경제의 카나리아</span></a></li>
+    </ol></details>
+    <details><summary>돈, 환율, 원자재 <b>7</b><span>달러와 기름과 금</span></summary>
+    <ol>
+      <li><a href="/blog/econ-18-m2/"><b>통화량 M2</b><span>세상에 풀린 돈</span></a></li>
+      <li><a href="/blog/econ-19-fed-balance-sheet/"><b>연준 대차대조표</b><span>중앙은행의 돈 수도꼭지</span></a></li>
+      <li><a href="/blog/econ-20-usd-krw/"><b>원·달러 환율</b><span>우리나라 주식의 거울</span></a></li>
+      <li><a href="/blog/econ-21-dollar-index/"><b>달러인덱스 DXY</b><span>달러의 인기투표</span></a></li>
+      <li><a href="/blog/econ-22-oil-price/"><b>국제유가</b><span>모든 물건의 재료</span></a></li>
+      <li><a href="/blog/econ-23-copper-gold/"><b>구리·금 비율</b><span>공장이냐 금고냐</span></a></li>
+      <li><a href="/blog/econ-24-high-yield-spread/"><b>하이일드 스프레드</b><span>불안한 회사의 웃돈</span></a></li>
+    </ol></details>
+    <details><summary>한국 살림 <b>4</b><span>수출, 가계부, 빚</span></summary>
+    <ol>
+      <li><a href="/blog/econ-25-korea-exports/"><b>한국 수출</b><span>세계 경제의 카나리아</span></a></li>
+      <li><a href="/blog/econ-26-current-account/"><b>경상수지</b><span>나라 가계부</span></a></li>
+      <li><a href="/blog/econ-27-household-debt/"><b>가계부채</b><span>우리 집 빚, 나라 단위로</span></a></li>
+      <li><a href="/blog/econ-28-leading-index/"><b>경기선행지수</b><span>반년 앞을 본다는 지표</span></a></li>
+    </ol></details>
+    <details><summary>비싼가, 싼가 <b>10</b><span>PER, PBR, 버핏지수</span></summary>
+    <ol>
+      <li><a href="/blog/stock-01-market-cap/"><b>시가총액</b><span>가게를 통째로 사는 값</span></a></li>
+      <li><a href="/blog/stock-02-eps/"><b>주당순이익 EPS</b><span>한 조각이 번 돈</span></a></li>
+      <li><a href="/blog/stock-03-per/"><b>주가수익비율 PER</b><span>본전 뽑는 햇수</span></a></li>
+      <li><a href="/blog/stock-04-forward-per/"><b>선행 PER</b><span>내년 이익으로 나눈 값</span></a></li>
+      <li><a href="/blog/stock-05-pbr/"><b>주가순자산비율 PBR</b><span>문 닫으면 받을 돈</span></a></li>
+      <li><a href="/blog/stock-07-psr/"><b>주가매출비율 PSR</b><span>아직 못 버는 회사 재는 자</span></a></li>
+      <li><a href="/blog/stock-08-peg/"><b>PEG</b><span>비싼 데는 이유가 있나</span></a></li>
+      <li><a href="/blog/stock-09-ev-ebitda/"><b>EV/EBITDA</b><span>빚까지 떠안고 사는 값</span></a></li>
+      <li><a href="/blog/stock-16-cape/"><b>CAPE (실러 PER)</b><span>10년 평균으로 재는 PER</span></a></li>
+      <li><a href="/blog/stock-17-buffett-indicator/"><b>버핏지수</b><span>나라 크기 대비 주식값</span></a></li>
+    </ol></details>
+    <details><summary>회사 체력과 배당 <b>7</b><span>영업이익률, 빚, 현금</span></summary>
+    <ol>
+      <li><a href="/blog/stock-06-roe/"><b>자기자본이익률 ROE</b><span>내 돈으로 얼마 벌었나</span></a></li>
+      <li><a href="/blog/stock-10-operating-margin/"><b>영업이익률</b><span>빵 하나 팔아 남는 돈</span></a></li>
+      <li><a href="/blog/stock-11-debt-ratio/"><b>부채비율</b><span>내 돈 대비 빌린 돈</span></a></li>
+      <li><a href="/blog/stock-12-interest-coverage/"><b>유동비율과 이자보상배율</b><span>이번 달 카드값 낼 수 있나</span></a></li>
+      <li><a href="/blog/stock-13-free-cash-flow/"><b>잉여현금흐름 FCF</b><span>통장에 진짜 남은 돈</span></a></li>
+      <li><a href="/blog/stock-14-dividend-yield/"><b>배당수익률</b><span>주식이 주는 월세</span></a></li>
+      <li><a href="/blog/stock-15-payout-ratio/"><b>배당성향과 주주환원율</b><span>번 돈 중 얼마를 나눠주나</span></a></li>
+    </ol></details>
+    <details><summary>마음고생 <b>3</b><span>베타, 최대낙폭, 샤프지수</span></summary>
+    <ol>
+      <li><a href="/blog/stock-18-beta/"><b>베타</b><span>시장이 뛸 때 얼마나 같이 뛰나</span></a></li>
+      <li><a href="/blog/stock-19-max-drawdown/"><b>최대낙폭 MDD</b><span>제일 아팠던 순간</span></a></li>
+      <li><a href="/blog/stock-20-sharpe-ratio/"><b>샤프지수</b><span>마음고생 대비 수익</span></a></li>
+    </ol></details>
+    <details><summary>사람들의 돈 <b>6</b><span>빚투, 예탁금, 외국인</span></summary>
+    <ol>
+      <li><a href="/blog/stock-21-turnover/"><b>거래대금과 회전율</b><span>손님이 얼마나 드나드나</span></a></li>
+      <li><a href="/blog/stock-22-margin-debt/"><b>신용잔고</b><span>빚내서 산 주식의 총합</span></a></li>
+      <li><a href="/blog/stock-23-investor-deposits/"><b>투자자예탁금</b><span>주식 사려고 대기 중인 돈</span></a></li>
+      <li><a href="/blog/stock-24-short-interest/"><b>공매도 잔고</b><span>떨어지는 데 건 돈</span></a></li>
+      <li><a href="/blog/stock-25-earnings-surprise/"><b>어닝 서프라이즈</b><span>예상보다 잘 봤나</span></a></li>
+      <li><a href="/blog/stock-26-foreign-ownership/"><b>외국인 지분율</b><span>큰손이 들고 있는 몫</span></a></li>
+    </ol></details>
+  </div>
+</section>
+<!-- /NUMBERS -->
+
 <!-- CATEGORIES -->
 <section class="cats" id="cats" aria-label="카테고리">
   <div class="cats-grid">
-    <a class="cat" href="/stock/">
-      <span class="cat-name">주식</span>
-      <span class="cat-count">225편</span>
-      <ul><li>보조지표 35편 <b>36</b></li><li>2026 중간선거 <b>25</b></li><li>닷컴버블 검수 <b>12</b></li><li>시장 흐름 — 금리·물가·환율·섹터 <b>7</b></li><li>퀀트 <b>7</b></li><li>코스피·개미 <b>8</b></li><li>존버 멘탈 <b>4</b></li><li>트럼프 타임라인 <b>2</b></li><li>AI 대장주 뉴스 <b>3</b></li><li>주식 이야기 — 거품과 폭락 <b>25</b></li><li>주식 이야기 — 한국 증시 사건 <b>16</b></li><li>주식 이야기 — 사기와 가짜 <b>17</b></li><li>주식 이야기 — 주식에 미친 사람들 <b>20</b></li><li>주식 이야기 — 재밌는 주식 책 <b>17</b></li><li>주식 이야기 — 알아두면 웃긴 지식 <b>26</b></li></ul>
-      <span class="cat-new">최근 · 보조지표 35개, 뭐부터 봐야 하나 다 재보고 정리했다</span>
-    </a>
-    <a class="cat" href="/ai/">
-      <span class="cat-name">AI</span>
+    <div class="cat">
+      <a class="cat-name" href="/stock/">주식</a>
+      <span class="cat-count">280편</span>
+      <ul><li><a href="/stock/#g0">보조지표 35편 <b>36</b></a></li><li><a href="/stock/#g1">경제 지표 28편 <b>29</b></a></li><li><a href="/stock/#g2">주식 지표 26편 <b>26</b></a></li><li><a href="/stock/#g3">2026 중간선거 <b>25</b></a></li><li><a href="/stock/#g4">닷컴버블 검수 <b>12</b></a></li><li><a href="/stock/#g5">시장 흐름 — 금리·물가·환율·섹터 <b>7</b></a></li><li><a href="/stock/#g6">퀀트 <b>7</b></a></li><li><a href="/stock/#g7">코스피·개미 <b>8</b></a></li><li><a href="/stock/#g8">존버 멘탈 <b>4</b></a></li><li><a href="/stock/#g9">트럼프 타임라인 <b>2</b></a></li><li><a href="/stock/#g10">AI 대장주 뉴스 <b>3</b></a></li><li><a href="/stock/#g11">주식 이야기 — 거품과 폭락 <b>25</b></a></li><li><a href="/stock/#g12">주식 이야기 — 한국 증시 사건 <b>16</b></a></li><li><a href="/stock/#g13">주식 이야기 — 사기와 가짜 <b>17</b></a></li><li><a href="/stock/#g14">주식 이야기 — 주식에 미친 사람들 <b>20</b></a></li><li><a href="/stock/#g15">주식 이야기 — 재밌는 주식 책 <b>17</b></a></li><li><a href="/stock/#g16">주식 이야기 — 알아두면 웃긴 지식 <b>26</b></a></li></ul>
+      <span class="cat-new">최근 · <a href="/blog/indicator-econ-stock-guide/">뉴스에 나오는 경제·주식 지표 54개, 외운 말이 맞나 다 대봤다</a></span>
+    </div>
+    <div class="cat">
+      <a class="cat-name" href="/ai/">AI</a>
       <span class="cat-count">10편</span>
-      <ul><li>AI 써보기 <b>3</b></li><li>AI와 세상 <b>2</b></li><li>문서 70개를 창고로 <b>5</b></li></ul>
-      <span class="cat-new">최근 · 챗GPT가 제 컴퓨터를 지배했습니다 — 스카이다이브로 AI 셋을 한 줄에 굴려본 기록</span>
-    </a>
-    <a class="cat" href="/essay/">
-      <span class="cat-name">에세이·PD</span>
+      <ul><li><a href="/ai/#g0">AI 써보기 <b>3</b></a></li><li><a href="/ai/#g1">AI와 세상 <b>2</b></a></li><li><a href="/ai/#g2">문서 70개를 창고로 <b>5</b></a></li></ul>
+      <span class="cat-new">최근 · <a href="/blog/chatgpt-skydive-20261221/">챗GPT가 제 컴퓨터를 지배했습니다 — 스카이다이브로 AI 셋을 한 줄에 굴려본 기록</a></span>
+    </div>
+    <div class="cat">
+      <a class="cat-name" href="/essay/">에세이·PD</a>
       <span class="cat-count">50편</span>
-      <ul><li>PD 편집실 노트 <b>8</b></li><li>스레드 · PD 렌즈 <b>10</b></li><li>스레드 · 인스타와 브랜딩 <b>11</b></li><li>스레드 · 사람과 하루 <b>7</b></li><li>스레드 · AI랑 편집 <b>5</b></li><li>스레드 · 하이에크 <b>4</b></li><li>스레드 · 보리 <b>3</b></li><li>스레드 · 돈과 마음 <b>2</b></li></ul>
-      <span class="cat-new">최근 · 굿하트의 법칙 — 사장님 진짜 지표는 &quot;릴스 보고 왔어요&quot;</span>
-    </a>
-    <a class="cat" href="/reels/">
-      <span class="cat-name">릴스</span>
+      <ul><li><a href="/essay/#g0">PD 편집실 노트 <b>8</b></a></li><li><a href="/essay/#g1">스레드 · PD 렌즈 <b>10</b></a></li><li><a href="/essay/#g2">스레드 · 인스타와 브랜딩 <b>11</b></a></li><li><a href="/essay/#g3">스레드 · 사람과 하루 <b>7</b></a></li><li><a href="/essay/#g4">스레드 · AI랑 편집 <b>5</b></a></li><li><a href="/essay/#g5">스레드 · 하이에크 <b>4</b></a></li><li><a href="/essay/#g6">스레드 · 보리 <b>3</b></a></li><li><a href="/essay/#g7">스레드 · 돈과 마음 <b>2</b></a></li></ul>
+      <span class="cat-new">최근 · <a href="/threads/094/">굿하트의 법칙 — 사장님 진짜 지표는 &quot;릴스 보고 왔어요&quot;</a></span>
+    </div>
+    <div class="cat">
+      <a class="cat-name" href="/reels/">릴스</a>
       <span class="cat-count">96편 · 베스트 6편은 영상으로</span>
       <ul><li>큰손·수급 읽기 <b>11</b></li><li>차트 보는 법 <b>17</b></li><li>주식 개념 30초 <b>19</b></li><li>물려본 사람의 기준 <b>19</b></li><li>그날의 이슈 검수 <b>7</b></li><li>AI와 일 <b>14</b></li><li>검수지표 이야기 <b>3</b></li></ul>
-      <span class="cat-new">조회 1위 · 내일 금요일 3시 20분, 하이닉스에 5천억이 들어옴.</span>
-    </a>
+      <span class="cat-new">조회 1위 · <a href="/reels/">내일 금요일 3시 20분, 하이닉스에 5천억이 들어옴.</a></span>
+    </div>
   </div>
 </section>
 <!-- /CATEGORIES -->
@@ -418,47 +557,14 @@
   </article>
 
   <section class="more" id="posts">
-    <h2>글</h2>
+    <h2>최근 글</h2>
+    <p><a href="/blog/indicator-econ-stock-guide/">뉴스에 나오는 경제·주식 지표 54개, 외운 말이 맞나 다 대봤다</a> <span style="color:var(--muted);font-size:13px;">2026-12-31</span></p>
     <p><a href="/blog/indicator-guide-20261230/">보조지표 35개, 뭐부터 봐야 하나 다 재보고 정리했다</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-01-moving-average/">이동평균선, 뚫었다고 좋아했는데 열에 여섯은 도로 내려왔다 [보조지표 1편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-02-ma-ribbon/">그물망 차트, 선이 모이면 폭등한다던데 [보조지표 2편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-03-bollinger-bands/">볼린저밴드 95%, 진짜인지 6,646일을 세어봤습니다 [보조지표 3편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-04-rsi/">RSI 70이면 과매수라길래, 1월 5일에 팔았으면 어떻게 됐나 [보조지표 4편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-05-macd/">MACD 골든크로스는 왜 늘 한 발 늦을까 [보조지표 5편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-06-ichimoku/">일목균형표, 오늘 낀 구름은 한 달 전에 이미 그려졌다 [보조지표 6편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-07-volume/">거래량, 코스피가 9천 찍을 때 이미 반토막이었다 [보조지표 7편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-08-volume-profile/">매물대, 날짜를 바꾸면 벽이 이사를 간다 [보조지표 8편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-09-stochastic/">스토캐스틱, 1년에 스무 번 팔라고 하는 지표 [보조지표 9편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-10-disparity/">이격도 118.7, 2000년 이후 최고였는데 1,300포인트 더 올랐다 [보조지표 10편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-11-obv/">OBV, 지수는 42.5% 빠졌는데 이 선은 6월보다 높다 [보조지표 11편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-12-envelope/">엔벨로프, 2017년엔 99%였던 봉투가 올해는 45%였다 [보조지표 12편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-13-pivot/">피봇, 어제 숫자 3개로 오늘의 지도를 그린다 [보조지표 13편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-14-adr/">ADR, 지수는 신고가인데 내 계좌만 파란 이유 [보조지표 14편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-15-fear-greed/">공포탐욕지수, 탐욕일 때 도망갔으면 두 배를 놓쳤다 [보조지표 15편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-16-atr/">ATR, 내 종목은 하루에 얼마나 흔들리는 애인가 [보조지표 16편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-17-adx/">DMI·ADX, 추세가 있긴 한 건지부터 묻는 지표 [보조지표 17편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-18-cci/">CCI, 만든 사람이 노린 건 70~80%였는데 코스피는 55.6%였다 [보조지표 18편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-19-mfi/">MFI, 과열이라는데 코스피는 그 뒤에도 올랐다 [보조지표 19편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-20-parabolic-sar/">파라볼릭 SAR, 점이 넘어오면 끝이라는데 절반도 못 맞혔다 [보조지표 20편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-21-vwap/">VWAP, 오늘 산 사람들은 평균 얼마에 샀을까 [보조지표 21편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-22-keltner/">켈트너 채널, 2017년에도 2026년에도 안 찢어진 봉투 [보조지표 22편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-23-donchian/">돈치안 채널, 거북이들은 이걸로 신고가에 샀다 [보조지표 23편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-24-williams-r/">윌리엄스 %R, 스토캐스틱을 뒤집으면 이게 된다 [보조지표 24편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-25-momentum/">모멘텀, 오르던 게 더 오른다는 말은 어디까지 진짜일까 [보조지표 25편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-26-trix/">TRIX, 세 번 다림질한 선은 얼마나 늦을까 [보조지표 26편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-27-psychological-line/">투자심리선, 12일 중 며칠 올랐는지 세는 게 전부다 [보조지표 27편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-28-volume-ratio/">VR, 거래량 쪽에서 바닥이라고 했는데 바닥이 아니었다 [보조지표 28편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-29-chaikin/">차이킨 머니플로우, 하루 중 어디서 끝났는지가 거래량보다 솔직하다 [보조지표 29편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-30-supertrend/">슈퍼트렌드, 이름은 슈퍼인데 승률은 48.6% [보조지표 30편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-31-fibonacci/">피보나치 되돌림, 토끼 문제로 주가를 맞힐 수 있을까 [보조지표 31편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-32-aroon/">아룬, 신고가를 본 지 며칠 됐는지 세는 지표 [보조지표 32편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-33-heikin-ashi/">하이킨아시, 차트가 예뻐진 만큼 가격은 가짜다 [보조지표 33편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-34-three-line-break/">삼선전환도, 날짜를 버린 차트 [보조지표 34편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
-    <p><a href="/blog/indicator-35-vix/">VIX, 공포지수가 30을 넘었을 때 산 사람들은 어떻게 됐을까 [보조지표 35편]</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
     <p><a href="/blog/kospi-december-20261230/">12월 내내 그 난리를 쳤는데, 남은 건 −0.83%였다</a> <span style="color:var(--muted);font-size:13px;">2026-12-30</span></p>
     <p><a href="/blog/chatgpt-skydive-20261221/">챗GPT가 제 컴퓨터를 지배했습니다 — 스카이다이브로 AI 셋을 한 줄에 굴려본 기록</a> <span style="color:var(--muted);font-size:13px;">2026-12-21</span></p>
     <p><a href="/blog/kospi-rollercoaster-20261209/">오를 땐 남의 종목만 오르더니, 빠질 땐 내 종목까지 다 빠졌다</a> <span style="color:var(--muted);font-size:13px;">2026-12-09</span></p>
     <p><a href="/blog/trump-nvidia-stake-20261209/">트럼프가 엔비디아 주주가 되겠다고? 정부가 산 주식들, 평균 26% 빠졌다</a> <span style="color:var(--muted);font-size:13px;">2026-12-09</span></p>
+    <details><summary>지난 글 82편 더 보기</summary>
     <p><a href="/blog/claude-code-fork-howto-20261207/">창 새로 파지 마세요 — 클로드 코드 &#x27;포크&#x27;, 알려달라셔서 처음부터 다 깝니다</a> <span style="color:var(--muted);font-size:13px;">2026-12-07</span></p>
     <p><a href="/blog/claude-fork-gemini-20261204/">제미나이가 지 입으로 인정하더라고요 — 클로드냐 제미나이냐, 월 3만 원 쓰기 전에 보세요</a> <span style="color:var(--muted);font-size:13px;">2026-12-04</span></p>
     <p><a href="/blog/buffett-casino-rate-hike-20261202/">전설은 카지노라고 경고하고 떠났고, 다음 주엔 금리가 오른다</a> <span style="color:var(--muted);font-size:13px;">2026-12-02</span></p>
@@ -541,13 +647,7 @@
     <p><a href="/blog/post-20260817-01/">엔화, 싸다고 덥석 사면 안 되는 이유 — 오건영 단장 영상 정리</a> <span style="color:var(--muted);font-size:13px;">2026-08-17</span></p>
     <p><a href="/blog/post-20260814-01/">PPI도 순순히 나왔다 — CPI에 이어 물가 &#x27;두 번째 관문&#x27; 통과</a> <span style="color:var(--muted);font-size:13px;">2026-08-14</span></p>
     <p><a href="/blog/post-20260813-01/">CPI는 &quot;부합&quot;인데 전기세는 왜 더 오를까 — 숫자 뒤에서 산업을 읽는 법</a> <span style="color:var(--muted);font-size:13px;">2026-08-13</span></p>
-  </section>
-
-  <section class="more">
-    <h2>만든 것</h2>
-    <p><a href="/indicators/">코스피에 보조지표 켜보기</a> — 2026년 코스피에 지표를 하나씩 켜서, 맞은 자리와 속은 자리를 보는 차트</p>
-    <p><a href="/indicators/play/">보조지표 맞혀보기</a> — 한 달 뒤 올랐을까 내렸을까, 지표랑 붙어보는 문제 10개</p>
-    <p><a href="https://kimbusae.com/dotcom-ai-fractal/">닷컴 위의 AI</a> — 닷컴버블(1995–2002) 위에 AI 사이클을 겹쳐보는 나스닥 차트</p>
+    </details>
   </section>
 
   <footer>
@@ -667,6 +767,28 @@
   const src = cv.dataset.photo;
   if (src) { photo = new Image(); photo.onload = start; photo.onerror = () => { photo = null; start(); }; photo.src = src; }
   else start();
+})();
+</script>
+<button class="totop" type="button" aria-label="맨 위로">↑</button>
+<script id="homejs">
+(function () {
+  // 폰에서는 긴 목록을 접어둔다
+  if (matchMedia("(max-width:640px)").matches) document.querySelectorAll("details.rest").forEach(function (d) { d.open = false; });
+  var t = document.querySelector(".totop");
+  t.onclick = function () { scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  addEventListener("scroll", function () { t.classList.toggle("on", scrollY > innerHeight * 1.5); }, { passive: true });
+  // 검색: 처음 누를 때 목록을 받아온다
+  var q = document.getElementById("q"), r = document.getElementById("qr"), D = null, W = null;
+  function n(x) { return x.toLowerCase().replace(/\s+/g, ""); }
+  function get() { return W || (W = fetch("/search.json").then(function (x) { if (!x.ok) throw 0; return x.json(); }).then(function (x) { D = x.map(function (a) { return { a: a, t: n(a[0]), g: n(a[2] + a[3]) }; }); show(); }).catch(function () { W = null; r.innerHTML = '<li class="no">목록을 못 불러왔어요. 잠깐 뒤에 다시 해보세요.</li>'; })); }
+  function show() {
+    var w = q.value.trim().split(/\s+/).map(n).filter(Boolean); r.textContent = "";
+    if (!w.length || !D) return;
+    var h = D.map(function (d) { var v = 0; for (var i = 0; i < w.length; i++) { if (d.t.indexOf(w[i]) >= 0) v += 3; else if (d.g.indexOf(w[i]) >= 0) v += 1; else return null; } return { d: d.a, v: v }; }).filter(Boolean).sort(function (a, b) { return b.v - a.v; });
+    h.slice(0, 10).forEach(function (x) { var l = document.createElement("li"), a = document.createElement("a"), s = document.createElement("span"); a.href = x.d[1]; a.textContent = x.d[0]; s.textContent = x.d[2]; a.appendChild(s); l.appendChild(a); r.appendChild(l); });
+    var e = document.createElement("li"); e.className = "no"; if (!h.length) { e.textContent = "그 얘긴 아직 안 썼어요."; r.appendChild(e); } else if (h.length > 10) { e.textContent = "이거 말고 " + (h.length - 10) + "개 더 있어요. 단어를 하나 더 붙여보세요."; r.appendChild(e); }
+  }
+  q.onfocus = get; q.oninput = function () { D ? show() : get(); };
 })();
 </script>
 </body>
