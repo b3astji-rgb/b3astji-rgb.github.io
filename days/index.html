@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이런 날, 다음엔 어떻게 됐을까 | 김부새 · 검수지표</title>
+<meta name="description" content="코스피가 3% 빠진 다음 날은 올랐을까요? 조건을 고르면 과거에 몇 번 있었고 그 뒤에 어떻게 됐는지 세어줍니다.">
+<meta name="author" content="김부새">
+<link rel="canonical" href="https://kimbusae.com/days/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이런 날, 다음엔 어떻게 됐을까">
+<meta property="og:description" content="코스피가 3% 빠진 다음 날은 올랐을까요? 눌러보면 세어드려요.">
+<meta property="og:url" content="https://kimbusae.com/days/">
+<meta property="og:image" content="https://kimbusae.com/favicon-192.png">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#1A1B1F;--fg:#F0EFEC;--muted:#A3A19B;--line:#2c2d33;--card:#222328;--accent:#28649E;--up:#e8675b;--dn:#6fa8dc;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.6;word-break:keep-all;-webkit-text-size-adjust:100%}
+a{color:#8fbde8}main{max-width:860px;margin:0 auto;padding:18px 16px 72px}
+.top{display:flex;justify-content:space-between;font-size:14px}.top a{color:var(--muted);text-decoration:none}
+h1{font-size:clamp(25px,5vw,38px);line-height:1.25;letter-spacing:-.03em;margin:22px 0 6px}
+.lead{margin:0 0 22px;color:#cfcdc8;font-size:16px;max-width:60ch}
+.ask{font-size:clamp(19px,4.4vw,27px);font-weight:700;letter-spacing:-.02em;line-height:2.1;margin:0}
+.ask .j{white-space:nowrap}
+select{font:inherit;color:var(--fg);background:var(--accent);border:0;border-radius:10px;padding:5px 34px 5px 12px;max-width:100%;cursor:pointer;appearance:none;-webkit-appearance:none;line-height:1.4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23F0EFEC' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+option,optgroup{font-size:16px;background:var(--card);color:var(--fg)}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+button{font:inherit;font-size:14px;font-weight:600;color:var(--fg);background:var(--card);border:1px solid #3a3c44;border-radius:999px;padding:9px 14px;min-height:42px;cursor:pointer}
+button:hover{border-color:#7fb0e0}button[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
+.big{margin:34px 0 4px;font-size:clamp(28px,7vw,46px);font-weight:800;letter-spacing:-.035em;line-height:1.2}
+.big small{display:block;font-size:16px;font-weight:500;letter-spacing:0;color:#cfcdc8;margin-top:6px}
+.cmp{margin:20px 0 0;display:grid;gap:10px}
+.cmp div{display:grid;grid-template-columns:66px minmax(0,1fr) 62px;gap:10px;align-items:center;font-size:15px}
+.cmp i{display:block;height:14px;background:#2c2d33;border-radius:4px;overflow:hidden}.cmp i u{display:block;height:100%;background:var(--up);border-radius:0 4px 4px 0}.cmp .b u{background:#85837d}
+.cmp b{text-align:right;font-variant-numeric:tabular-nums}
+.bori{display:flex;gap:12px;align-items:center;margin:22px 0 0}
+.bori img{width:52px;height:52px;border-radius:50%;flex:none}
+.bub{background:var(--card);border-radius:14px;padding:11px 15px;font-size:16px;font-weight:600;line-height:1.5}
+h2{font-size:19px;margin:42px 0 4px;letter-spacing:-.02em}
+.sub{margin:0 0 12px;color:var(--muted);font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#cfcdc8;margin:0 0 8px}.key span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;background:var(--c);vertical-align:-1px}.key .ln:before{height:0;border-top:2px solid #F0EFEC;background:none;border-radius:0;width:16px;vertical-align:4px}
+svg{display:block;width:100%;height:auto}svg text{font-family:inherit;fill:var(--muted);font-size:13px}
+.hit{fill:transparent;cursor:pointer}.hit:hover,.hit.on{fill:rgba(255,255,255,.07)}.hit:focus-visible{outline:2px solid #7fb0e0}
+.pick{min-height:46px;font-size:14px;color:#cfcdc8;margin:8px 0 0}
+.fx{border-top:1px solid var(--line);margin:0;font-size:15px}.fx div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.fx dt{color:#cfcdc8}.fx dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.fx small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}th{font-weight:500;color:var(--muted);font-size:13px;text-align:right;padding:6px 0;border-bottom:1px solid var(--line)}td{padding:9px 0;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}
+.up{color:var(--up)}.dn{color:var(--dn)}
+#more{margin-top:14px}
+.note{margin-top:40px;color:var(--muted);font-size:13px}.note p{margin:0 0 8px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid #7fb0e0;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<div class="top"><a href="/">← 김부새</a><a href="/indicators/">코스피에 지표 켜보기</a></div>
+<h1>이런 날, 다음엔 어떻게 됐을까</h1>
+<p class="lead">파란 칸을 바꿔보세요. 옛날에 똑같은 날이 몇 번 있었고, 그 뒤에 올랐는지 내렸는지 세어드려요.</p>
+<p class="ask"><span class="j"><select id="m" aria-label="지수"></select><span id="josa"></span></span> <select id="c" aria-label="어떤 날"></select> <span class="j"><select id="h" aria-label="얼마 뒤"></select> 엔?</span></p>
+<div class="pre" id="p" role="group" aria-label="기간"></div>
+
+<div id="out" aria-live="polite">
+<p class="big" id="big"></p>
+<div class="cmp" id="cmp"></div>
+<div class="bori"><img src="/favicon-192.png" alt="보리"><div class="bub" id="say"></div></div>
+</div>
+
+<h2>얼마나 움직였나</h2>
+<p class="sub" id="hs"></p>
+<div class="key"><span style="--c:var(--up)">오름</span><span style="--c:var(--dn)">내림</span><span class="ln">아무 날이나 골랐을 때</span></div>
+<div id="hist"></div>
+<p class="pick" id="pick" aria-live="polite"></p>
+<dl class="fx" id="fx"></dl>
+
+<h2>언제 많았나</h2>
+<p class="sub" id="ys"></p>
+<div id="yr"></div>
+
+<h2>날짜로 보기</h2>
+<table><thead><tr><th>그날</th><th>그날 등락</th><th id="th"></th></tr></thead><tbody id="tb"></tbody></table>
+<button type="button" id="more"></button>
+
+<div class="note" id="note"></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+var M={kospi:["코스피","가"],kosdaq:["코스닥","이"],sp500:["S&P500","이"],nasdaq:["나스닥","이"]};
+var C=[["빠진 날",[["d3","하루 3% 넘게 빠진 날"],["d5","하루 5% 넘게 빠진 날"],["dn3","3일 연속 내린 날"],["dn5","5일 연속 내린 날"],["lo","1년 중 제일 싼 날"],["bear","꼭대기에서 20% 빠진 날"]]],
+["오른 날",[["u3","하루 3% 넘게 오른 날"],["u5","하루 5% 넘게 오른 날"],["up3","3일 연속 오른 날"],["up5","5일 연속 오른 날"],["hi","1년 중 제일 비싼 날"]]],
+["지표가 말한 날",[["r30","RSI 30 밑으로 간 날"],["r70","RSI 70 위로 간 날"],["gc","골든크로스 난 날"],["dc","데드크로스 난 날"]]],
+["달력",[["me","그달 마지막 거래일"]]]];
+var X={bear:"역대 최고 종가에서 처음으로 20% 넘게 내려온 날이에요. 최고가를 다시 넘어야 다음 번을 세요.",lo:"그날까지 250거래일 종가 중에 제일 낮은 날이에요.",hi:"그날까지 250거래일 종가 중에 제일 높은 날이에요.",r30:"14일 RSI가 30 밑으로 내려간 첫날이에요.",r70:"14일 RSI가 70 위로 올라간 첫날이에요.",gc:"20일 평균선이 60일 평균선을 뚫고 올라간 날이에요.",dc:"20일 평균선이 60일 평균선 밑으로 내려간 날이에요.",dn3:"3일째 되는 날만 세요. 4일, 5일로 이어져도 한 번이에요.",up3:"3일째 되는 날만 세요. 4일, 5일로 이어져도 한 번이에요.",dn5:"5일째 되는 날만 세요.",up5:"5일째 되는 날만 세요."};
+var H=[["다음 날",1,1],["일주일 뒤",5,2],["한 달 뒤",20,4],["석 달 뒤",60,8],["1년 뒤",250,15]],P={all:"전부",2000:"2000년부터",2010:"2010년부터"},NB=8;
+var z={m:"kospi",c:"d3",h:0,p:"all"},all=false,sel=-1;
+var pc=function(x){return x.toFixed(1)+"%"},sg=function(x){return(x>0?"+":x<0?"−":"")+Math.abs(x).toFixed(2)+"%"},dt=function(s){return s.replace(/-/g,".")},cl=function(x){return x>0?"up":x<0?"dn":""},N=function(x){return x.toLocaleString()};
+function med(v){v=v.slice().sort(function(a,b){return a-b});var n=v.length;return n?(v[n>>1]+v[(n-1)>>1])/2:0}
+function slot(x,w){var k=Math.min(Math.floor(Math.abs(x)/w+1e-9),NB-1);return x>0?NB+k:NB-1-k}
+function name(){var r="";C.forEach(function(g){g[1].forEach(function(x){if(x[0]===z.c)r=x[1]})});return r}
+function calc(){
+  var D=DAYS[z.m],w=H[z.h][2],from=z.p==="all"?"0":z.p,b=D.base[z.p][z.h];
+  var ev=D.ev[z.c].filter(function(e){return e[0]>=from}),ok=ev.filter(function(e){return e[3+z.h]!==null}),v=ok.map(function(e){return e[3+z.h]});
+  var up=v.filter(function(x){return x>0}).length,last=-1e9,ne=0;
+  ok.forEach(function(e){if(e[1]-last>=H[z.h][1]){ne++;last=e[1]}});
+  var h=Array(2*NB).fill(0);v.forEach(function(x){h[slot(x,w)]++});
+  var p=v.length?up/v.length*100:0,q=b.up/b.n*100;
+  return{D:D,b:b,ev:ev,ok:ok,v:v,n:v.length,up:up,p:p,q:q,ne:ne,h:h,w:w,med:med(v),abs:med(v.map(Math.abs)),se:ne?Math.sqrt(q*(100-q)/ne):99}}
+function say(o){
+  var d=o.p-o.q,s;
+  if(!o.n)return"아직 한 번도 없었어요.";
+  if(o.ne<10)return"겹치는 때를 한 번으로 치면 "+o.ne+"번뿐이에요. 이걸로는 아무 말도 못 해요.";
+  if(Math.abs(d)<2*o.se)s="오를지 내릴지는 평소랑 다르다고 말하기 어려워요.";
+  else s="평소보다 "+(d>0?"오른":"내린")+" 때가 많았어요. 옛날엔 그랬다는 거지, 다음에도 그런다는 말은 아니에요.";
+  var r=o.abs/o.b.abs;
+  if(r>=1.4)s+=" 대신 움직이는 폭이 평소의 "+r.toFixed(1)+"배예요.";
+  return s}
+function hist(o){
+  var W=$("hist").clientWidth||680,T=26,B=190,L=6,bw=(W-2*L)/(2*NB),bs=o.b.h.map(function(x){return x/o.b.n*100}),es=o.h.map(function(x){return o.n?x/o.n*100:0}),mx=Math.max.apply(0,bs.concat(es))*1.05||1,Y=function(v){return B-(B-T)*v/mx},s="";
+  es.forEach(function(v,i){var x=L+i*bw;if(v){var y=Math.min(Y(v),B-2),r=Math.min(4,B-y);s+='<path d="M'+(x+1)+" "+B+"V"+(y+r)+"q0 "+-r+" "+r+" "+-r+"H"+(x+bw-1-r)+"q"+r+" 0 "+r+" "+r+"V"+B+'z" fill="var(--'+(i<NB?"dn":"up")+')"/>'}});
+  var d="M"+L+" "+B;bs.forEach(function(v,i){d+="V"+Y(v).toFixed(1)+"H"+(L+(i+1)*bw)});s+='<path d="'+d+"V"+B+'" fill="none" stroke="#F0EFEC" stroke-width="2" stroke-opacity=".8"/>';
+  s+='<line x1="'+L+'" x2="'+(W-L)+'" y1="'+B+'" y2="'+B+'" stroke="#4a4d57"/>';
+  for(var k=-6;k<=6;k+=W<520?3:2){s+='<text x="'+(L+(NB+k)*bw)+'" y="'+(B+22)+'" text-anchor="middle">'+(k>0?"+":k<0?"−":"")+Math.abs(k*o.w)+"%</text>"}
+  es.forEach(function(v,i){s+='<rect class="hit'+(i===sel?" on":"")+'" data-i="'+i+'" tabindex="0" role="button" aria-label="'+rg(i,o.w)+" "+o.h[i]+'번" x="'+(L+i*bw)+'" y="'+(T-16)+'" width="'+bw+'" height="'+(B-T+16)+'"/>'});
+  $("hist").innerHTML='<svg viewBox="0 0 '+W+' 220" role="group" aria-label="등락률 분포">'+s+"</svg>";
+  [].forEach.call($("hist").querySelectorAll(".hit"),function(r){var i=+r.dataset.i;r.onmouseenter=function(){pick(o,i)};r.onclick=r.onfocus=function(){sel=i;pick(o,i)}});
+  if(sel<0)$("pick").textContent="막대를 누르면 그때가 언제였는지 나와요.";else pick(o,sel)}
+function rg(i,w){var k=i<NB?NB-1-i:i-NB,s=i<NB?"내림":"오름";return k===NB-1?k*w+"% 넘게 "+s:k*w+"~"+(k+1)*w+"% "+s}
+function pick(o,i){[].forEach.call($("hist").querySelectorAll(".hit"),function(r){r.classList.toggle("on",+r.dataset.i===i)});
+  var e=o.ok.filter(function(e){return slot(e[3+z.h],o.w)===i}).reverse();
+  $("pick").textContent=rg(i,o.w)+": "+o.h[i]+"번 ("+pc(o.n?o.h[i]/o.n*100:0)+", 평소 "+pc(o.b.h[i]/o.b.n*100)+")"+(e.length?" · "+e.slice(0,5).map(function(x){return dt(x[0])}).join(", ")+(e.length>5?" 등":""):"")}
+function years(o){
+  var a=+(z.p==="all"?o.D.from.slice(0,4):z.p),b=+o.D.to.slice(0,4),c={},W=$("yr").clientWidth||680,B=110,T=22,n=b-a+1,bw=W/n,s="",mx=1,my=b;
+  o.ev.forEach(function(e){var y=+e[0].slice(0,4);c[y]=(c[y]||0)+1});for(var y=a;y<=b;y++)if((c[y]||0)>mx){mx=c[y];my=y}
+  for(y=a;y<=b;y++){var v=c[y]||0,x=(y-a)*bw,g=bw>6?1:.4;if(v)s+='<rect x="'+(x+g)+'" y="'+(B-(B-T)*v/mx)+'" width="'+(bw-2*g)+'" height="'+(B-T)*v/mx+'" rx="'+Math.min(3,bw/5)+'" fill="'+(y===my?"#5b9bd8":"#5a5d68")+'"/>';s+='<rect x="'+x+'" y="0" width="'+bw+'" height="'+B+'" fill="transparent"><title>'+y+"년 "+v+"번</title></rect>"}
+  s+='<line x1="0" x2="'+W+'" y1="'+B+'" y2="'+B+'" stroke="#4a4d57"/><text x="0" y="'+(B+20)+'">'+a+'</text><text x="'+W+'" y="'+(B+20)+'" text-anchor="end">'+b+"</text>";
+  $("yr").innerHTML='<svg viewBox="0 0 '+W+' 134" role="img" aria-label="연도별 횟수, '+my+"년이 "+mx+'번으로 제일 많음">'+s+"</svg>";
+  var tie=Object.keys(c).filter(function(k){return c[k]===mx}).length;
+  $("ys").textContent=!o.ev.length?"":tie>1?"제일 많았던 해가 "+mx+"번이에요. 그런 해가 "+tie+"번 있었어요.":my+"년에 "+mx+"번으로 제일 많았어요."}
+function draw(){
+  var o=calc(),h=H[z.h][0],k=M[z.m][0];
+  $("josa").textContent=" "+M[z.m][1];
+  $("big").innerHTML=o.n?N(o.n)+"번 중 "+N(o.up)+"번 올랐어요<small>"+k+" · "+name()+" · "+h+" 종가 기준"+(o.ev.length>o.n?" · 아직 안 지난 "+(o.ev.length-o.n)+"번은 뺐어요":"")+"</small>":"그런 날이 없었어요";
+  $("cmp").innerHTML=o.n?[["그날 뒤",o.p,""],["평소",o.q,"b"]].map(function(x){return'<div class="'+x[2]+'"><span>'+x[0]+'</span><i><u style="width:'+x[1]+'%"></u></i><b>'+pc(x[1])+"</b></div>"}).join(""):"";
+  $("say").textContent=say(o);
+  $("hs").textContent=h+"까지 몇 % 움직였는지 나눠봤어요. 막대가 높을수록 자주 있던 일이에요.";
+  hist(o);years(o);
+  var s=o.ok.slice().sort(function(a,b){return a[3+z.h]-b[3+z.h]}),w=s[0],g=s[s.length-1];
+  $("fx").innerHTML=o.n?[["줄 세우면 딱 가운데",sg(o.med),"평소 "+sg(o.b.med)],["보통 움직인 폭 (위아래 상관없이)",o.abs.toFixed(2)+"%","평소 "+o.b.abs.toFixed(2)+"%"],["제일 많이 올랐을 때",sg(g[3+z.h]),dt(g[0])],["제일 많이 내렸을 때",sg(w[3+z.h]),dt(w[0])]].map(function(x){return"<div><dt>"+x[0]+"</dt><dd>"+x[1]+"<small>"+x[2]+"</small></dd></div>"}).join(""):"";
+  $("th").textContent=h;var r=o.ev.slice().reverse(),q=all?r:r.slice(0,8);
+  $("tb").innerHTML=q.map(function(e){var x=e[3+z.h];return"<tr><td>"+dt(e[0])+'</td><td class="'+cl(e[2])+'">'+sg(e[2])+'</td><td class="'+(x===null?"":cl(x))+'">'+(x===null?"아직":sg(x))+"</td></tr>"}).join("");
+  $("more").hidden=r.length<=8;$("more").textContent=all?"접기":N(r.length)+"번 전부 보기";
+  $("note").innerHTML="<p>"+(X[z.c]?X[z.c]+" ":"")+k+" "+dt(o.D.from)+"~"+dt(o.D.to)+" 하루 종가로 셌어요. 일주일은 5거래일, 한 달은 20거래일, 석 달은 60거래일, 1년은 250거래일로 쳤어요. ‘평소’는 같은 기간에 아무 날이나 골랐을 때예요.</p><p>보리는 며칠 사이에 몰린 날을 한 번으로 묶고 나서, 우연으로 볼 만한 차이인지 따져요. 그래도 조건이 여러 개라 몇 개는 우연히 달라 보일 수 있어요.</p><p>옛날에 이랬다는 기록이에요. 사라, 팔라는 얘기가 아니고 다음에도 이렇게 된다는 뜻도 아니에요. 시세 출처: 네이버 금융, 야후 파이낸스.</p>";
+  [].forEach.call($("p").children,function(b){b.setAttribute("aria-pressed",b.dataset.p===z.p)});
+  try{history.replaceState(null,"","#"+[z.m,z.c,z.h,z.p].join("."))}catch(e){}}
+var want;
+function go(){all=false;sel=-1;var m=want=z.m;if(window.DAYS&&DAYS[m])return draw();
+  $("say").textContent="세는 중이에요.";var s=document.createElement("script");s.src="data/"+m+".js?v=20261230";s.onload=function(){if(want===m)draw()};s.onerror=function(){s.remove();$("say").textContent="숫자를 못 불러왔어요. 다시 골라보세요."};document.head.appendChild(s)}
+Object.keys(M).forEach(function(k){$("m").add(new Option(M[k][0],k))});
+C.forEach(function(g){var o=document.createElement("optgroup");o.label=g[0];g[1].forEach(function(x){o.appendChild(new Option(x[1],x[0]))});$("c").appendChild(o)});
+H.forEach(function(x,i){$("h").add(new Option(x[0],i))});
+["all","2000","2010"].forEach(function(k){var b=document.createElement("button");b.type="button";b.dataset.p=k;b.textContent=P[k];b.onclick=function(){z.p=k;go()};$("p").appendChild(b)});
+(function(){var a=location.hash.slice(1).split(".");if(M[a[0]]&&H[a[2]]&&P[a[3]]&&$("c").querySelector('[value="'+a[1]+'"]'))z={m:a[0],c:a[1],h:+a[2],p:a[3]}})();
+["m","c","h"].forEach(function(k){$(k).value=z[k];$(k).onchange=function(){z[k]=k==="h"?+this.value:this.value;go()}});
+$("more").onclick=function(){all=!all;draw()};
+var rw=innerWidth;onresize=function(){if(innerWidth!==rw){rw=innerWidth;if(window.DAYS&&DAYS[z.m])draw()}};
+go();
+</script>
+</body></html>
