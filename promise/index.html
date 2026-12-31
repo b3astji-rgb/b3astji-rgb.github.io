@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>새해 다짐 어플, 복붙해서 직접 만들기 | 김부새 · 검수지표</title>
+<meta name="description" content="문장 하나 복사해서 AI한테 붙여넣으면 다짐 어플이 나옵니다. 코딩 몰라도 됩니다.">
+<meta name="author" content="김부새"><link rel="canonical" href="https://kimbusae.com/promise/">
+<meta property="og:type" content="website"><meta property="og:title" content="새해 다짐 어플, 직접 만들어보세요"><meta property="og:description" content="복사해서 AI한테 붙여넣으면 됩니다. 코딩 몰라도 돼요."><meta property="og:url" content="https://kimbusae.com/promise/"><meta property="og:image" content="https://kimbusae.com/favicon-192.png"><meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/favicon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<style>
+:root{--bg:#1A1B1F;--fg:#F0EFEC;--mu:#A9A7A1;--ln:#33353c;--cd:#24262c;--ac:#28649E;--hi:#8fbde8;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+a{color:var(--hi)}main{max-width:1000px;margin:0 auto;padding:18px 18px 80px}.top{font-size:14px}.top a{color:var(--mu);text-decoration:none}
+h1,h2{font-family:"Gowun Batang",serif;letter-spacing:-.03em;line-height:1.3;text-wrap:balance}h1{font-size:clamp(34px,6vw,54px);margin:34px 0 14px}h2{font-size:27px;margin:0 0 10px}p{margin:0 0 14px}.mu{color:var(--mu);font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:center}
+.ph{border:9px solid #0c0d10;border-radius:38px;overflow:hidden;background:var(--bg);height:640px;box-shadow:0 0 0 1px #4a4d57}.ph iframe{border:0;width:100%;height:100%;display:block}
+.cap{text-align:center;margin:12px 0 0}
+button,.btn{font:inherit;font-weight:700;color:#fff;background:var(--ac);border:0;border-radius:12px;min-height:54px;padding:0 24px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+section{margin-top:72px;max-width:680px}
+.box{background:var(--cd);border:1px solid var(--ln);border-radius:14px;overflow:hidden;margin-top:18px}.box pre{margin:0;padding:18px;max-height:380px;overflow:auto;white-space:pre-wrap;font:15px/1.7 inherit;font-family:inherit}.box div{padding:14px;border-top:1px solid var(--ln)}.box button{width:100%;justify-content:center}
+ol{margin:0;padding-left:1.3em}li{margin:0 0 10px;padding-left:4px}
+dl{margin:18px 0 0}dl div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:13px 0;border-top:1px solid var(--ln)}dt{font-weight:800;color:var(--hi)}dd{margin:0}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr);gap:30px}.ph{max-width:340px;margin:0 auto}h1{margin-top:24px}section{margin-top:56px}}
+</style></head><body><main>
+<div class="top"><a href="/">← 김부새</a></div>
+<div class="hero"><div><h1>새해니까, 우리 다짐 어플 만들어볼까요?</h1>
+<p>새해 다짐은 늘 작심삼일이잖아요. 그래서 열 때마다 "잘 지키고 있나요?" 하고 묻고, 내가 얼마나 지켰는지 숫자로 보여주는 어플을 만들었어요.</p>
+<p>AI한테 말로 시켜서요. 여러분도 됩니다.</p><a class="btn" href="#copy">나도 만들기</a></div>
+<div><div class="ph"><iframe src="app/?demo=1" title="김부새가 만든 다짐 어플 예시"></iframe></div><p class="mu cap">눌러보세요. 예시라 저장은 안 돼요.</p></div></div>
+<section id="copy"><h2>복사해서 붙여넣으세요</h2><p>챗GPT, 클로드, 제미나이. 쓰던 거 아무거나요.</p>
+<div class="box"><pre id="t" tabindex="0">새해 다짐을 지키게 도와주는 어플을 만들어줘. 나는 코딩을 전혀 몰라. 어려운 말은 빼고, 네가 알아서 끝까지 만들어줘.
+
+[어플 이름]
+우리의 다짐
+
+[열 때마다]
+- 화면 가득 &quot;잘 지키고 있나요?&quot;가 먼저 뜬다.
+- 그 밑에 내가 적은 다짐이 전부 보인다.
+- 버튼을 누르면 오늘 체크하는 화면으로 간다.
+
+[다짐은 세 종류]
+- 매일 할 것
+- 3개월 안에 이룰 것
+- 6개월 안에 이룰 것
+
+[체크]
+- 다짐마다 옆에 큰 네모 칸이 있고, 오늘 했으면 누른다. 다시 누르면 취소된다.
+- 오늘 것만 체크할 수 있다. 지난 날은 못 고친다.
+- 다짐 밑에 작은 칸이 하루에 하나씩 쌓여서, 한 날과 빼먹은 날이 한눈에 보인다.
+
+[내 의지치]
+- 맨 위에 큰 숫자로 몇 %인지 보여준다.
+- 계산: 채운 칸 ÷ 채웠어야 할 칸 × 100.
+- 최근 3개월과 최근 6개월을 버튼으로 바꿔 볼 수 있다.
+- 오늘 칸은 체크하기 전까지 계산에 넣지 않는다.
+- 다짐을 적기 전 날짜는 계산에 넣지 않는다.
+
+[규칙]
+- 한번 적은 다짐은 고칠 수 없다. 추가와 삭제만 된다.
+- 다짐을 지워도 지난 기록은 의지치에 남는다. 못 지킨 것만 지워서 점수를 올리면 안 되니까.
+
+[만드는 방법]
+- 파일 하나(index.html)로 만들어줘. 설치, 가입, 서버 없이 열면 바로 되게.
+- 기록은 내 기기에 저장하고, 껐다 켜도 남아 있게. 날짜는 내가 있는 곳 시간으로.
+- 기록을 파일로 받아두고 다시 불러오는 버튼도 넣어줘.
+- 휴대폰 화면에 맞추고, 글자와 버튼은 크게.
+- 색은 어두운 회색 바탕에 흰 글씨, 누르는 곳은 파란색.
+
+다 만들면 내가 휴대폰에서 쓰려면 뭘 눌러야 하는지 순서대로 알려줘.</pre><div><button id="c">문장 전체 복사하기</button></div></div><p class="mu" id="m" role="status" style="margin-top:10px"></p></section>
+<section><h2>똑같이 말고, 내 걸로</h2><ol><li>위 문장을 그대로 붙여넣는다.</li><li>나온 걸 열어보고, 마음에 안 드는 걸 말로 한다. "글씨 더 크게." "의지치 말고 강아지가 자라게 해줘."</li><li>될 때까지 계속 시킨다. 코드는 안 봐도 된다.</li></ol>
+<p class="mu">AI마다, 할 때마다 조금씩 다르게 나와요. 안 되는 게 있으면 "이거 안 돼" 하고 화면을 찍어서 보여주세요. </p><p>휴대폰에서 쓰려면 어플을 올려둘 인터넷 주소가 하나 필요해요. 여기서 무료 가입을 한 번 해야 할 수 있어요. 순서는 AI가 알려줍니다. 막히면 "휴대폰에서 열리게 해줘, 하나씩 알려줘"라고 하세요.</p></section>
+<section><h2>이런 말, 몰라도 됩니다</h2><p>AI 얘기만 나오면 튀어나오는 네 단어예요. 이 어플 만드는 데는 하나도 몰라도 돼요. 궁금한 분만요.</p>
+<dl><div><dt>API</dt><dd>프로그램끼리 부탁하는 주문 창구. 날씨 어플이 "오늘 날씨 줘" 하는 곳이에요.</dd></div><div><dt>MCP</dt><dd>AI에 다른 프로그램을 꽂는 콘센트 규격. 모양이 같으니 캘린더든 메모장이든 꽂혀요.</dd></div><div><dt>RAG</dt><dd>오픈북 시험. AI가 답하기 전에 내 자료부터 찾아보고 답해요.</dd></div><div><dt>하네스</dt><dd>AI의 작업장. 도구랑 규칙을 챙겨줘서 일을 끝까지 하게 해요.</dd></div></dl></section>
+</main><script>
+document.querySelector('#c').onclick=async()=>{const t=document.querySelector('#t'),m=document.querySelector('#m');let ok=true;try{await navigator.clipboard.writeText(t.textContent)}catch(e){const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}m.textContent=ok?'복사됐어요. 이제 AI한테 가서 붙여넣으면 돼요.':'복사가 막혔어요. 글자를 길게 눌러서 직접 복사해 주세요.'}
+</script></body></html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우리의 다짐 | 김부새</title>
+<meta name="description" content="매일 할 것, 3개월, 6개월 안에 이룰 것. 오늘 했는지만 체크하면 내 의지치가 숫자로 나옵니다.">
+<meta name="theme-color" content="#1A1B1F">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="다짐"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="favicon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&display=swap">
+<style>
+:root{--bg:#1A1B1F;--fg:#F0EFEC;--mu:#A9A7A1;--ln:#33353c;--cd:#24262c;--ac:#28649E;--hi:#8fbde8;--rd:#ef7368;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px 120px}
+h1,.q{font-family:"Gowun Batang",serif;font-weight:700;letter-spacing:-.03em;line-height:1.3;text-wrap:balance}
+h1{font-size:19px;margin:0}h2{font-size:18px;margin:0;letter-spacing:-.02em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;min-height:44px;border-radius:10px;padding:0 14px;font-weight:600;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:baseline;color:var(--mu)}.top h1{color:var(--fg)}
+.will{padding:26px 0 24px;border-bottom:1px solid var(--ln)}
+.wr{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.seg{display:flex;background:var(--cd);border-radius:12px;padding:3px}.seg button{min-height:44px;padding:0 13px;font-size:14px;color:var(--mu)}.seg [aria-pressed=true]{background:var(--ac);color:#fff}
+.big{font-size:76px;font-weight:800;line-height:1.05;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin-top:10px}.big small{font-size:30px;letter-spacing:0;margin-left:3px}
+.bar{height:8px;border-radius:4px;background:var(--cd);margin:12px 0 10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:4px;transition:width .35s}
+.mu{color:var(--mu);font-size:14px;margin:0}
+section{padding-top:30px}.sh{display:flex;justify-content:space-between;align-items:center}
+.sh button{color:var(--hi);margin-right:-14px}
+.g{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:0 12px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.ck{width:52px;height:52px;padding:0;border:2px solid #6d7079;border-radius:12px;display:grid;place-items:center}
+.ck svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .22s}
+.ck[aria-pressed=true]{background:var(--ac);border-color:var(--ac)}.ck[aria-pressed=true] svg{stroke-dashoffset:0}
+.nm{font-weight:650;font-size:17px;line-height:1.4;align-self:center}.nm span{display:block;font-weight:400;font-size:14px;color:var(--mu);font-variant-numeric:tabular-nums}
+.del{color:var(--mu);font-size:14px;font-weight:500;margin-right:-10px;padding:0 10px}
+.bx{grid-column:2/-1;display:grid;grid-template-rows:repeat(7,9px);grid-auto-flow:column;grid-auto-columns:9px;gap:2px;margin-top:10px;overflow:hidden}
+.bx i{border-radius:2px;background:#2b2d34}.bx .m{background:none;border:1px solid #5a5d66}.bx .d{background:#4b93d6}.bx .t{background:none;border:1.5px solid #fff}.bx .d.t{background:#4b93d6}
+.got{grid-column:2/-1;justify-self:start;color:var(--hi);font-size:14px;padding:0;margin-top:4px}
+.em{color:var(--mu);margin:8px 0 0;font-size:15px}
+details{margin-top:34px;border-top:1px solid var(--ln);padding-top:6px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--mu);font-weight:600}
+.old{padding:10px 0;border-bottom:1px solid var(--ln)}.old b{font-weight:600}
+.pri{background:var(--ac);color:#fff;width:100%;min-height:52px;font-size:17px}.sec{width:100%;color:var(--mu)}.bk button{background:var(--cd);margin:4px 6px 4px 0}
+dialog{border:0;color:var(--fg);background:var(--cd);width:min(100% - 32px,440px);border-radius:18px;padding:24px 20px 16px}dialog::backdrop{background:rgba(10,11,14,.72)}
+dialog .q{font-size:23px;margin:0 0 10px}dialog p{margin:0 0 16px}
+#hi{width:100%;max-width:none;height:100%;height:100dvh;max-height:none;border-radius:0;background:var(--bg);margin:0;padding:max(40px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
+#hi>div{max-width:480px;min-height:100%;margin:auto;display:flex;flex-direction:column}
+#hi .q{font-size:38px;margin:0 0 8px}#hi .plan{flex:1;padding:22px 0}#hi h2{font-size:15px;color:var(--mu);font-weight:600;margin:18px 0 4px}
+#hi li{display:flex;gap:10px;font-size:18px;padding:3px 0;line-height:1.45}#hi ul{list-style:none;margin:0;padding:0}#hi li i{flex:none;width:18px;height:18px;margin-top:4px;border:2px solid #6d7079;border-radius:5px}#hi li.d i{background:var(--ac);border-color:var(--ac)}
+fieldset{border:0;margin:0 0 14px;padding:0}.ty{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ty label{position:relative}.ty input{position:absolute;opacity:0;inset:0}.ty span{display:grid;place-items:center;min-height:48px;border:1px solid #555861;border-radius:10px;font-weight:600;font-size:15px}.ty :checked+span{background:var(--ac);border-color:var(--ac)}.ty :focus-visible+span{outline:3px solid var(--hi);outline-offset:2px}
+input[type=text]{width:100%;min-height:52px;font-size:17px;padding:0 14px;background:var(--bg);border:1px solid #6d7079;border-radius:10px;margin:4px 0 10px}
+.no{color:var(--rd);font-weight:700}#msg{color:var(--rd);min-height:1.5em;margin:8px 0 0;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<main>
+<div class="top"><h1>우리의 다짐</h1><span id="date"></span></div>
+<div class="will"><div class="wr"><h2>내 의지치</h2><div class="seg" role="group" aria-label="기간"><button data-w="3">최근 3개월</button><button data-w="6">최근 6개월</button></div></div>
+<div class="big" id="pct"></div><div class="bar"><i id="bar"></i></div><p id="say"></p><p class="mu" id="cnt"></p></div>
+<div id="list"></div>
+<details id="past" hidden><summary>지나온 다짐</summary><div id="olds"></div></details>
+<details class="bk"><summary>기록 보관</summary><p class="mu">기록은 이 기기에만 있어요. 폰을 바꾸거나 방문 기록을 지우면 사라지니, 가끔 파일로 받아두세요.</p><button id="out">파일로 받기</button><button id="in">파일에서 되살리기</button><input type="file" id="file" accept=".json,application/json" hidden></details>
+<p id="msg" role="status"></p>
+</main>
+<dialog id="hi" aria-labelledby="hq"><div><p class="q" id="hq"></p><p class="mu" id="hs"></p><div class="plan" id="hp"></div><button class="pri" id="go"></button></div></dialog>
+<dialog id="add" aria-labelledby="aq"><form method="dialog"><p class="q" id="aq">새 다짐</p><fieldset><legend class="mu">언제까지?</legend><div class="ty"><label><input type="radio" name="t" value="0"><span>매일</span></label><label><input type="radio" name="t" value="3"><span>3개월 안에</span></label><label><input type="radio" name="t" value="6"><span>6개월 안에</span></label></div></fieldset>
+<label class="mu" for="tx">무엇을?</label><input type="text" id="tx" maxlength="60" autocomplete="off" enterkeyhint="done"><p class="mu">한번 적으면 <span class="no">못 고쳐요.</span> 추가하고 지우는 것만 돼요.</p><button class="pri" id="save">이대로 다짐하기</button><button class="sec" type="button" data-x>취소</button></form></dialog>
+<dialog id="ask" aria-labelledby="kq"><p class="q" id="kq"></p><p id="kt"></p><button class="pri" id="ky"></button><button class="sec" data-x>그대로 두기</button></dialog>
+<script src="core.js"></script>
+<script>
+const $=s=>document.querySelector(s),C=Core,K='busae-promise-v1',TY=[[0,'매일 할 것'],[3,'3개월 안에 이룰 것'],[6,'6개월 안에 이룰 것']];
+const today=()=>C.key(window.__now||new Date()),md=k=>+k.slice(5,7)+'월 '+ +k.slice(8)+'일';
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const isDay=k=>typeof k==='string'&&/^\d{4}-\d\d-\d\d$/.test(k)&&C.add(k,0)===k;
+const clean=o=>{if(!o||!Array.isArray(o.goals))throw 0;return{win:o.win===6?6:3,goals:o.goals.map(g=>{if(!g||typeof g.name!=='string'||![0,3,6].includes(g.term)||!isDay(g.start)||(g.stop&&!isDay(g.stop)))throw 0;return{id:String(g.id),name:g.name.slice(0,60),term:g.term,start:g.start,stop:g.stop||null,got:!!g.got,checks:Object.fromEntries(Object.keys(g.checks||{}).filter(isDay).map(k=>[k,1]))}})}};
+let S={win:3,goals:[]},broken=false,seen=today();
+function load(){const r=localStorage.getItem(K);if(r)S=clean(JSON.parse(r))}
+const demo=new URLSearchParams(location.search).has('demo');
+if(demo){const t=today(),mk=(id,name,term,ago,f)=>{const start=C.add(t,-ago),checks={};for(let i=0;i<ago;i++)if(f(i))checks[C.add(start,i)]=1;return{id,name,term,start,stop:null,got:false,checks}};S.goals=[mk('a','산책 한 시간',0,17,i=>i%7!=3),mk('b','자기 전에 책 열 쪽',0,17,i=>i%5<2),mk('c','블로그 글 열두 편 쓰기',3,17,i=>i%2),mk('d','내 돈으로 여행 가기',6,17,i=>i%4)]}
+else try{load()}catch(e){broken=true}
+const msg=t=>$('#msg').textContent=t;
+function save(){if(demo)return;if(broken){msg('저장된 기록을 못 읽어서 덮어쓰지 않았어요. 받아둔 파일이 있으면 되살려 주세요.');return}try{localStorage.setItem(K,JSON.stringify(S));msg('')}catch(e){msg('이 브라우저에 저장이 안 돼요. 비공개 창인지 확인해 주세요.')}}
+const say=p=>p==null?'첫 칸을 채우면 숫자가 나와요.':p>=90?'이야… 사람 맞아요?':p>=70?'잘 끌고 가고 있어요.':p>=40?'반은 지켰어요. 반은 아직 남았고요.':p>=15?'이야… 쉽지 않네. 그래도 오늘 칸은 비어 있어요.':'괜찮아요. 오늘 한 칸이면 돼요.';
+function boxes(g,t){
+  const b=el('div','bx');b.setAttribute('role','img');const c=C.count(g,t),e=C.end(g);
+  let a=g.start,z=e||C.add(a,Math.max(27,C.num(t)-C.num(a)));if(!e&&C.num(z)-C.num(a)>181)a=C.add(z,-181);
+  b.setAttribute('aria-label',`지금까지 ${c.done}칸 채움`);
+  for(let d=a;d<=z;d=C.add(d,1)){const i=el('i');i.className=(g.checks[d]?'d':d<t?'m':'')+(d===t?' t':'');b.append(i)}return b}
+function row(g,t){
+  const r=el('div','g'),on=!!g.checks[t],k=el('button','ck');k.dataset.id=g.id;k.setAttribute('aria-pressed',on);k.setAttribute('aria-label',g.name+', 오늘 했어요');k.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
+  k.onclick=()=>{const n=today();if(n!==t){draw();return}if(g.checks[n])delete g.checks[n];else g.checks[n]=1;save();draw();$(`.ck[data-id="${g.id}"]`)?.focus({preventScroll:true})};
+  const c=C.count(g,t),e=C.end(g),n=el('div','nm',g.name);
+  n.append(el('span','',e?`${C.num(e)-C.num(g.start)+1}칸 중 ${c.done}칸 · ${md(e)}까지`:`${c.done}칸 채움 · ${md(g.start)}부터`));
+  const x=el('button','del','삭제');x.setAttribute('aria-label',g.name+' 삭제');x.onclick=()=>ask('이 다짐, 내려놓을까요?',`"${g.name}" 지난 빈칸은 의지치에 그대로 남아요. 지운다고 점수가 오르진 않습니다.`,'내려놓기',()=>{const n=today();if(g.start===n&&!g.checks[n])S.goals=S.goals.filter(x=>x!==g);else g.stop=n});
+  r.append(k,n,x,boxes(g,t));
+  if(g.term){const o=el('button','got','이뤘어요');o.onclick=()=>ask('진짜 이뤘어요?',`"${g.name}" 이룬 날로 오늘을 적고 마칩니다.`,'이뤘어요',()=>{g.stop=today();g.got=true});r.append(o)}
+  return r}
+function draw(){
+  const t=today(),w=C.will(S.goals,t,S.win),L=$('#list');L.textContent='';$('#date').textContent=md(t);
+  document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===S.win));
+  $('#pct').textContent=w.pct==null?'–':w.pct;if(w.pct!=null)$('#pct').append(el('small','','%'));$('#bar').style.width=(w.pct||0)+'%';$('#say').textContent=say(w.pct);$('#say').style.margin='0';
+  $('#cnt').textContent=w.due?`채웠어야 할 ${w.due}칸 중 ${w.done}칸`:'';
+  for(const[k,n]of TY){const s=el('section'),h=el('div','sh'),b=el('button','','추가');b.setAttribute('aria-label',n+' 추가');b.onclick=()=>openAdd(k);h.append(el('h2','',n),b);s.append(h);
+    const G=S.goals.filter(g=>g.term===k&&C.active(g,t));if(!G.length)s.append(el('p','em','아직 없어요.'));G.forEach(g=>s.append(row(g,t)));L.append(s)}
+  const O=S.goals.filter(g=>!C.active(g,t));$('#past').hidden=!O.length;$('#olds').textContent='';
+  O.forEach(g=>{const c=C.count(g,t),d=el('div','old');d.append(el('b','',g.name),el('p','mu',(g.got?`${md(g.stop)}에 이뤘어요`:g.stop?`${md(g.stop)}에 내려놨어요`:`${md(C.end(g))}에 기간이 끝났어요`)+` · ${c.due}칸 중 ${c.done}칸`));
+    if(!g.stop){const o=el('button','got','이뤘어요');o.onclick=()=>ask('진짜 이뤘어요?',`"${g.name}"`,'이뤘어요',()=>{g.stop=C.end(g);g.got=true});d.append(o)}$('#olds').append(d)})}
+function hello(){
+  const t=today(),A=S.goals.filter(g=>C.active(g,t)),p=$('#hp');p.textContent='';seen=t;
+  $('#hq').textContent=A.length?'잘 지키고 있나요?':'올해는 뭘 지켜볼까요?';$('#hs').textContent=A.length?'우리가 만든 계획':'매일 할 것 하나면 충분해요.';$('#go').textContent=A.length?'오늘 칸 채우러 가기':'첫 다짐 적기';
+  for(const[k,n]of TY){const G=A.filter(g=>g.term===k);if(!G.length)continue;const u=el('ul');G.forEach(g=>{const l=el('li',g.checks[t]?'d':'');l.append(el('i'),el('span','',g.name));u.append(l)});p.append(el('h2','',n),u)}
+  if(!$('#hi').open){document.querySelectorAll('dialog[open]').forEach(d=>d.close());$('#hi').showModal()}}
+$('#go').onclick=()=>{$('#hi').close();if(!S.goals.some(g=>C.active(g,today())))openAdd(0)};
+function openAdd(k){$('#tx').value='';$(`[name=t][value="${k}"]`).checked=true;$('#add').showModal();$('#tx').focus()}
+$('#add form').onsubmit=e=>{const n=$('#tx').value.trim();if(!n){e.preventDefault();$('#tx').focus();return}S.goals.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:n,term:+$('[name=t]:checked').value,start:today(),stop:null,got:false,checks:{}});save();draw();navigator.storage?.persist?.()};
+let yes;function ask(q,t,b,f){$('#kq').textContent=q;$('#kt').textContent=t;$('#ky').textContent=b;yes=f;$('#ask').showModal()}
+$('#ky').onclick=()=>{$('#ask').close();yes();save();draw()};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{S.win=+b.dataset.w;save();draw()});
+$('#out').onclick=()=>{const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='다짐_'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)};
+$('#in').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const n=clean(JSON.parse(await f.text()));ask('이 기록으로 바꿀까요?',`파일에 다짐 ${n.goals.length}개가 있어요. 지금 화면의 기록은 이걸로 바뀝니다.`,'바꾸기',()=>{S=n;broken=false})}catch(_){msg('다짐 기록 파일이 아니에요.')}};
+let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();return}draw();if(!demo&&(today()!==seen||Date.now()-hid>18e5))hello()});
+addEventListener('storage',e=>{if(!demo&&e.key===K){try{load();draw()}catch(_){}}});
+setInterval(()=>{if(!demo&&today()!==seen&&!document.hidden){draw();hello()}},6e4);
+draw();if(!demo)hello();if(broken)save();
+</script></body></html>
